@@ -1,0 +1,620 @@
+---
+// Company profile for UAE meetings (owner, 30 Nov 2026). An unlisted, noindex page that works as a deck:
+// full-screen sections, arrow keys / swipe, scroll reveals, and an A4-landscape print layout for a PDF.
+// Rules: no UAE office or UAE client claims, no "affordable" pricing language, product screens are labelled
+// as sample screens, and every project shown is real, live work delivered from Nagpur.
+import { Image } from 'astro:assets';
+import QRCode from 'qrcode';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import '../../styles/night.css';
+import { COMPANY } from '../../data/company';
+import logo from '../../assets/brand/elan-tech-logo.svg';
+import nishant from '../../assets/team/nishant-barde.avif';
+import ken from '../../assets/portfolio/ken-global.avif';
+import genie from '../../assets/portfolio/healthy-genie.avif';
+import rangresha from '../../assets/portfolio/rangresha.avif';
+import puritas from '../../assets/portfolio/puritas.avif';
+import scrRealEstate from '../../assets/uae/real-estate.png';
+import scrResort from '../../assets/uae/resort.png';
+import scrConference from '../../assets/uae/conference.png';
+import scrSociety from '../../assets/uae/society.png';
+import scrPms from '../../assets/uae/pms.png';
+import scrInsurance from '../../assets/uae/insurance.png';
+import scrCms from '../../assets/uae/central-cms.png';
+
+const uaePage = 'https://elan-tech.net/web-design-company-dubai-uae/';
+const qrSvg = await QRCode.toString(uaePage, { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: '#0A0E1A', light: '#FFFFFF' } });
+const whatsapp = `${COMPANY.whatsapp.href}?text=${encodeURIComponent('Hi Nishant, I saw the eLan Technology profile and would like to talk about a project.')}`;
+
+const slides = ['Cover', 'Who we are', 'Where we help', 'Ways to work', 'Automation', 'Recent work', 'UAE upgrades', 'Products: property', 'Products: operations', 'How we work', 'Contact'];
+
+const stats = [
+  { value: 24, suffix: '+', label: 'years of delivery' },
+  { value: 500, suffix: '+', label: 'clients served' },
+  { value: 1500, suffix: '+', label: 'projects delivered' },
+  { value: 2005, suffix: '', label: 'official launch, 15 August' },
+];
+const remote = [
+  'Video meetings inside the India–UAE working-hour overlap',
+  'Designs and builds reviewed on shared preview links',
+  'Decisions and approvals written down, never assumed',
+  'One named point of contact from first call to handover',
+];
+const needs = [
+  { title: 'Refresh your brand and website', text: 'A clearer website that explains what you do and turns visits into enquiries.', tags: ['Website design', 'Branding', 'Accessibility-first'], color: '--ac-pink' },
+  { title: 'Build or upgrade your store', text: 'Shopify for a fast hosted launch, Medusa.js when the store needs owned, custom commerce.', tags: ['Shopify', 'Medusa.js', 'Payments'], color: '--ac-amber' },
+  { title: 'Automate operations', text: 'Replace spreadsheets and WhatsApp follow-ups with connected portals, CRM workflows and dashboards.', tags: ['CRM / ERP', 'Integrations', 'Portals'], color: '--ac-indigo' },
+  { title: 'Improve visibility and experience', text: 'Be found, load fast and keep customer data handled properly, with support after launch.', tags: ['SEO', 'Privacy', 'Maintenance'], color: '--ac-emerald' },
+];
+const ways = [
+  { title: 'Technology partner', lead: 'Your extended technology team, without building an internal development department.', items: ['Websites and web applications', 'Customer portals and automation', 'Integrations and ongoing support'], who: 'Real estate, hospitality, education, healthcare', color: '--ac-cyan' },
+  { title: 'Agency backend', lead: 'You win clients and manage their brands. We build and maintain the technology behind them, white-label.', items: ['White-label web development', 'Project-based or dedicated capacity', 'Maintenance after launch'], who: 'Branding, digital marketing and advertising agencies', color: '--ac-violet' },
+  { title: 'Process transformation', lead: 'Connected digital systems in place of scattered manual processes.', items: ['Dealer and distributor portals', 'Inquiry and booking systems', 'Internal management dashboards'], who: 'Traders, manufacturers, logistics and property firms', color: '--ac-amber' },
+];
+const flow = [
+  { title: 'Website enquiry', text: 'A buyer asks for a catalogue and a quotation. The form captures only what the sales team needs.' },
+  { title: 'CRM assignment', text: 'The enquiry lands in the CRM with an owner, chosen by the product or service selected.' },
+  { title: 'Follow-up reminder', text: 'If it is still open after the agreed response window, the owner is reminded on email or WhatsApp.' },
+  { title: 'Management report', text: 'A weekly view of open enquiries, response times and conversions shows where things get stuck.' },
+];
+const work = [
+  { img: genie, name: 'Healthy Genie', platform: 'Medusa.js', delivered: 'Meal commerce on Medusa.js with a Next.js storefront: meal discovery, subscription plans and corporate enquiries.', url: 'healthygenie.in', color: '#6366f1' },
+  { img: rangresha, name: 'Rangresha', platform: 'Shopify', delivered: 'A custom Shopify storefront for handcrafted products, cultural storytelling, retail shopping and corporate gifting.', url: 'rangresha.com', color: '#008060' },
+  { img: ken, name: 'KEN Global Designs', platform: 'Business website', delivered: 'A corporate website for an apparel manufacturer, presenting its manufacturing expertise, responsible practices and sampling technology.', url: 'kenglobal.in', color: '#db2777' },
+];
+const upgrades = [
+  { title: 'English / Arabic and right-to-left', text: 'Language switching, RTL layouts and bilingual content models. Translation and review come from a qualified Arabic specialist.' },
+  { title: 'Catalogue and checkout', text: 'Clearer product pages, search, B2B quotation requests and a checkout that works well on mobile.' },
+  { title: 'Payments and shipping', text: 'Payment gateways, delivery partners and order updates, once provider eligibility and onboarding are confirmed.' },
+  { title: 'CRM and ERP workflows', text: 'Enquiries, quotations, inventory and accounting connected, with an agreed owner for each piece of data.' },
+];
+const property = [
+  { img: scrRealEstate, name: 'Real Estate Portal', use: 'A white-label property portal: listings, search and maps, buyer enquiries and agent follow-up.' },
+  { img: scrResort, name: 'Resort Management', use: 'Resort booking and property management: online bookings, occupancy, housekeeping and billing.' },
+];
+const opsGroups = [
+  { group: 'Conferences and memberships', items: [
+    { img: scrConference, name: 'Medical Conference Portal', use: 'Abstracts, programme, delegate registration and certificates for one event.' },
+    { img: scrSociety, name: 'IMA Society Portal', use: 'Memberships, dues and renewals, events and documents for an association.' },
+  ] },
+  { group: 'Business operations and publishing', items: [
+    { img: scrPms, name: 'Project Management System', use: 'Enquiry to project, billing and renewal reminders for agencies and service teams.' },
+    { img: scrInsurance, name: 'Insurance Agency Management', use: 'Policies, renewals, commissions and sub-agent records in one place.' },
+    { img: scrCms, name: 'eLan Central CMS', use: 'A Payload CMS dashboard for editing and publishing fast Astro websites.' },
+  ] },
+];
+const steps = [
+  { title: 'Discovery', text: 'We learn the business, the users and the workflow that needs to change.' },
+  { title: 'Scoped proposal', text: 'Pages, features, integrations, timeline and costs, written down before work starts.' },
+  { title: 'Build and test', text: 'Staged demos on preview links; you test and sign off each milestone.' },
+  { title: 'Handover and support', text: 'Source code, access and training as agreed, with optional ongoing support.' },
+];
+---
+
+<BaseLayout
+  standalone
+  noindex
+  title="eLan Technology · Company Profile for UAE Businesses"
+  description="eLan Technology company profile for UAE businesses: websites, online stores and business systems built by our team in Nagpur, India, since 2002."
+  canonical="/profile/uae/"
+  ogImage="/images/og/uae.jpg"
+>
+  <div class="deck" id="deck">
+    <!-- 01 Cover -->
+    <section class="slide ns cover" id="s1" aria-labelledby="cover-title" data-slide>
+      <div class="ns-stars" aria-hidden="true"></div>
+      <div class="ns-beam" aria-hidden="true"></div>
+      <div class="ns-spot" aria-hidden="true"></div>
+      <div class="wrap cover-grid">
+        <div>
+          <span class="logo-chip" data-reveal><Image src={logo} alt="eLan Technology" width={190} height={61} loading="eager" /></span>
+          <p class="kicker light cover-kicker" data-reveal style="--d: 1">Company profile · United Arab Emirates</p>
+          <h1 id="cover-title" class="cover-title" data-reveal style="--d: 2">Digital upgrades for <span class="grad">UAE businesses</span></h1>
+          <p class="cover-sub" data-reveal style="--d: 3">Websites, online stores and business systems, designed and built by our team in Nagpur, India.</p>
+          <p class="cover-meta" data-reveal style="--d: 4">eLan Technology · operating since 2002</p>
+          <a href="#s2" class="start" data-reveal style="--d: 5">Start <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="collage" aria-hidden="true">
+          <figure class="frame f1"><span class="dots"></span><Image src={genie} alt="" widths={[480, 720]} sizes="34vw" loading="eager" /></figure>
+          <figure class="frame f2"><span class="dots"></span><Image src={rangresha} alt="" widths={[480, 720]} sizes="30vw" loading="eager" /></figure>
+          <figure class="frame f3"><span class="dots"></span><Image src={ken} alt="" widths={[480, 720]} sizes="30vw" loading="eager" /></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Who we are -->
+    <section class="slide" id="s2" aria-labelledby="who-title" data-slide>
+      <div class="wrap">
+        <p class="kicker" data-reveal>01 · Who we are</p>
+        <div class="two">
+          <div>
+            <h2 id="who-title" class="title" data-reveal style="--d: 1">An India-based technology studio, working with businesses abroad.</h2>
+            <p class="lead" data-reveal style="--d: 2">eLan Technology works from PTG IT Park in Nagpur, India. Operations began in 2002 and the company officially launched on 15 August 2005. We design and build websites, online stores, portals and business systems, and we look after them after launch.</p>
+            <ul class="stats" role="list">
+              {stats.map((s, i) => (
+                <li class="tilt-card stat" style={`--card-color: var(--accent); --d: ${i + 3}`} data-reveal>
+                  <span class="stat-num" data-count={s.value} data-suffix={s.suffix}>{s.value > 1900 ? String(s.value) : s.value.toLocaleString('en-US')}{s.suffix}</span>
+                  <span class="stat-label">{s.label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="who-side">
+            <div class="tilt-card tilt-card--lg contact-card" style="--card-color: var(--ac-cyan); --d: 3" data-reveal>
+              <Image src={nishant} alt="Nishant Barde" width={96} height={96} class="avatar" />
+              <div>
+                <p class="mini">Your point of contact</p>
+                <p class="name">Nishant Barde</p>
+                <p class="role">Digital Growth Consultant, eLan Technology</p>
+              </div>
+            </div>
+            <div class="tilt-card remote" style="--card-color: var(--ac-violet); --d: 4" data-reveal>
+              <h3 class="card-h">How UAE clients work with us</h3>
+              <ul class="ticks" role="list">{remote.map((r) => <li>{r}</li>)}</ul>
+              <p class="fine">There is no eLan office in the UAE. Delivery is remote, in English.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Where we can help -->
+    <section class="slide alt" id="s3" aria-labelledby="needs-title" data-slide>
+      <div class="wrap">
+        <p class="kicker" data-reveal>02 · Where we can help</p>
+        <h2 id="needs-title" class="title" data-reveal style="--d: 1">Four needs we hear most from growing businesses.</h2>
+        <ul class="grid4" role="list">
+          {needs.map((n, i) => (
+            <li class="tilt-card tilt-card--hover need" style={`--card-color: var(${n.color}); --d: ${i + 2}`} data-reveal>
+              <span class="num">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="card-h">{n.title}</h3>
+              <p class="card-p">{n.text}</p>
+              <p class="tags">{n.tags.map((t) => <span>{t}</span>)}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- 04 Three ways to work with us -->
+    <section class="slide" id="s4" aria-labelledby="ways-title" data-slide>
+      <div class="wrap">
+        <p class="kicker" data-reveal>03 · Ways to work with us</p>
+        <h2 id="ways-title" class="title" data-reveal style="--d: 1">Three ways to work with us.</h2>
+        <ul class="grid3" role="list">
+          {ways.map((w, i) => (
+            <li class="tilt-card tilt-card--lg tilt-card--hover way" style={`--card-color: var(${w.color}); --d: ${i + 2}`} data-reveal>
+              <h3 class="way-h">{w.title}</h3>
+              <p class="card-p">{w.lead}</p>
+              <ul class="ticks" role="list">{w.items.map((it) => <li>{it}</li>)}</ul>
+              <p class="who"><span>Often for</span>{w.who}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- 05 Automation in action -->
+    <section class="slide alt" id="s5" aria-labelledby="flow-title" data-slide>
+      <div class="wrap">
+        <p class="kicker" data-reveal>04 · Automation in action <span class="badge">Illustrative example</span></p>
+        <h2 id="flow-title" class="title" data-reveal style="--d: 1">From a website enquiry to a management report, without chasing anyone.</h2>
+        <ol class="flow" role="list" data-flow>
+          {flow.map((f, i) => (
+            <li class="tilt-card flow-step" style={`--card-color: var(--accent); --i: ${i}; --d: ${i + 2}`} data-reveal>
+              <span class="flow-dot">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="card-h">{f.title}</h3>
+              <p class="card-p">{f.text}</p>
+            </li>
+          ))}
+        </ol>
+        <div class="split" data-reveal style="--d: 6">
+          <div class="tilt-card" style="--card-color: var(--ac-emerald);">
+            <h3 class="card-h">Can stay in your existing tools</h3>
+            <p class="card-p">Your website form, email and WhatsApp, and a CRM you already pay for. Often the first step is simply connecting them.</p>
+          </div>
+          <div class="tilt-card" style="--card-color: var(--ac-amber);">
+            <h3 class="card-h">Where an integration or custom build helps</h3>
+            <p class="card-p">Assignment rules, reminders and reports your tools cannot do, or a portal your customers and dealers log in to.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 Recent work -->
+    <section class="slide" id="s6" aria-labelledby="work-title" data-slide>
+      <div class="wrap">
+        <p class="kicker" data-reveal>05 · Recent work</p>
+        <h2 id="work-title" class="title" data-reveal style="--d: 1">Websites and online stores we have launched.</h2>
+        <ul class="grid3" role="list">
+          {work.map((w, i) => (
+            <li class="tilt-card work" style={`--card-color: ${w.color}; --d: ${i + 2}`} data-reveal>
+              <figure class="browser"><span class="dots"></span><span class="addr">{w.url}</span><Image src={w.img} alt={`Homepage of the ${w.name} website`} widths={[480, 720, 960]} sizes="(max-width: 1023px) 92vw, 30vw" /></figure>
+              <div class="work-body">
+                <p class="platform" style={`color: ${w.color};`}>{w.platform}</p>
+                <h3 class="card-h">{w.name}</h3>
+                <p class="card-p">{w.delivered}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div class="tilt-card puritas" style="--card-color: #6366f1; --d: 5" data-reveal>
+          <Image src={puritas} alt="Homepage of the Puritas website" widths={[240, 360]} sizes="180px" class="puritas-img" />
+          <p class="card-p"><strong>Also on Medusa.js: Puritas</strong> · subscription commerce for a nutraceuticals brand, with a custom subscription module, Razorpay and PhonePe payments and shipping workflows.</p>
+        </div>
+        <p class="fine center" data-reveal style="--d: 6">All projects shown were delivered from India for clients in India and abroad. None is presented as a UAE project.</p>
+      </div>
+    </section>
+
+    <!-- 07 Digital upgrades for UAE teams -->
+    <section class="slide alt" id="s7" aria-labelledby="upg-title" data-slide>
+      <div class="wrap">
+        <p class="kicker" data-reveal>06 · Digital upgrades for UAE teams</p>
+        <h2 id="upg-title" class="title" data-reveal style="--d: 1">What a UAE project usually involves.</h2>
+        <ul class="grid4" role="list">
+          {upgrades.map((u, i) => (
+            <li class="tilt-card upg" style={`--card-color: var(${['--ac-cyan', '--ac-amber', '--ac-emerald', '--ac-indigo'][i]}); --d: ${i + 2}`} data-reveal>
+              <span class="num">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="card-h">{u.title}</h3>
+              <p class="card-p">{u.text}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="note" data-reveal style="--d: 6">Translation, payment and shipping providers, and every integration are confirmed while scoping, before anything is promised.</p>
+      </div>
+    </section>
+
+    <!-- 08 Products: property and hospitality -->
+    <section class="slide" id="s8" aria-labelledby="p1-title" data-slide>
+      <div class="wrap">
+        <p class="kicker" data-reveal>07 · Configurable software · property and hospitality</p>
+        <h2 id="p1-title" class="title" data-reveal style="--d: 1">Start from working software, not a blank page.</h2>
+        <ul class="grid2" role="list">
+          {property.map((p, i) => (
+            <li class="tilt-card product" style={`--card-color: var(--ac-emerald); --d: ${i + 2}`} data-reveal>
+              <figure class="shot"><Image src={p.img} alt={`Sample screen of the ${p.name}`} widths={[640, 960, 1280]} sizes="(max-width: 1023px) 92vw, 45vw" /><span class="sample">Sample screen</span></figure>
+              <h3 class="card-h">{p.name}</h3>
+              <p class="card-p">{p.use}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- 09 Products: conferences, memberships, operations -->
+    <section class="slide alt" id="s9" aria-labelledby="p2-title" data-slide>
+      <div class="wrap">
+        <p class="kicker" data-reveal>08 · Configurable software · events and operations</p>
+        <h2 id="p2-title" class="title" data-reveal style="--d: 1">Products for associations, events and day-to-day operations.</h2>
+        <div class="groups">
+        {opsGroups.map((g, gi) => (
+          <div class="group" data-reveal style={`--d: ${gi + 2}`}>
+            <h3 class="group-h">{g.group}</h3>
+            <ul class:list={['grid-auto', g.items.length === 2 ? 'cols2' : 'cols3']} role="list">
+              {g.items.map((p) => (
+                <li class="tilt-card product small" style={`--card-color: var(${gi === 0 ? '--ac-violet' : '--ac-cyan'});`}>
+                  <figure class="shot"><Image src={p.img} alt={`Sample screen of the ${p.name}`} widths={[480, 720, 960]} sizes="(max-width: 1023px) 92vw, 30vw" /><span class="sample">Sample screen</span></figure>
+                  <h4 class="card-h">{p.name}</h4>
+                  <p class="card-p">{p.use}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 How we work -->
+    <section class="slide" id="s10" aria-labelledby="how-title" data-slide>
+      <div class="wrap">
+        <p class="kicker" data-reveal>09 · How we work</p>
+        <h2 id="how-title" class="title" data-reveal style="--d: 1">Four steps, written down at every stage.</h2>
+        <ol class="timeline" role="list" data-timeline>
+          {steps.map((s, i) => (
+            <li class="tilt-card step" style={`--card-color: var(--accent); --d: ${i + 2}`} data-reveal>
+              <span class="step-num">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="card-h">{s.title}</h3>
+              <p class="card-p">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="note" data-reveal style="--d: 6">Hosting, maintenance, licences and source-code rights are agreed in the proposal, so there are no surprises later.</p>
+      </div>
+    </section>
+
+    <!-- 11 Start a conversation -->
+    <section class="slide ns close" id="s11" aria-labelledby="close-title" data-slide>
+      <div class="ns-stars" aria-hidden="true"></div>
+      <div class="ns-beam" aria-hidden="true"></div>
+      <div class="ns-spot" aria-hidden="true"></div>
+      <div class="wrap close-grid">
+        <div>
+          <p class="kicker light" data-reveal>10 · Start a conversation</p>
+          <h2 id="close-title" class="close-title" data-reveal style="--d: 1">What’s one workflow you’d like to <span class="grad">improve?</span></h2>
+          <p class="cover-sub" data-reveal style="--d: 2">Tell us where time is lost today. We’ll suggest a practical first step, and say honestly if you don’t need us.</p>
+          <ul class="contacts" role="list" data-reveal style="--d: 3">
+            <li><span>Web</span><a href={uaePage}>elan-tech.net</a></li>
+            <li><span>WhatsApp</span><a href={whatsapp} target="_blank" rel="noopener noreferrer">{COMPANY.whatsapp.display}</a></li>
+            <li><span>Email</span><a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a></li>
+          </ul>
+        </div>
+        <figure class="qr" data-reveal style="--d: 4">
+          <div class="qr-box" set:html={qrSvg} role="img" aria-label="QR code that opens the eLan Technology UAE page"></div>
+          <figcaption>Scan to open our UAE page</figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+
+  <nav class="deck-nav" aria-label="Profile sections">
+    <ol role="list">
+      {slides.map((s, i) => <li><a href={`#s${i + 1}`} data-dot aria-label={`${String(i + 1).padStart(2, '0')} ${s}`}><span></span></a></li>)}
+    </ol>
+  </nav>
+  <div class="deck-controls" aria-label="Slide controls">
+    <button type="button" data-prev aria-label="Previous section">↑</button>
+    <span data-counter aria-live="polite">01 / {String(slides.length).padStart(2, '0')}</span>
+    <button type="button" data-next aria-label="Next section">↓</button>
+    <button type="button" data-print aria-label="Save as PDF">PDF</button>
+  </div>
+</BaseLayout>
+
+<script>
+  const slides = Array.from(document.querySelectorAll<HTMLElement>('[data-slide]'));
+  const dots = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-dot]'));
+  const counter = document.querySelector<HTMLElement>('[data-counter]');
+  const total = String(slides.length).padStart(2, '0');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let current = 0;
+
+  const go = (i: number) => {
+    const n = Math.max(0, Math.min(slides.length - 1, i));
+    slides[n].scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  };
+  const setCurrent = (i: number) => {
+    current = i;
+    dots.forEach((d, k) => d.toggleAttribute('aria-current', k === i));
+    if (counter) counter.textContent = `${String(i + 1).padStart(2, '0')} / ${total}`;
+  };
+
+  // Reveal sections and count up numbers once they come into view.
+  const countUp = (el: HTMLElement) => {
+    const target = Number(el.dataset.count || 0);
+    const suffix = el.dataset.suffix || '';
+    if (reduce || !target) return;
+    const start = performance.now();
+    const from = target > 1900 ? target - 30 : 0;
+    const tick = (t: number) => {
+      const p = Math.min(1, (t - start) / 1400);
+      const v = Math.round(from + (target - from) * (1 - Math.pow(1 - p, 3)));
+      el.textContent = (target > 1900 ? String(v) : v.toLocaleString('en-US')) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const seen = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const slide = e.target as HTMLElement;
+      slide.classList.add('in');
+      slide.querySelectorAll<HTMLElement>('[data-count]').forEach(countUp);
+      seen.unobserve(slide);
+    });
+  }, { threshold: 0.18 });
+  const active = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) setCurrent(slides.indexOf(e.target as HTMLElement)); });
+  }, { threshold: 0.5 });
+  document.documentElement.classList.add('deck-js');
+  slides.forEach((s) => { seen.observe(s); active.observe(s); });
+
+  document.querySelector('[data-next]')?.addEventListener('click', () => go(current + 1));
+  document.querySelector('[data-prev]')?.addEventListener('click', () => go(current - 1));
+  document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+  document.addEventListener('keydown', (e) => {
+    const t = e.target as HTMLElement;
+    if (t.closest('input, textarea, select')) return;
+    if (['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(current + 1); }
+    if (['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(current - 1); }
+    if (e.key === 'Home') { e.preventDefault(); go(0); }
+    if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); }
+  });
+  // Show everything before printing, so the PDF has every section.
+  window.addEventListener('beforeprint', () => slides.forEach((s) => s.classList.add('in')));
+</script>
+
+<style>
+  .deck { --wrap: 76rem; }
+  .slide:not(.ns):not(.alt) { background: var(--bg); }
+  .slide { position: relative; min-height: 100svh; display: flex; align-items: center; padding: clamp(4.5rem, 8vh, 6.5rem) 0; scroll-margin-top: 0; overflow: hidden; }
+  .slide.alt { background: var(--bg-card); }
+  .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 1.25rem; }
+  @media (min-width: 640px) { .wrap { padding: 0 2rem; } }
+  @media (min-width: 1024px) and (min-height: 700px) { :global(html) { scroll-snap-type: y proximity; } .slide { scroll-snap-align: start; } }
+
+  .kicker { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; font-size: .72rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
+  .kicker.light { color: #a5b4fc; }
+  .cover-kicker { margin-top: 1.5rem; }
+  .badge { letter-spacing: .08em; text-transform: none; font-weight: 700; font-size: .72rem; color: var(--text); padding: .2rem .55rem; border: 1px dashed var(--border); border-radius: var(--radius-md); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+  .title { margin-top: .75rem; max-width: 52rem; font-family: var(--font-heading); font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.1; color: var(--text); }
+  .lead { margin-top: 1.25rem; max-width: 40rem; font-size: 1.08rem; line-height: 1.75; color: var(--text-dim); }
+  .card-h { font-family: var(--font-heading); font-weight: 700; font-size: 1.12rem; line-height: 1.3; color: var(--text); }
+  .card-p { margin-top: .5rem; font-size: .92rem; line-height: 1.65; color: var(--text-dim); }
+  .fine { margin-top: 1rem; font-size: .78rem; color: var(--text-muted); }
+  .fine.center { text-align: center; }
+  .note { margin-top: 1.75rem; max-width: 46rem; padding-left: 1rem; border-left: 3px solid var(--accent); font-size: .95rem; line-height: 1.6; color: var(--text-dim); }
+  .num { font-size: .72rem; font-weight: 900; letter-spacing: .14em; color: var(--card-color); }
+  .ticks { margin-top: .9rem; display: grid; gap: .5rem; }
+  .ticks li { position: relative; padding-left: 1.5rem; font-size: .92rem; line-height: 1.55; color: var(--text-dim); }
+  .ticks li::before { content: '✓'; position: absolute; left: 0; font-weight: 900; color: var(--card-color, var(--accent)); }
+
+  /* Cover and close (night sky) */
+  .cover-grid, .close-grid { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 1024px) { .cover-grid { grid-template-columns: 1fr 1fr; } .close-grid { grid-template-columns: 1.3fr .7fr; } }
+  .logo-chip { display: inline-flex; padding: .65rem 1.1rem; border-radius: var(--radius-xl); background: #fff; box-shadow: 0 18px 50px rgba(0, 0, 0, .35); }
+  .logo-chip :global(img) { height: 2.6rem; width: auto; }
+  .cover-title, .close-title { margin-top: 1rem; font-family: var(--font-heading); font-weight: 900; font-size: clamp(2.5rem, 5.6vw, 4.6rem); line-height: 1.02; letter-spacing: -.02em; color: #fff; }
+  .close-title { font-size: clamp(2.2rem, 4.6vw, 3.8rem); }
+  .grad { background: linear-gradient(90deg, #a5b4fc, #f0abfc 45%, #fdba74); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .cover-sub { margin-top: 1.25rem; max-width: 34rem; font-size: 1.15rem; line-height: 1.7; color: rgba(226, 230, 255, .82); }
+  .cover-meta { margin-top: 1.5rem; font-size: .85rem; font-weight: 700; letter-spacing: .08em; color: rgba(226, 230, 255, .6); }
+  .start { display: inline-flex; align-items: center; gap: .5rem; margin-top: 2rem; padding: .7rem 1.3rem; border-radius: var(--radius-lg); background: #F26722; color: #0A0E1A; font-weight: 800; transition: transform .25s ease, box-shadow .25s ease; }
+  .start:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(242, 103, 34, .4); }
+  .collage { position: relative; height: clamp(18rem, 42vw, 30rem); }
+  .frame { position: absolute; margin: 0; overflow: hidden; border-radius: var(--radius-xl); border: 1px solid rgba(255, 255, 255, .18); background: #fff; box-shadow: 0 30px 80px rgba(0, 0, 0, .5); }
+  .frame :global(img) { display: block; width: 100%; height: auto; }
+  .frame .dots, .browser .dots { display: block; height: 1.35rem; background-color: #eef0f6; background-image: radial-gradient(circle at .8rem 50%, #ff5f57 .26rem, transparent .28rem), radial-gradient(circle at 1.55rem 50%, #febc2e .26rem, transparent .28rem), radial-gradient(circle at 2.3rem 50%, #28c840 .26rem, transparent .28rem); }
+  .f1 { width: 64%; left: 4%; top: 8%; z-index: 2; animation: float1 9s ease-in-out infinite; }
+  .f2 { width: 52%; right: 0; top: 0; transform: rotate(4deg); animation: float2 11s ease-in-out infinite; }
+  .f3 { width: 54%; right: 6%; bottom: 0; z-index: 3; transform: rotate(-3deg); animation: float3 10s ease-in-out infinite; }
+  @keyframes float1 { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+  @keyframes float2 { 0%, 100% { transform: rotate(4deg) translateY(0); } 50% { transform: rotate(3deg) translateY(10px); } }
+  @keyframes float3 { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(-2deg) translateY(-14px); } }
+
+  /* Who we are */
+  .two { display: grid; gap: 2.5rem; margin-top: .5rem; }
+  @media (min-width: 1024px) { .two { grid-template-columns: 1.15fr .85fr; align-items: start; } }
+  .stats { margin-top: 2rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  @media (min-width: 640px) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .stat { padding: 1.1rem 1rem; }
+  .stat-num { display: block; font-family: var(--font-heading); font-weight: 900; font-size: clamp(1.6rem, 2.6vw, 2.2rem); color: var(--accent); font-variant-numeric: tabular-nums; }
+  .stat-label { display: block; margin-top: .2rem; font-size: .76rem; font-weight: 600; color: var(--text-dim); }
+  .who-side { display: grid; gap: 1rem; }
+  .contact-card { display: flex; align-items: center; gap: 1.1rem; padding: 1.4rem; }
+  .contact-card :global(.avatar) { width: 5.5rem; height: 5.5rem; border-radius: 9999px; object-fit: cover; border: 3px solid color-mix(in srgb, var(--card-color) 50%, transparent); }
+  .mini { font-size: .7rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--card-color); }
+  .name { margin-top: .2rem; font-family: var(--font-heading); font-weight: 800; font-size: 1.3rem; color: var(--text); }
+  .role { font-size: .85rem; color: var(--text-dim); }
+  .remote { padding: 1.4rem; }
+
+  /* Grids */
+  .grid4, .grid3, .grid2 { margin-top: 2.25rem; display: grid; gap: 1.1rem; }
+  @media (min-width: 640px) { .grid4, .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .grid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .need, .upg { padding: 1.5rem; display: flex; flex-direction: column; }
+  .need .card-h, .upg .card-h { margin-top: .6rem; }
+  .tags { margin-top: auto; padding-top: 1rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .tags span { font-size: .7rem; font-weight: 700; padding: .25rem .55rem; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--bg); color: var(--text-dim); }
+  .way { padding: 1.75rem; display: flex; flex-direction: column; }
+  .way-h { font-family: var(--font-heading); font-weight: 800; font-size: 1.4rem; color: var(--text); }
+  .who { margin-top: auto; padding-top: 1.25rem; font-size: .82rem; color: var(--text-dim); }
+  .who span { display: block; font-size: .66rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--card-color); }
+
+  /* Automation flow */
+  .flow { margin-top: 2.25rem; display: grid; gap: 1.1rem; position: relative; }
+  @media (min-width: 1024px) { .flow { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .flow-step { padding: 1.5rem; }
+  .flow-dot { display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: var(--radius-lg); font-size: .78rem; font-weight: 900; color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  .flow-step .card-h { margin-top: .9rem; }
+  @media (min-width: 1024px) {
+    .flow-step:not(:last-child)::after { content: '→'; position: absolute; right: -.95rem; top: 1.85rem; z-index: 2; font-weight: 900; color: var(--accent); }
+  }
+  :global(.deck-js) .slide.in .flow-step { animation: pulse 6s ease-in-out infinite; animation-delay: calc(var(--i) * 1.5s + 1s); }
+  @keyframes pulse { 0%, 22%, 100% { box-shadow: none; } 8% { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 70%, transparent), 0 18px 40px color-mix(in srgb, var(--accent) 22%, transparent); } }
+  .split { margin-top: 1.25rem; display: grid; gap: 1.1rem; }
+  .split > div { padding: 1.4rem; }
+  @media (min-width: 768px) { .split { grid-template-columns: 1fr 1fr; } }
+
+  /* Work */
+  .work { overflow: hidden; display: flex; flex-direction: column; }
+  .browser { position: relative; margin: 0; border-bottom: 1px solid var(--border); background: #fff; overflow: hidden; }
+  .browser .addr { position: absolute; left: 3.2rem; top: .2rem; font-size: .68rem; color: #64748b; }
+  .browser :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: top; transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+  .work:hover .browser :global(img) { transform: scale(1.06); }
+  .work-body { padding: 1.3rem 1.4rem 1.5rem; }
+  .platform { font-size: .7rem; font-weight: 900; letter-spacing: .16em; text-transform: uppercase; }
+  .work-body .card-h { margin-top: .3rem; }
+  .puritas { margin-top: 1.1rem; display: flex; align-items: center; gap: 1.1rem; padding: 1rem 1.2rem; }
+  .puritas :global(.puritas-img) { width: 9rem; height: auto; border-radius: var(--radius-lg); border: 1px solid var(--border); flex-shrink: 0; }
+  .puritas .card-p { margin: 0; }
+  @media (max-width: 639px) { .puritas { flex-direction: column; align-items: flex-start; } }
+
+  /* Products */
+  .product { padding: 1rem 1rem 1.3rem; }
+  .shot { position: relative; margin: 0 0 1rem; overflow: hidden; border-radius: var(--radius-lg); border: 1px solid var(--border); background: #fff; }
+  .shot :global(img) { display: block; width: 100%; height: auto; transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
+  .product:hover .shot :global(img) { transform: scale(1.04); }
+  .sample { position: absolute; right: .6rem; bottom: .6rem; font-size: .62rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; padding: .2rem .5rem; border-radius: var(--radius-md); background: rgba(10, 14, 26, .78); color: #fff; }
+  .product .card-h, .product h4 { padding: 0 .3rem; }
+  .product .card-p { padding: 0 .3rem; }
+  .groups { display: grid; gap: 0 1.25rem; }
+  @media (min-width: 1024px) { .groups { grid-template-columns: 2fr 3fr; } .groups .grid-auto { grid-template-columns: repeat(2, minmax(0, 1fr)); } .groups .grid-auto.cols3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .group { margin-top: 1.4rem; }
+  .group-h { font-size: .76rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--text-muted); }
+  .grid-auto { margin-top: .8rem; display: grid; gap: 1rem; }
+  @media (min-width: 640px) { .grid-auto { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .grid-auto.cols3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .product.small .card-h { font-size: 1rem; }
+  .product.small .shot :global(img) { aspect-ratio: 4 / 3; object-fit: cover; object-position: top left; }
+  .product.small { padding: .8rem .8rem 1rem; }
+  .product.small .shot { margin-bottom: .75rem; }
+  .product.small .card-p { font-size: .85rem; }
+
+  /* How we work */
+  .timeline { margin-top: 2.25rem; display: grid; gap: 1.1rem; position: relative; }
+  @media (min-width: 1024px) {
+    .timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .timeline::before { content: ''; position: absolute; left: 2rem; right: 2rem; top: 2.15rem; height: 2px; background: linear-gradient(90deg, var(--accent), transparent); transform-origin: left; transform: scaleX(0); transition: transform 1.6s cubic-bezier(.2, .7, .2, 1) .4s; }
+    :global(.deck-js) .slide.in .timeline::before { transform: scaleX(1); }
+  }
+  .step { padding: 1.5rem; }
+  .step-num { position: relative; z-index: 1; display: inline-grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 9999px; font-size: .8rem; font-weight: 900; color: var(--bg); background: var(--accent); box-shadow: 0 0 0 6px var(--bg); }
+  .step .card-h { margin-top: .9rem; }
+
+  /* Close */
+  .contacts { margin-top: 2rem; display: grid; gap: .6rem; }
+  .contacts li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem; font-size: 1.05rem; }
+  .contacts span { min-width: 6rem; font-size: .7rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #a5b4fc; }
+  .contacts a { font-weight: 700; color: #fff; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(255, 255, 255, .35); transition: text-decoration-color .2s; }
+  .contacts a:hover { text-decoration-color: #F26722; }
+  .qr { margin: 0; justify-self: center; text-align: center; }
+  .qr-box { width: 13rem; padding: .9rem; border-radius: var(--radius-xl); background: #fff; box-shadow: 0 24px 70px rgba(99, 102, 241, .45); }
+  .qr-box :global(svg) { display: block; width: 100%; height: auto; }
+  .qr figcaption { margin-top: .9rem; font-size: .85rem; font-weight: 700; color: rgba(226, 230, 255, .8); }
+
+  /* Reveal animations (only when JavaScript runs and motion is allowed) */
+  :global(.deck-js) [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--d, 0) * 110ms); }
+  :global(.deck-js) .slide.in [data-reveal] { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.deck-js) [data-reveal] { opacity: 1; transform: none; transition: none; }
+    .f1, .f2, .f3, .flow-step { animation: none !important; }
+    .browser :global(img), .shot :global(img) { transition: none; }
+    :global(html) { scroll-snap-type: none !important; }
+  }
+
+  /* Navigation */
+  .deck-nav { position: fixed; right: 1rem; top: 50%; z-index: 40; transform: translateY(-50%); display: none; }
+  @media (min-width: 1024px) { .deck-nav { display: block; } }
+  .deck-nav ol { display: grid; gap: .55rem; }
+  .deck-nav a { display: grid; place-items: center; width: 1.1rem; height: 1.1rem; }
+  .deck-nav a span { width: .45rem; height: .45rem; border-radius: 9999px; background: color-mix(in srgb, var(--text) 35%, transparent); transition: all .3s ease; }
+  .deck-nav a[aria-current] span { height: 1.3rem; background: var(--accent); }
+  .deck-controls { position: fixed; right: 1rem; bottom: 1rem; z-index: 40; display: flex; align-items: center; gap: .35rem; padding: .35rem; border-radius: var(--radius-xl); border: 1px solid var(--border); background: color-mix(in srgb, var(--bg-card) 88%, transparent); backdrop-filter: blur(10px); box-shadow: 0 12px 30px rgba(0, 0, 0, .25); }
+  @media (max-width: 639px) { .deck-controls { display: none; } }
+  .deck-controls button { min-width: 2.5rem; min-height: 2.5rem; border-radius: var(--radius-lg); font-weight: 800; color: var(--text); transition: background .2s; }
+  .deck-controls button:hover { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+  .deck-controls [data-print] { font-size: .72rem; letter-spacing: .08em; padding: 0 .6rem; }
+  .deck-controls span { min-width: 4.2rem; text-align: center; font-size: .78rem; font-weight: 700; color: var(--text-dim); font-variant-numeric: tabular-nums; }
+
+  /* Print: one section per A4-landscape page, everything visible, no controls */
+  @media print {
+    @page { size: A4 landscape; margin: 0; }
+    :global(html), :global(body) { background: var(--bg) !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; }
+    :global(body > *:not(main)), :global(body > main > *:not(.deck)) { display: none !important; }
+    :global(body > main) { padding: 0 !important; margin: 0 !important; }
+    :global(*) { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .deck-nav, .deck-controls, .start { display: none !important; }
+    .slide:not(.ns) { background: var(--bg) !important; } .slide.alt { background: var(--bg-card) !important; }
+    .slide { min-height: 0; height: 210mm; padding: 12mm 0; break-after: page; page-break-after: always; overflow: hidden; }
+    .slide:last-child { break-after: auto; page-break-after: auto; }
+    [data-reveal], :global(.deck-js) [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .f1, .f2, .f3, .flow-step, .ns-stars, .ns-beam { animation: none !important; }
+    .title { font-size: 26pt; }
+    .grid4, .grid3, .grid2, .flow, .timeline, .split { gap: 4mm; }
+    .grid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .groups { grid-template-columns: 2fr 3fr; } .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-auto.cols3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .grid-auto.cols2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .flow, .timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .cover-grid { grid-template-columns: 1fr 1fr; } .close-grid { grid-template-columns: 1.3fr .7fr; } .two { grid-template-columns: 1.15fr .85fr; }
+    .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+</style>

@@ -32,6 +32,7 @@ export default defineConfig({
           '/get-quote',
           '/schedule-consultation',
           '/request-demo',
+          '/profile/',
           '/search',
           '/blog/category/seo',
           '/pricing/digital-launchpad',
