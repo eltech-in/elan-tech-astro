@@ -14,7 +14,8 @@ import ken from '../../assets/portfolio/ken-global.avif';
 import genie from '../../assets/portfolio/healthy-genie.avif';
 import rangresha from '../../assets/portfolio/rangresha.avif';
 import puritas from '../../assets/portfolio/puritas.avif';
-import scrRealEstate from '../../assets/uae/real-estate.png';
+import reHome from '../../assets/uae/realestate-demo-home.avif';
+import reListings from '../../assets/uae/realestate-demo-listings.avif';
 import scrResort from '../../assets/uae/resort.png';
 import scrConference from '../../assets/uae/conference.png';
 import scrSociety from '../../assets/uae/society.png';
@@ -68,10 +69,8 @@ const upgrades = [
   { title: 'Payments and shipping', text: 'Payment gateways, delivery partners and order updates, once provider eligibility and onboarding are confirmed.' },
   { title: 'CRM and ERP workflows', text: 'Enquiries, quotations, inventory and accounting connected, with an agreed owner for each piece of data.' },
 ];
-const property = [
-  { img: scrRealEstate, name: 'Real Estate Portal', use: 'A white-label property portal: listings, search and maps, buyer enquiries and agent follow-up.' },
-  { img: scrResort, name: 'Resort Management', use: 'Resort booking and property management: online bookings, occupancy, housekeeping and billing.' },
-];
+const reDemo = 'https://elanrealestate.elantech.cloud/';
+const reFeatures = ['Buy, rent and resale search with budgets in AED', 'Property and project listings with agents', 'Buyer requirements and joint-venture enquiries', 'Your brand, your domain, your listing data'];
 const opsGroups = [
   { group: 'Conferences and memberships', items: [
     { img: scrConference, name: 'Medical Conference Portal', use: 'Abstracts, programme, delegate registration and certificates for one event.' },
@@ -120,10 +119,11 @@ const steps = [
           <figure class="frame f3"><span class="dots"></span><Image src={ken} alt="" widths={[480, 720]} sizes="30vw" loading="eager" /></figure>
         </div>
       </div>
+      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>01 / 11</span></p>
     </section>
 
     <!-- 02 Who we are -->
-    <section class="slide" id="s2" aria-labelledby="who-title" data-slide>
+    <section class="slide" id="s2" data-num="01" aria-labelledby="who-title" data-slide>
       <div class="wrap">
         <p class="kicker" data-reveal>01 · Who we are</p>
         <div class="two">
@@ -156,10 +156,11 @@ const steps = [
           </div>
         </div>
       </div>
+      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>02 / 11</span></p>
     </section>
 
     <!-- 03 Where we can help -->
-    <section class="slide alt" id="s3" aria-labelledby="needs-title" data-slide>
+    <section class="slide alt" id="s3" data-num="02" aria-labelledby="needs-title" data-slide>
       <div class="wrap">
         <p class="kicker" data-reveal>02 · Where we can help</p>
         <h2 id="needs-title" class="title" data-reveal style="--d: 1">Four needs we hear most from growing businesses.</h2>
@@ -174,10 +175,11 @@ const steps = [
           ))}
         </ul>
       </div>
+      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>03 / 11</span></p>
     </section>
 
     <!-- 04 Three ways to work with us -->
-    <section class="slide" id="s4" aria-labelledby="ways-title" data-slide>
+    <section class="slide" id="s4" data-num="03" aria-labelledby="ways-title" data-slide>
       <div class="wrap">
         <p class="kicker" data-reveal>03 · Ways to work with us</p>
         <h2 id="ways-title" class="title" data-reveal style="--d: 1">Three ways to work with us.</h2>
@@ -192,10 +194,11 @@ const steps = [
           ))}
         </ul>
       </div>
+      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>04 / 11</span></p>
     </section>
 
     <!-- 05 Automation in action -->
-    <section class="slide alt" id="s5" aria-labelledby="flow-title" data-slide>
+    <section class="slide alt" id="s5" data-num="04" aria-labelledby="flow-title" data-slide>
       <div class="wrap">
         <p class="kicker" data-reveal>04 · Automation in action <span class="badge">Illustrative example</span></p>
         <h2 id="flow-title" class="title" data-reveal style="--d: 1">From a website enquiry to a management report, without chasing anyone.</h2>
@@ -219,10 +222,11 @@ const steps = [
           </div>
         </div>
       </div>
+      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>05 / 11</span></p>
     </section>
 
     <!-- 06 Recent work -->
-    <section class="slide" id="s6" aria-labelledby="work-title" data-slide>
+    <section class="slide" id="s6" data-num="05" aria-labelledby="work-title" data-slide>
       <div class="wrap">
         <p class="kicker" data-reveal>05 · Recent work</p>
         <h2 id="work-title" class="title" data-reveal style="--d: 1">Websites and online stores we have launched.</h2>
@@ -244,10 +248,11 @@ const steps = [
         </div>
         <p class="fine center" data-reveal style="--d: 6">All projects shown were delivered from India for clients in India and abroad. None is presented as a UAE project.</p>
       </div>
+      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>06 / 11</span></p>
     </section>
 
     <!-- 07 Digital upgrades for UAE teams -->
-    <section class="slide alt" id="s7" aria-labelledby="upg-title" data-slide>
+    <section class="slide alt" id="s7" data-num="06" aria-labelledby="upg-title" data-slide>
       <div class="wrap">
         <p class="kicker" data-reveal>06 · Digital upgrades for UAE teams</p>
         <h2 id="upg-title" class="title" data-reveal style="--d: 1">What a UAE project usually involves.</h2>
@@ -262,27 +267,43 @@ const steps = [
         </ul>
         <p class="note" data-reveal style="--d: 6">Translation, payment and shipping providers, and every integration are confirmed while scoping, before anything is promised.</p>
       </div>
+      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>07 / 11</span></p>
     </section>
 
     <!-- 08 Products: property and hospitality -->
-    <section class="slide" id="s8" aria-labelledby="p1-title" data-slide>
+    <section class="slide" id="s8" data-num="07" aria-labelledby="p1-title" data-slide>
       <div class="wrap">
         <p class="kicker" data-reveal>07 · Configurable software · property and hospitality</p>
         <h2 id="p1-title" class="title" data-reveal style="--d: 1">Start from working software, not a blank page.</h2>
-        <ul class="grid2" role="list">
-          {property.map((p, i) => (
-            <li class="tilt-card product" style={`--card-color: var(--ac-emerald); --d: ${i + 2}`} data-reveal>
-              <figure class="shot"><Image src={p.img} alt={`Sample screen of the ${p.name}`} widths={[640, 960, 1280]} sizes="(max-width: 1023px) 92vw, 45vw" /><span class="sample">Sample screen</span></figure>
-              <h3 class="card-h">{p.name}</h3>
-              <p class="card-p">{p.use}</p>
-            </li>
-          ))}
-        </ul>
+        <p class="lead tight" data-reveal style="--d: 1">Configurable products we adapt to your brand, workflow and data, so a project starts from tested software.</p>
+        <div class="re-grid">
+          <article class="tilt-card tilt-card--lg re-feature" style="--card-color: var(--ac-emerald); --d: 2" data-reveal>
+            <div class="re-visual">
+              <figure class="browser re-main"><span class="dots"></span><span class="addr">elanrealestate.elantech.cloud</span><Image src={reHome} alt="Home page of the eLan Real Estate demo portal" widths={[640, 960, 1280]} sizes="(max-width: 1023px) 92vw, 46vw" /></figure>
+              <figure class="browser re-inset"><span class="dots"></span><Image src={reListings} alt="Property listings page of the eLan Real Estate demo portal" widths={[360, 540]} sizes="18vw" /></figure>
+              <span class="live">Live demo</span>
+            </div>
+            <div class="re-body">
+              <h3 class="card-h">Real Estate Portal</h3>
+              <p class="card-p">A white-label property portal for developers, brokerages and property managers: listings, search, agents and buyer enquiries in one place.</p>
+              <ul class="ticks" role="list">{reFeatures.map((f) => <li>{f}</li>)}</ul>
+              <p class="re-link">See it live: <a href={reDemo} target="_blank" rel="noopener noreferrer">elanrealestate.elantech.cloud</a></p>
+              <p class="fine">Demo content and figures are sample data.</p>
+            </div>
+          </article>
+          <article class="tilt-card product" style="--card-color: var(--ac-amber); --d: 3" data-reveal>
+            <figure class="shot"><Image src={scrResort} alt="Sample screen of the Resort Management system" widths={[480, 720, 960]} sizes="(max-width: 1023px) 92vw, 30vw" /><span class="sample">Sample screen</span></figure>
+            <h3 class="card-h">Resort Management</h3>
+            <p class="card-p">Resort booking and property management: online bookings, occupancy, housekeeping and billing, for resorts and boutique stays.</p>
+            <ul class="ticks" role="list"><li>Booking engine with online payments</li><li>Occupancy and housekeeping dashboard</li><li>Billing and multi-property view</li></ul>
+          </article>
+        </div>
       </div>
+      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>08 / 11</span></p>
     </section>
 
     <!-- 09 Products: conferences, memberships, operations -->
-    <section class="slide alt" id="s9" aria-labelledby="p2-title" data-slide>
+    <section class="slide alt" id="s9" data-num="08" aria-labelledby="p2-title" data-slide>
       <div class="wrap">
         <p class="kicker" data-reveal>08 · Configurable software · events and operations</p>
         <h2 id="p2-title" class="title" data-reveal style="--d: 1">Products for associations, events and day-to-day operations.</h2>
@@ -303,10 +324,11 @@ const steps = [
         ))}
         </div>
       </div>
+      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>09 / 11</span></p>
     </section>
 
     <!-- 10 How we work -->
-    <section class="slide" id="s10" aria-labelledby="how-title" data-slide>
+    <section class="slide" id="s10" data-num="09" aria-labelledby="how-title" data-slide>
       <div class="wrap">
         <p class="kicker" data-reveal>09 · How we work</p>
         <h2 id="how-title" class="title" data-reveal style="--d: 1">Four steps, written down at every stage.</h2>
@@ -321,10 +343,11 @@ const steps = [
         </ol>
         <p class="note" data-reveal style="--d: 6">Hosting, maintenance, licences and source-code rights are agreed in the proposal, so there are no surprises later.</p>
       </div>
+      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>10 / 11</span></p>
     </section>
 
     <!-- 11 Start a conversation -->
-    <section class="slide ns close" id="s11" aria-labelledby="close-title" data-slide>
+    <section class="slide ns close" id="s11" data-num="10" aria-labelledby="close-title" data-slide>
       <div class="ns-stars" aria-hidden="true"></div>
       <div class="ns-beam" aria-hidden="true"></div>
       <div class="ns-spot" aria-hidden="true"></div>
@@ -333,6 +356,10 @@ const steps = [
           <p class="kicker light" data-reveal>10 · Start a conversation</p>
           <h2 id="close-title" class="close-title" data-reveal style="--d: 1">What’s one workflow you’d like to <span class="grad">improve?</span></h2>
           <p class="cover-sub" data-reveal style="--d: 2">Tell us where time is lost today. We’ll suggest a practical first step, and say honestly if you don’t need us.</p>
+          <div class="close-person" data-reveal style="--d: 3">
+            <Image src={nishant} alt="Nishant Barde" width={64} height={64} class="close-avatar" />
+            <div><p class="close-name">Nishant Barde</p><p class="close-role">Digital Growth Consultant · eLan Technology</p></div>
+          </div>
           <ul class="contacts" role="list" data-reveal style="--d: 3">
             <li><span>Web</span><a href={uaePage}>elan-tech.net</a></li>
             <li><span>WhatsApp</span><a href={whatsapp} target="_blank" rel="noopener noreferrer">{COMPANY.whatsapp.display}</a></li>
@@ -344,6 +371,7 @@ const steps = [
           <figcaption>Scan to open our UAE page</figcaption>
         </figure>
       </div>
+      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>11 / 11</span></p>
     </section>
   </div>
 
@@ -572,12 +600,48 @@ const steps = [
   .qr-box :global(svg) { display: block; width: 100%; height: auto; }
   .qr figcaption { margin-top: .9rem; font-size: .85rem; font-weight: 700; color: rgba(226, 230, 255, .8); }
 
+  /* Decoration: ghost section numbers, drifting colour glows, kicker accents */
+  .slide > .wrap { position: relative; z-index: 1; }
+  .slide[data-num]::before { content: attr(data-num); position: absolute; right: clamp(1rem, 4vw, 4rem); top: clamp(1rem, 5vh, 3rem); z-index: 0; font-family: var(--font-heading); font-weight: 900; font-size: clamp(6rem, 13vw, 12rem); line-height: 1; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--text) 8%, transparent); pointer-events: none; }
+  .slide.ns[data-num]::before { -webkit-text-stroke-color: rgba(255, 255, 255, .07); }
+  .slide:not(.ns)::after { content: ''; position: absolute; inset: -20%; z-index: 0; pointer-events: none; background: radial-gradient(32% 38% at 8% 92%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%), radial-gradient(30% 34% at 94% 10%, color-mix(in srgb, var(--ac-indigo) 14%, transparent), transparent 70%); animation: drift 18s ease-in-out infinite alternate; }
+  .slide.alt::after { background: radial-gradient(30% 36% at 92% 88%, color-mix(in srgb, var(--ac-pink) 12%, transparent), transparent 70%), radial-gradient(30% 34% at 6% 8%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%); }
+  @keyframes drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(2%, -2%, 0) scale(1.04); } }
+  .kicker::before { content: ''; width: 1.75rem; height: 2px; border-radius: 2px; background: currentColor; }
+  .lead.tight { margin-top: .75rem; }
+  .slide-foot { display: none; }
+
+  /* Real estate feature */
+  .re-grid { margin-top: 2rem; display: grid; gap: 1.25rem; }
+  @media (min-width: 1024px) { .re-grid { grid-template-columns: 1.55fr 1fr; align-items: stretch; } }
+  .re-feature { display: grid; gap: 1.25rem; padding: 1.25rem; }
+  @media (min-width: 768px) { .re-feature { grid-template-columns: 1.25fr 1fr; align-items: center; } }
+  .re-visual { position: relative; padding-bottom: 12%; }
+  .re-main { border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: 0 24px 60px rgba(15, 23, 42, .18); }
+  .re-main :global(img) { aspect-ratio: 16 / 10 !important; }
+  .re-inset { position: absolute; right: -6%; bottom: 0; width: 46%; border-radius: var(--radius-lg); border: 1px solid var(--border); box-shadow: 0 20px 50px rgba(15, 23, 42, .28); transform: rotate(3deg); transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+  .re-inset .dots { height: 1rem; }
+  .re-feature:hover .re-inset { transform: rotate(0deg) translateY(-6px); }
+  .live { position: absolute; left: .75rem; top: 2rem; display: inline-flex; align-items: center; gap: .4rem; padding: .25rem .6rem; border-radius: var(--radius-md); background: #047857; color: #fff; font-size: .66rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; box-shadow: 0 8px 20px rgba(4, 120, 87, .35); }
+  .live::before { content: ''; width: .45rem; height: .45rem; border-radius: 9999px; background: #6ee7b7; animation: blink 1.6s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity: .3; } }
+  .re-body .card-h { font-size: 1.35rem; }
+  .re-link { margin-top: 1rem; font-size: .9rem; color: var(--text-dim); }
+  .re-link a { font-weight: 700; color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Close: contact person */
+  .close-person { margin-top: 1.75rem; display: flex; align-items: center; gap: .9rem; }
+  .close-person :global(.close-avatar) { width: 3.6rem; height: 3.6rem; border-radius: 9999px; object-fit: cover; border: 2px solid rgba(165, 180, 252, .6); }
+  .close-name { font-family: var(--font-heading); font-weight: 800; font-size: 1.1rem; color: #fff; }
+  .close-role { font-size: .82rem; color: rgba(226, 230, 255, .7); }
+  .contacts { margin-top: 1.25rem !important; }
+
   /* Reveal animations (only when JavaScript runs and motion is allowed) */
   :global(.deck-js) [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--d, 0) * 110ms); }
   :global(.deck-js) .slide.in [data-reveal] { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
     :global(.deck-js) [data-reveal] { opacity: 1; transform: none; transition: none; }
-    .f1, .f2, .f3, .flow-step { animation: none !important; }
+    .f1, .f2, .f3, .flow-step, .slide::after, .live::before { animation: none !important; }
     .browser :global(img), .shot :global(img) { transition: none; }
     :global(html) { scroll-snap-type: none !important; }
   }
@@ -604,6 +668,13 @@ const steps = [
     :global(body > main) { padding: 0 !important; margin: 0 !important; }
     :global(*) { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
     .deck-nav, .deck-controls, .start { display: none !important; }
+    :global(.deck a[href])::after, :global(.deck a)::after { content: none !important; }
+    .slide-foot { display: flex; position: absolute; left: 12mm; right: 12mm; bottom: 6mm; z-index: 2; justify-content: space-between; font-size: 7.5pt; font-weight: 700; letter-spacing: .08em; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 2.5mm; }
+    .slide.ns .slide-foot { color: rgba(226, 230, 255, .55); border-top-color: rgba(255, 255, 255, .12); }
+    .slide::after { animation: none !important; }
+    .slide[data-num]::before { font-size: 30mm; top: 6mm; right: 10mm; }
+    .re-grid { grid-template-columns: 1.55fr 1fr; } .re-feature { grid-template-columns: 1.25fr 1fr; }
+    .slide { padding: 10mm 0 16mm !important; }
     .slide:not(.ns) { background: var(--bg) !important; } .slide.alt { background: var(--bg-card) !important; }
     .slide { min-height: 0; height: 210mm; padding: 12mm 0; break-after: page; page-break-after: always; overflow: hidden; }
     .slide:last-child { break-after: auto; page-break-after: auto; }
@@ -614,7 +685,7 @@ const steps = [
     .grid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .groups { grid-template-columns: 2fr 3fr; } .grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid-auto.cols3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .grid-auto.cols2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .flow, .timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .cover-grid { grid-template-columns: 1fr 1fr; } .close-grid { grid-template-columns: 1.3fr .7fr; } .two { grid-template-columns: 1.15fr .85fr; }
+    .cover-grid { grid-template-columns: 1fr 1fr; } .close-grid { grid-template-columns: 1.3fr .7fr; } .qr-box { width: 50mm; } .two { grid-template-columns: 1.15fr .85fr; }
     .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   }
 </style>
