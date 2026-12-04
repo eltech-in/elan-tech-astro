@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import commerce from '../../assets/uae/market-commerce.avif';
+import systems from '../../assets/uae/market-systems.avif';
+import integrations from '../../assets/uae/market-integrations.avif';
+import market from '../../assets/uae/market-collaboration.avif';
+import bilingual from '../../assets/uae/market-bilingual.avif';
+
+const photos = { commerce, systems, integrations, market, bilingual };
+const { variant = 'market' } = Astro.props as { variant?: keyof typeof photos };
+---
+<Image
+  src={photos[variant] ?? market}
+  alt=""
+  widths={[480, 768, 1120]}
+  sizes="(min-width: 1024px) 560px, 92vw"
+  loading={variant === 'market' ? 'eager' : 'lazy'}
+  class="market-photo"
+/>
+<style>
+  .market-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    border-radius: 1rem;
+  }
+</style>

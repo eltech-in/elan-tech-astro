@@ -25,9 +25,7 @@ import shotConference from '../assets/uae/conference.png';
 import shotSociety from '../assets/uae/society.png';
 import shotPms from '../assets/uae/pms.png';
 import shotCms from '../assets/uae/central-cms.png';
-import visCommerce from '../assets/uae/vis-ecommerce.png';
-import visCrm from '../assets/uae/vis-crm.png';
-import visIntegrations from '../assets/uae/vis-integrations.png';
+import MarketArtwork from '../components/international/MarketArtwork.astro';
 import siteHealthyGenie from '../assets/uae/site-healthygenie.png';
 import siteRangresha from '../assets/uae/site-rangresha.png';
 import videoPoster from '../assets/uae/dubai-video-poster.jpg';
@@ -70,10 +68,10 @@ const whatsapp = 'https://wa.me/918788834630';
 const platforms = ['Shopify', 'Medusa.js', 'Zoho Commerce', 'Payload CMS', 'Directus', 'ERPNext', 'Next.js', 'Astro', 'Node.js', 'NestJS', 'PostgreSQL', 'MySQL'];
 
 const capabilities = [
-  { title: 'Ecommerce that fits the operation', href: '/services/ecommerce/', text: 'Shopify, Medusa.js or Zoho Commerce implementation and customisation, selected around catalogue complexity, checkout requirements, subscriptions and the team maintaining the store.', image: visCommerce, span: 'lg:col-span-7' },
-  { title: 'Business systems that connect the work', href: '/services/custom-crm-erp-solutions/', text: 'Custom CRM and ERP workflows, ERPNext customisation and scoped integrations for enquiries, approvals, stock and reporting. Discovery establishes which existing systems should remain.', image: visCrm, span: 'lg:col-span-5' },
-  { title: 'Content across languages and channels', href: '/services/headless-cms-development/', text: 'Payload CMS or Directus for structured content and publishing permissions. English and Arabic content architecture, language switching and right-to-left interfaces can be separately scoped.', image: null, span: 'lg:col-span-5' },
-  { title: 'Integrations, validated first', href: '/services/integrations/', text: 'Payment gateways, shipping, accounting and CRM connections are confirmed with each provider before a feature is promised.', image: visIntegrations, span: 'lg:col-span-7' },
+  { title: 'Ecommerce that fits the operation', href: '/services/ecommerce/', text: 'Shopify, Medusa.js or Zoho Commerce implementation and customisation, selected around catalogue complexity, checkout requirements, subscriptions and the team maintaining the store.', image: 'commerce', span: 'lg:col-span-7' },
+  { title: 'Business systems that connect the work', href: '/services/custom-crm-erp-solutions/', text: 'Custom CRM and ERP workflows, ERPNext customisation and scoped integrations for enquiries, approvals, stock and reporting. Discovery establishes which existing systems should remain.', image: 'systems', span: 'lg:col-span-5' },
+  { title: 'Content across languages and channels', href: '/services/headless-cms-development/', text: 'Payload CMS or Directus for structured content and publishing permissions. English and Arabic content architecture, language switching and right-to-left interfaces can be separately scoped.', image: 'bilingual', span: 'lg:col-span-5' },
+  { title: 'Integrations, validated first', href: '/services/integrations/', text: 'Payment gateways, shipping, accounting and CRM connections are confirmed with each provider before a feature is promised.', image: 'integrations', span: 'lg:col-span-7' },
 ];
 
 // Which UAE buyers each product suits. Titles, links and stacks come from products.ts.
@@ -188,7 +186,7 @@ const ICONS: Record<string, string> = {
                 <a href={c.href} class="more">Explore the service <span aria-hidden="true">→</span></a>
               </div>
               {c.image ? (
-                <div class="card-art"><Image src={c.image} alt="" widths={[640, 1040]} sizes="(min-width: 1024px) 560px, 92vw" /></div>
+                <div class="card-art"><MarketArtwork variant={c.image} /></div>
               ) : (
                 <div class="card-art bilingual" aria-hidden="true">
                   <div class="bl-bar"><span class="on">English</span><span lang="ar" dir="rtl">العربية</span></div>
@@ -225,15 +223,15 @@ const ICONS: Record<string, string> = {
               <a class="yt" href={`https://www.youtube.com/watch?v=${YOUTUBE_ID}`} data-yt={YOUTUBE_ID} target="_blank" rel="noopener noreferrer">
                 <Image src={videoPoster} alt="" widths={[640, 1280]} sizes="(min-width: 1024px) 620px, 92vw" />
                 <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg></span>
-                <span class="sr-only">Play the 90-second introduction video (YouTube)</span>
+                <span class="sr-only">Play the introduction video (YouTube)</span>
               </a>
             ) : (
-              <video controls playsinline preload="none" poster="/videos/elan-dubai-introduction.jpg">
-                <source src="/videos/elan-dubai-introduction.mp4" type="video/mp4" />
-                <a href="/videos/elan-dubai-introduction.mp4">Watch the introduction (MP4)</a>
+              <video controls playsinline preload="none" poster="/videos/elan-dubai-services-reel.jpg">
+                <source src="/videos/elan-dubai-services-reel.mp4" type="video/mp4" />
+                <a href="/videos/elan-dubai-services-reel.mp4">Watch the services reel (MP4)</a>
               </video>
             )}
-            <figcaption>Our 90-second introduction: every service and product, built in Nagpur since 2002.</figcaption>
+            <figcaption>eLan Technology’s UAE services reel: website design and development, branding, eCommerce, multilingual CMS, CRM and ERP, integrations, mobile apps and portals, accessibility and privacy, SEO and digital marketing, and ongoing maintenance. On-screen text with an instrumental soundtrack.</figcaption>
           </figure>
         </div>
       </section>

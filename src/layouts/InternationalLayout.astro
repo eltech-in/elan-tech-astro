@@ -5,6 +5,7 @@ import AuditPrice from '../components/AuditPrice.astro';
 import NdaExperienceNote from '../components/international/NdaExperienceNote.astro';
 import { isIndexedLocationSlug } from '../data/indexPolicy';
 import Breadcrumb from '../components/Breadcrumb.astro';
+import MarketArtwork from '../components/international/MarketArtwork.astro';
 import ServicesCloud from '../components/ServicesCloud.astro';
 import InternationalPrivacyNotice from '../components/international/InternationalPrivacyNotice.astro';
 import JurisdictionCompliance from '../components/international/JurisdictionCompliance.astro';
@@ -70,14 +71,15 @@ const allSchemas = [svc, crumbSchema, ...(faq ? [faq] : []), ...extraSchema];
   noindex={noindex}
 >
   <!-- International Hero -->
-  <section class="relative overflow-hidden bg-gradient-to-br from-[var(--bg)] to-[var(--bg-card)] px-4 py-20 sm:px-6 lg:px-8">
+  <section class="country-sky relative overflow-hidden px-4 py-16 sm:px-6 lg:px-8" aria-labelledby="country-heading">
     <!-- Background accent glow -->
     <div
       class="pointer-events-none absolute -top-40 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-[var(--accent)]/10 blur-3xl"
       aria-hidden="true"
     ></div>
 
-    <div class="relative mx-auto max-w-4xl text-center">
+    <div class="country-grid relative mx-auto max-w-7xl">
+      <div>
       <!-- Breadcrumb -->
       <div class="mb-6 flex justify-center">
         <Breadcrumb items={breadcrumbs} />
@@ -89,7 +91,7 @@ const allSchemas = [svc, crumbSchema, ...(faq ? [faq] : []), ...extraSchema];
         Serving {country.name} businesses
       </p>
 
-      <h1 class="font-heading text-4xl font-bold leading-tight text-[var(--text)] sm:text-5xl lg:text-6xl">
+      <h1 id="country-heading" class="font-heading text-4xl font-bold leading-tight text-[var(--text)] sm:text-5xl lg:text-6xl">
         {heading}
       </h1>
 
@@ -129,6 +131,8 @@ const allSchemas = [svc, crumbSchema, ...(faq ? [faq] : []), ...extraSchema];
           Accessibility quick check <AuditPrice kind="accessibility" currency={localCurrency} from={false} class="font-semibold text-[var(--text)]" />
         </>)}
       </p>
+      </div>
+      <div class="country-art"><MarketArtwork /></div>
     </div>
   </section>
 
@@ -145,3 +149,15 @@ const allSchemas = [svc, crumbSchema, ...(faq ? [faq] : []), ...extraSchema];
   {/* Cross-link block - every country page links to all services. */}
   <ServicesCloud location={country.name} />
 </BaseLayout>
+<style>
+  .country-sky {
+    --text:#f7f9ff; --text-dim:#d3def3; --text-muted:#b5c6e5; --accent:#7ae6d3;
+    --bg:#0a142b; --bg-card:#192848; --border:#52688c;
+    background:radial-gradient(ellipse at 85% 15%,#263b73 0%,transparent 55%), radial-gradient(circle at 12% 90%,#123f4c 0%,transparent 45%),#0a142b;
+  }
+  .country-grid { display:grid; align-items:center; gap:2rem; text-align:center; }
+  .country-art { width:min(100%,34rem); margin-inline:auto; }
+  @media(min-width:64rem) {
+    .country-grid { grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); }
+  }
+</style>
