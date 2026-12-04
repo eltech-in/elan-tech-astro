@@ -7,6 +7,7 @@ import WhatsAppFloat from '../components/WhatsAppFloat.astro';
 import StickyContactBar from '../components/StickyContactBar.astro';
 import VentureSlideIn from '../components/VentureSlideIn.astro';
 import ConsentManager from '../components/ConsentManager.astro';
+import AgentTools from '../components/AgentTools.astro';
 import { PRICE_SYMBOLS } from '../data/auditPricing';
 import '../styles/globals.css';
 
@@ -23,6 +24,9 @@ interface Props {
 }
 
 const { title, description, canonical, ogImage, ogType, noindex, schema, geo, standalone = false } = Astro.props;
+// Markdown copy of this page for AI agents, written by scripts/build-markdown.mjs (not for the 404 page).
+const pagePath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const markdownHref = /^\/404\/?$/.test(pagePath) ? null : `${pagePath}index.md`;
 ---
 <!DOCTYPE html>
 <html lang="en" class="light">
@@ -49,6 +53,7 @@ const { title, description, canonical, ogImage, ogType, noindex, schema, geo, st
       schema={schema}
       geo={geo}
     />
+    {markdownHref && <link rel="alternate" type="text/markdown" href={markdownHref} />}
     <!-- Google Site Verification -->
     <meta name="google-site-verification" content="IdIodnKz_eIT0o2_-Gqgs_o-jQTYPXBUu41aalM_E7o" />
 
@@ -201,6 +206,7 @@ const { title, description, canonical, ogImage, ogType, noindex, schema, geo, st
     {!standalone && <StickyContactBar />}
     {!standalone && <VentureSlideIn />}
     <ConsentManager standalone={standalone} />
+    <AgentTools />
     {!standalone && <div class="h-20 lg:hidden" aria-hidden="true"></div>}
     <script is:inline define:vars={{ PRICE_SYMBOLS }}>
       // Show paid-audit prices in the visitor's currency, chosen from the device time zone only

@@ -183,6 +183,14 @@ RewriteRule ^success$           /thank-you                [L,R=301]
 RewriteRule ^blog/web-design/wordpress-vs-custom-website$    /blog/web-design/wordpress-vs-custom-website/   [L,R=301]
 RewriteRule ^web-design-company-hyderabad$                   /web-design-company-hyderabad/                   [L,R=301]
 
+# ─── 8b. Markdown for AI agents ─────────────────────────────────────────────
+# A request that asks for Markdown (Accept: text/markdown) gets the page's index.md,
+# written beside index.html by scripts/build-markdown.mjs. Browsers never send this type,
+# so people always get HTML. The same file is also reachable directly at /<page>/index.md.
+RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteCond %{DOCUMENT_ROOT}/$1index.md -f
+RewriteRule ^(.*/)?$ /$1index.md [L]
+
 # ─── 8. Fallback rewrite: serve /foo/index.html for non-directory paths ────
 # Primary mechanism: Apache mod_dir (DirectorySlash on by default) 301s /foo
 # to /foo/ for real directories, then DirectoryIndex serves index.html.
@@ -203,6 +211,9 @@ ErrorDocument 404 /404.html
 AddType text/vcard .vcf
 AddType video/mp4 .mp4
 AddType image/avif .avif
+# Markdown copies of pages for AI agents (see 8b).
+AddType text/markdown .md
+AddCharset utf-8 .md
 
 # ─── 10. Security headers ───────────────────────────────────────────────────
 <IfModule mod_headers.c>
@@ -245,6 +256,23 @@ AddType image/avif .avif
   # HTML: always revalidate (so updates ship instantly)
   <FilesMatch "\.html$">
     Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+
+  # Pages: the response depends on Accept (HTML or Markdown, see 8b). The Link header
+  # (RFC 8288) points agents at the page's Markdown copy and the site's llms.txt.
+  # "index.md" is relative, so it resolves against each page's own URL.
+  <Files "index.html">
+    Header merge Vary "Accept"
+    Header add Link "<index.md>; rel=\"alternate\"; type=\"text/markdown\""
+    Header add Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+  </Files>
+
+  # Markdown copies: kept out of search results (the HTML page is the canonical one) and
+  # never stored by shared caches, so a CDN cannot hand Markdown to a browser.
+  <FilesMatch "\.md$">
+    Header merge Vary "Accept"
+    Header set Cache-Control "private, max-age=0, must-revalidate"
+    Header set X-Robots-Tag "noindex"
   </FilesMatch>
 
   # Sitemap & robots: 1 hour

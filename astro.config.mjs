@@ -17,7 +17,9 @@ export default defineConfig({
 
   build: {
     format: 'directory',
-    inlineStylesheets: 'always',
+    // 4 Dec 2026: the site stylesheet (~145 KB) is one cached file instead of being pasted into
+    // every page; only small per-page styles (under 4 KB) stay inline.
+    inlineStylesheets: 'auto',
   },
 
   integrations: [

@@ -1,4 +1,9 @@
+# Content signals (https://contentsignals.org/): how content on this site may be used.
+# search: building a search index and showing links and short excerpts in results.
+# ai-input: using content as input to AI answers (retrieval, grounding, citations).
+# ai-train: training or fine-tuning AI models.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 # Block API routes
@@ -83,3 +88,4 @@ Sitemap: https://elan-tech.net/sitemap-index.xml
 # Agent-readable summary (services, pricing, key pages) for AI crawlers/agents
 # See: https://llmstxt.org
 # Llms: https://elan-tech.net/llms.txt
+# Markdown versions of pages: send Accept: text/markdown, or append index.md to a page URL.

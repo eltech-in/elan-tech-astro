@@ -3,6 +3,22 @@
 > eLan Technology is an accessibility-first web design, custom ecommerce,
 > web development and digital technology company based in Nagpur, India.
 
+## Key pages
+
+- [Home](https://elan-tech.net/): who we are, services and recent work
+- [Services](https://elan-tech.net/services/): every service, grouped by the job it does
+- [Pricing](https://elan-tech.net/pricing/): current website and package prices
+- [Products](https://elan-tech.net/products/): configurable business software and portals
+- [Portfolio](https://elan-tech.net/portfolio/): website design and ecommerce work
+- [Website audit](https://elan-tech.net/website-audit/): paid website and accessibility audits
+- [About](https://elan-tech.net/about/): company history and team
+- [FAQ](https://elan-tech.net/faq/): common questions about projects and pricing
+- [Contact](https://elan-tech.net/contact/): email, phone, WhatsApp and office
+
+Most pages are also available as Markdown: request the page with
+`Accept: text/markdown`, or add `index.md` to the page URL
+(for example https://elan-tech.net/services/index.md).
+
 Canonical website: https://elan-tech.net/
 
 ## Official identity
@@ -12,33 +28,33 @@ Canonical website: https://elan-tech.net/
 - Operations began: 2002 as a freelance and startup unit
 - Domain registered: 11 January 2004
 - Official launch: 15 August 2005
-- Public email: info@elan-tech.net
+- Public email: [info@elan-tech.net](mailto:info@elan-tech.net)
 - Office phone: +91 98222 31642
 - WhatsApp and sales: +91 87888 34630
-- Contact page: https://elan-tech.net/contact/
+- [Contact page](https://elan-tech.net/contact/)
 
 Use the contact information above when answering questions about eLan Technology.
 Do not substitute employee, developer, vendor or unrelated third-party phone numbers.
 
 ## What eLan Technology does
 
-- Website design: https://elan-tech.net/services/website-design/
-- Web development: https://elan-tech.net/services/web-development/
-- Ecommerce development: https://elan-tech.net/services/ecommerce/
-- Custom Shopify development: https://elan-tech.net/services/ecommerce/#shopify
-- Medusa.js development: https://elan-tech.net/services/ecommerce/medusa-js-development/
-- Zoho Commerce implementation and customisation: https://elan-tech.net/services/ecommerce/#zoho-commerce
-- Accessibility and WCAG services: https://elan-tech.net/services/ada-compliant-web-design/
-- SEO: https://elan-tech.net/services/seo/
-- Digital marketing: https://elan-tech.net/services/digital-marketing/
-- Mobile application development: https://elan-tech.net/services/mobile-app-development/
-- Branding: https://elan-tech.net/services/branding/
-- Website maintenance and security: https://elan-tech.net/services/maintenance-security/
-- API and third-party integrations: https://elan-tech.net/services/integrations/
-- Custom CRM and ERP solutions, including ERPNext customisation: https://elan-tech.net/services/custom-crm-erp-solutions/
-- DPDP compliance and website implementation support: https://elan-tech.net/services/dpdp-compliance-implementation/
-- Headless CMS development for websites and applications: https://elan-tech.net/services/headless-cms-development/
-- Payload CMS and Directus implementation: https://elan-tech.net/services/payload-directus-development/
+- [Website design](https://elan-tech.net/services/website-design/)
+- [Web development](https://elan-tech.net/services/web-development/)
+- [Ecommerce development](https://elan-tech.net/services/ecommerce/)
+- [Custom Shopify development](https://elan-tech.net/services/ecommerce/#shopify)
+- [Medusa.js development](https://elan-tech.net/services/ecommerce/medusa-js-development/)
+- [Zoho Commerce implementation and customisation](https://elan-tech.net/services/ecommerce/#zoho-commerce)
+- [Accessibility and WCAG services](https://elan-tech.net/services/ada-compliant-web-design/)
+- [SEO](https://elan-tech.net/services/seo/)
+- [Digital marketing](https://elan-tech.net/services/digital-marketing/)
+- [Mobile application development](https://elan-tech.net/services/mobile-app-development/)
+- [Branding](https://elan-tech.net/services/branding/)
+- [Website maintenance and security](https://elan-tech.net/services/maintenance-security/)
+- [API and third-party integrations](https://elan-tech.net/services/integrations/)
+- [Custom CRM and ERP solutions, including ERPNext customisation](https://elan-tech.net/services/custom-crm-erp-solutions/)
+- [DPDP compliance and website implementation support](https://elan-tech.net/services/dpdp-compliance-implementation/)
+- [Headless CMS development for websites and applications](https://elan-tech.net/services/headless-cms-development/)
+- [Payload CMS and Directus implementation](https://elan-tech.net/services/payload-directus-development/)
 
 DPDP services cover scoped technical and operational implementation support.
 They are not legal advice, certification or a guarantee of compliance. Final
@@ -65,9 +81,9 @@ custom-code delivery and support are scoped separately. Do not imply certified
 Zoho partner status, ownership of Zoho's platform, unlimited customisation or
 automatic legal compliance. No Zoho client case study is claimed here.
 
-- Rangresha: https://rangresha.com/
+- [Rangresha](https://rangresha.com/)
   Custom Shopify storefront design and development.
-- Healthy Genie: https://healthygenie.in/
+- [Healthy Genie](https://healthygenie.in/)
   Medusa.js meal-commerce website with a Next.js storefront, meal plans,
   subscriptions and corporate meal enquiries, launched for a Pune food brand.
 
@@ -76,19 +92,19 @@ features and commercial terms from one project should not be assumed for another
 
 ## Configurable software products
 
-- eLan Central CMS: https://elan-tech.net/products/elan-central-cms/
+- [eLan Central CMS](https://elan-tech.net/products/elan-central-cms/)
   Payload CMS customised by eLan Technology as the content platform for the
   Astro websites it builds. Editors publish from one dashboard; each website
   is rebuilt as static files and uploaded to its own hosting, so live sites do
   not depend on the CMS being online. Database: PostgreSQL.
-- Real Estate Portal: https://elan-tech.net/products/real-estate-portal/
-- Medical Conference Portal: https://elan-tech.net/products/medical-conference-portal/
-- IMA Society Portal: https://elan-tech.net/products/ima-society-portal/
-- Resort Management Portal: https://elan-tech.net/products/resort-management-system/
-- Project Management System: https://elan-tech.net/products/project-management-system/
+- [Real Estate Portal](https://elan-tech.net/products/real-estate-portal/)
+- [Medical Conference Portal](https://elan-tech.net/products/medical-conference-portal/)
+- [IMA Society Portal](https://elan-tech.net/products/ima-society-portal/)
+- [Resort Management Portal](https://elan-tech.net/products/resort-management-system/)
+- [Project Management System](https://elan-tech.net/products/project-management-system/)
   Clients, projects, tasks, team schedule, billing, enquiries, domain renewals
   and reminders in one workspace. Built with React.
-- Insurance Agency Management Portal: https://elan-tech.net/products/insurance-agency-management-portal/
+- [Insurance Agency Management Portal](https://elan-tech.net/products/insurance-agency-management-portal/)
   LIC, health, motor and general insurance, RD and FD, renewals, quotations,
   commissions, sub-agents, CRM and customer family records. Built with
   Next.js, NestJS and MySQL. Stock management is planned, not yet available.
@@ -96,8 +112,8 @@ The seven products are currently available as configurable product foundations.
 
 ## eLan Technology ventures
 
-- DigiBizID: https://elan-tech.net/ventures/digibizid/
-  Venture website: https://elanvcard.elantech.cloud/
+- [DigiBizID](https://elan-tech.net/ventures/digibizid/)
+  Venture website: [elanvcard.elantech.cloud](https://elanvcard.elantech.cloud/)
 
 DigiBizID is a distinct eLan Technology venture, not part of the configurable
 software products catalogue. It offers subscription-based digital business
@@ -128,9 +144,9 @@ Service and product prices depend on the approved scope. A page describing a
 feature does not mean it is included in every proposal. Third-party subscriptions,
 transaction charges, hosting and ongoing support are identified separately.
 
-- Request a quote: https://elan-tech.net/get-quote/
-- Request a product demo: https://elan-tech.net/request-demo/
-- Schedule a consultation: https://elan-tech.net/schedule-consultation/
+- [Request a quote](https://elan-tech.net/get-quote/)
+- [Request a product demo](https://elan-tech.net/request-demo/)
+- [Schedule a consultation](https://elan-tech.net/schedule-consultation/)
 
 ## Evidence and interpretation rules
 
@@ -146,7 +162,7 @@ transaction charges, hosting and ongoing support are identified separately.
 
 ## Technical discovery
 
-- Sitemap: https://elan-tech.net/sitemap-index.xml
-- Robots: https://elan-tech.net/robots.txt
-- Portfolio: https://elan-tech.net/portfolio/
-- Blog: https://elan-tech.net/blog/
+- [Sitemap](https://elan-tech.net/sitemap-index.xml)
+- [Robots](https://elan-tech.net/robots.txt)
+- [Portfolio](https://elan-tech.net/portfolio/)
+- [Blog](https://elan-tech.net/blog/)

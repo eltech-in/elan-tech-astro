@@ -1,0 +1,108 @@
+---
+// WebMCP tools for in-browser AI agents (4 Dec 2026). Registered on page load with
+// navigator.modelContext.registerTool() when the browser supports it; otherwise nothing runs.
+// Every tool is read-only: agents can read pages, prices and contact details, but enquiries are
+// still sent by the visitor on the contact or quote page (those forms need a person, a phone
+// number and the spam check). Page text comes from the Markdown copies built by
+// scripts/build-markdown.mjs, so nothing extra is added to each page.
+---
+<script>
+  import { COMPANY } from '../data/company';
+
+  type ToolResult = { content: { type: 'text'; text: string }[]; isError?: boolean };
+  type Tool = {
+    name: string;
+    description: string;
+    inputSchema: Record<string, unknown>;
+    annotations?: { readOnlyHint?: boolean };
+    execute: (input: Record<string, unknown>) => Promise<ToolResult>;
+  };
+  type ModelContext = { registerTool?: (tool: Tool) => unknown };
+
+  const text = (value: string, isError = false): ToolResult => ({ content: [{ type: 'text', text: value }], ...(isError ? { isError } : {}) });
+
+  // Same-site page paths only, normalised to the trailing-slash form the site uses.
+  function pagePath(input: unknown): string | null {
+    const raw = typeof input === 'string' && input.trim() ? input.trim() : location.pathname;
+    let url: URL;
+    try {
+      url = new URL(raw, location.origin);
+    } catch {
+      return null;
+    }
+    if (url.origin !== location.origin || url.pathname.includes('..')) return null;
+    const path = url.pathname.replace(/index\.(html|md)$/, '');
+    return path.endsWith('/') ? path : `${path}/`;
+  }
+
+  async function markdown(path: string): Promise<ToolResult> {
+    const response = await fetch(`${path}index.md`, { headers: { Accept: 'text/markdown' } });
+    if (!response.ok) return text(`No page found at ${path}. Call list_site_pages for the main pages.`, true);
+    return text(await response.text());
+  }
+
+  const tools: Tool[] = [
+    {
+      name: 'get_page_content',
+      description: 'Read a page of elan-tech.net as Markdown (main content only, no navigation). Defaults to the page the visitor is on.',
+      inputSchema: {
+        type: 'object',
+        properties: { path: { type: 'string', description: 'Page path on elan-tech.net, for example /services/ecommerce/. Leave empty for the current page.' } },
+      },
+      annotations: { readOnlyHint: true },
+      execute: async ({ path }) => {
+        const clean = pagePath(path);
+        return clean ? markdown(clean) : text('Only pages on elan-tech.net can be read.', true);
+      },
+    },
+    {
+      name: 'list_site_pages',
+      description: 'List the main pages of eLan Technology (services, products, pricing, portfolio, contact) with links and short facts, from llms.txt.',
+      inputSchema: { type: 'object', properties: {} },
+      annotations: { readOnlyHint: true },
+      execute: async () => {
+        const response = await fetch('/llms.txt');
+        return response.ok ? text(await response.text()) : text('The page list is not available right now.', true);
+      },
+    },
+    {
+      name: 'get_pricing',
+      description: 'Current eLan Technology website packages and prices. Final prices depend on the approved scope.',
+      inputSchema: { type: 'object', properties: {} },
+      annotations: { readOnlyHint: true },
+      execute: async () => markdown('/pricing/'),
+    },
+    {
+      name: 'get_contact_details',
+      description: 'eLan Technology contact details, office hours and the pages where a visitor can send an enquiry, request a quote or book an audit.',
+      inputSchema: { type: 'object', properties: {} },
+      annotations: { readOnlyHint: true },
+      execute: async () => text(JSON.stringify({
+        company: COMPANY.name,
+        email: COMPANY.email,
+        officePhone: COMPANY.officePhone.display,
+        whatsapp: COMPANY.whatsapp.display,
+        address: COMPANY.address,
+        hours: [COMPANY.hours.weekdayLabel, COMPANY.hours.saturdayLabel, COMPANY.hours.sundayLabel],
+        enquiries: {
+          contact: `${COMPANY.siteUrl}/contact/`,
+          quote: `${COMPANY.siteUrl}/get-quote/`,
+          productDemo: `${COMPANY.siteUrl}/request-demo/`,
+          paidWebsiteAudit: `${COMPANY.siteUrl}/website-audit/`,
+        },
+        note: 'Enquiry forms are sent by the visitor. They need a name, email and a phone or WhatsApp number with the country code.',
+      }, null, 2)),
+    },
+  ];
+
+  const modelContext = (navigator as Navigator & { modelContext?: ModelContext }).modelContext;
+  if (modelContext?.registerTool) {
+    for (const tool of tools) {
+      try {
+        modelContext.registerTool(tool);
+      } catch (error) {
+        console.warn(`WebMCP: could not register ${tool.name}`, error);
+      }
+    }
+  }
+</script>

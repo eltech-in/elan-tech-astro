@@ -66,17 +66,29 @@ function fileNotExists(rel) {
   return !existsSync(join(DIST, rel));
 }
 
+// A page's text plus the stylesheets it links (4 Dec 2026: site CSS moved out of the HTML into
+// cached /_astro/*.css files), so style checks still see the CSS a page actually loads.
+function distText(rel) {
+  const content = readFileSync(join(DIST, rel), 'utf8');
+  if (!rel.endsWith('.html')) return content;
+  const css = [...content.matchAll(/<link rel="stylesheet" href="\/(_astro\/[^"]+\.css)"/g)]
+    .map(([, href]) => join(DIST, href))
+    .filter((path) => existsSync(path))
+    .map((path) => readFileSync(path, 'utf8'));
+  return [content, ...css].join('\n');
+}
+
 function fileContains(rel, ...needles) {
   const path = join(DIST, rel);
   if (!existsSync(path)) return false;
-  const content = readFileSync(path, 'utf8');
+  const content = distText(rel);
   return needles.every(n => content.includes(n));
 }
 
 function fileNotContains(rel, needle) {
   const path = join(DIST, rel);
   if (!existsSync(path)) return true;
-  return !readFileSync(path, 'utf8').includes(needle);
+  return !distText(rel).includes(needle);
 }
 
 function sourceFiles(directory) {
@@ -1050,6 +1062,33 @@ check('Location pages lead with local proof and delivery, with current prices an
 check('UAE company profile is unlisted and makes no UAE office or client claim', fileContains('profile/uae/index.html',
   '<meta name="robots" content="noindex,nofollow">', 'Digital upgrades for', 'Illustrative example', 'Sample screen', 'None is presented as a UAE project', 'There is no eLan office in the UAE', 'LinkedIn recommendation', 'Bob G.', 'Technologies and industries')
   && fileNotContains('profile/uae/index.html', 'affordable') && !readFileSync(join(DIST, 'sitemap-0.xml'), 'utf8').includes('/profile/'));
+section('Agent readiness (4 Dec 2026)');
+{
+  const sitemapXml = existsSync(join(DIST, 'sitemap-0.xml')) ? readFileSync(join(DIST, 'sitemap-0.xml'), 'utf8') : '';
+  const urlCount = (sitemapXml.match(/<url>/g) || []).length;
+  const lastmodCount = (sitemapXml.match(/<lastmod>\d{4}-\d{2}-\d{2}T[^<]+<\/lastmod>/g) || []).length;
+  check('Sitemap gives every URL a lastmod date', urlCount > 50 && lastmodCount === urlCount, `${lastmodCount} of ${urlCount}`);
+  check('robots.txt declares content signals', /^Content-Signal: search=yes, ai-input=yes, ai-train=yes$/m.test(readFileSync(join(DIST, 'robots.txt'), 'utf8')));
+  const llms = readFileSync(join(DIST, 'llms.txt'), 'utf8');
+  const llmsLinks = (llms.match(/\]\(https:\/\/[^)]+\)/g) || []).length;
+  check('llms.txt follows the format: title, summary, sections of Markdown links', /^# eLan Technology\n\n> /.test(llms) && /^## Key pages$/m.test(llms) && llmsLinks >= 40 && !/^\s*- [^[\n]*: https:\/\//m.test(llms), `${llmsLinks} links`);
+
+  const pagesWithMain = generatedHtmlFiles(DIST).filter((path) => !path.includes(`${DIST}/api/`) && path.endsWith('index.html') && readFileSync(path, 'utf8').includes('<main'));
+  const missingMd = pagesWithMain.filter((path) => !existsSync(path.replace(/index\.html$/, 'index.md')));
+  check('Every page has a Markdown copy (index.md)', pagesWithMain.length > 100 && missingMd.length === 0, missingMd.slice(0, 3).join(', '));
+  const homeMd = readFileSync(join(DIST, 'index.md'), 'utf8');
+  check('Markdown copies hold page text only (front matter, no markup)', homeMd.startsWith('---\ntitle: ') && homeMd.includes('url: https://elan-tech.net/') && !/<(script|style|svg|div)\b/.test(homeMd) && homeMd.length < 30000);
+  check('Pages advertise their Markdown copy', fileContains('index.html', '<link rel="alternate" type="text/markdown" href="/index.md">') && fileContains('services/ecommerce/index.html', 'href="/services/ecommerce/index.md"') && fileNotContains('404.html', '<link rel="alternate" type="text/markdown"'));
+  const htaccess = readFileSync(join(DIST, '.htaccess'), 'utf8');
+  check('Server sends Markdown for Accept: text/markdown, with Vary and Link headers', htaccess.includes('RewriteCond %{HTTP_ACCEPT} text/markdown [NC]') && htaccess.includes('RewriteRule ^(.*/)?$ /$1index.md [L]') && htaccess.includes('Header merge Vary "Accept"') && htaccess.includes('Header add Link "<index.md>; rel=\\"alternate\\"; type=\\"text/markdown\\""') && htaccess.includes('Header add Link "</llms.txt>; rel=\\"describedby\\"') && htaccess.includes('Header set Cache-Control "private, max-age=0, must-revalidate"'));
+  check('Markdown rule runs before the index.html fallback', htaccess.indexOf('RewriteCond %{HTTP_ACCEPT} text/markdown') < htaccess.indexOf('RewriteRule ^(.+?)/?$ /$1/index.html [L]'));
+  check('WebMCP tools register on page load (read-only)', fileContains('index.html', 'registerTool', 'get_page_content', 'list_site_pages', 'get_pricing', 'get_contact_details', 'readOnlyHint') && fileNotContains('index.html', 'toolautosubmit'));
+  const homeHtml = readFileSync(join(DIST, 'index.html'), 'utf8');
+  const biggestInlineStyle = Math.max(0, ...[...homeHtml.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1].length));
+  check('Site stylesheet is a cached file, not pasted into each page', homeHtml.includes('<link rel="stylesheet" href="/_astro/') && biggestInlineStyle < 8000, `largest inline style ${biggestInlineStyle} bytes`);
+  check('Portfolio page has one main landmark', (readFileSync(join(DIST, 'portfolio/index.html'), 'utf8').match(/<main\b/g) || []).length === 1);
+}
+
 section('W  Location-page index policy (src/data/indexPolicy.ts)');
 const indexedLocations = ['nagpur', 'pune', 'raipur', 'usa', 'canada', 'australia', 'japan', 'new-zealand', 'dubai-uae'];
 const noindexLocations = [

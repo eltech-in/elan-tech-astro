@@ -51,6 +51,9 @@ jobs:
 
       - uses: actions/checkout@v7
         if: steps.freeze.outputs.frozen != 'true'
+        with:
+          # Full history: scripts/sitemap-lastmod.mjs dates each page by its last commit.
+          fetch-depth: 0
 
       - uses: actions/setup-node@v7
         if: steps.freeze.outputs.frozen != 'true'
