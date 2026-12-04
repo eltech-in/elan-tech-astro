@@ -116,7 +116,8 @@ export const products: Product[] = [
       { group: 'Integrations', items: ['Google Maps', 'Razorpay', 'AWS S3'] },
       { group: 'Delivery', items: ['Cloudflare'] },
     ],
-    demoUrl: 'https://propertycab.elantech.cloud/',
+    // eLan Real Estate: eLan Technology's own white-label demo of this portal (4 Dec 2026).
+    demoUrl: 'https://elanrealestate.elantech.cloud/',
   },
   {
     id: 'medical-conference-portal',

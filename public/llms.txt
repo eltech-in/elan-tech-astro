@@ -123,8 +123,8 @@ subscription.
 ### Real Estate Portal commercial model
 
 - The platform can be white-labelled and customised to the approved requirements.
-- PropertyCab is a client implementation and proof of capability. It is not the
-  official name of eLan Technology’s product.
+- Public demo: [eLan Real Estate](https://elanrealestate.elantech.cloud/), eLan
+  Technology’s own white-label build of the portal.
 - One-time development or licensing is commonly available, but the final model
   depends on the requested features and proposal.
 - Client-server deployment is available.

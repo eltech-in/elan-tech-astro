@@ -271,16 +271,6 @@ export const launchingSoon: PortfolioShowcaseItem[] = [
     note: 'Development preview - not the final production website',
   },
   {
-    title: 'PropertyCab',
-    label: 'Real Estate Platform',
-    description: 'A modern property discovery platform for verified residential, commercial and agricultural listings.',
-    image: '/portfolio/propertycab.avif',
-    // propertycab.in is not resolving yet. The elantech.cloud demo is the working
-    // site, so no separate production destination is published until it is live.
-    liveUrl: 'https://propertycab.elantech.cloud/',
-    stack: ['Property Search', 'Custom Development', 'Responsive UX'],
-  },
-  {
     title: 'Chandak Instruments Pvt. Ltd.',
     label: 'Corporate Website · In development',
     description: 'A new company website in development for Chandak Instruments Pvt. Ltd. The preview is a work in progress, not the final production release.',

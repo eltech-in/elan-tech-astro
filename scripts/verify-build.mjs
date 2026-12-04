@@ -647,7 +647,6 @@ check('Commerce platforms are prominent and linked', fileContains(
 ));
 check('Upcoming work includes new previews and retains earlier projects', fileContains(
   'portfolio/index.html',
-  'PropertyCab',
   'Healthy Genie', 'Jog Hospitality', 'Chandak Instruments Pvt. Ltd.',
   'MMSintered', 'AviForge', 'AnyCore BPO', 'MASS Architects', 'New Edge Ventures',
   'CITL',
@@ -676,14 +675,16 @@ check('Alessanddra redesign is identified as a custom Astro build', fileContains
   'custom Astro photography website',
   '/_astro/anirwan.',
 ));
-// propertycab.in does not resolve yet, so the working elantech.cloud demo is the
-// only PropertyCab destination until the production domain is live.
+// 4 Dec 2026 (owner): the eLan Real Estate demo replaces every PropertyCab link and card.
 check('Confirmed launch domains are displayed', fileContains(
   'portfolio/index.html',
   'kenglobal.in',
   'asbimconsulting.com',
-  'propertycab.elantech.cloud',
+  'https://elanrealestate.elantech.cloud/',
 ) && fileNotContains('portfolio/index.html', 'https://propertycab.in/'));
+check('No page links the PropertyCab site; the Real Estate demo is eLan Real Estate', generatedHtmlFiles(DIST).every((path) => !readFileSync(path, 'utf8').includes('propertycab.elantech.cloud'))
+  && fileNotContains('llms.txt', 'propertycab')
+  && fileContains('products/real-estate-portal/index.html', 'href="https://elanrealestate.elantech.cloud/"', 'Try the live demo'));
 check('International client projects are added once to the portfolio', fileContains(
   'portfolio/index.html',
   'Wind-Tech Auto Glass',
@@ -1035,7 +1036,7 @@ await (async () => {
 })();
 check('Products hub is a buying guide and product pages avoid unverified claims', fileContains('products/index.html', 'Configurable Business Software &amp; Portals</h1>', 'For: ', 'Workflow: ', 'Set by your signed proposal')
   && ['real-estate-portal', 'ima-society-portal', 'medical-conference-portal', 'resort-management-system'].every((slug) => fileNotContains(`products/${slug}/index.html`, 'RERA-Ready') && fileNotContains(`products/${slug}/index.html`, 'RERA-ready') && fileNotContains(`products/${slug}/index.html`, 'Live Demo Coming Soon'))
-  && fileContains('products/real-estate-portal/index.html', 'From listing to enquiry to follow-up', 'PropertyCab, a client implementation')
+  && fileContains('products/real-estate-portal/index.html', 'From listing to enquiry to follow-up', 'eLan Real Estate, our own white-label build')
   && fileContains('products/elan-central-cms/index.html', 'headless-cms-development', 'Review')
   && fileNotContains('products/ima-society-portal/index.html', '- eLan | eLan Technology'));
 // 27 Nov 2026 (owner): phone / WhatsApp is required on every enquiry form, in the browser and on the server.

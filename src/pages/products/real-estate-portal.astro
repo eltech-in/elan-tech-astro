@@ -19,7 +19,7 @@ const faqs = [
   { question: 'Does it verify RERA registrations?', answer: 'No. The portal has RERA information fields and optional status badges, but the details are entered and maintained by the portal operator. Verifying registrations remains the operator’s responsibility.' },
   { question: 'How does lead capture work?', answer: 'Enquiry forms and WhatsApp integration feed a lead-tracking view, with follow-up reminders for agents. Who receives which leads, and how they are assigned, is configured for your team.' },
   { question: 'Does it support joint ventures and land categories?', answer: 'Yes. There is a Joint Ventures module that connects land owners with investors, including an NDA step, plus category-specific listings for agricultural, commercial and residential land and plots.' },
-  { question: 'Can I see a demo?', answer: 'Yes. A public demo is linked on this page. It runs on PropertyCab, a client implementation, and shows listings, search and the map view. Your portal carries your own name, and its design is adapted to your brand and workflow. You can also request a guided walkthrough.' },
+  { question: 'Can I see a demo?', answer: 'Yes. A public demo is linked on this page. It is eLan Real Estate, our own white-label build of the portal, and shows listings, search and the map view. Your portal carries your own name, and its design is adapted to your brand and workflow. You can also request a guided walkthrough.' },
   { question: 'How much does it cost?', answer: `Implementation starts from ${startingPrice}. The final figure depends on the modules, branding, integrations and support you need, and is confirmed in a written proposal. Hosting, maintenance, payment-gateway charges and later upgrades are separate unless the proposal includes them.` },
 ];
 
@@ -112,7 +112,7 @@ const techStack = [...new Set((product.stack ?? []).flatMap((group) => group.ite
                class="inline-flex items-center gap-2 rounded-lg px-7 py-3.5 text-sm font-bold text-white hover:-translate-y-0.5 transition-all shadow-xl"
                style={`background: var(${product.cssVar}); box-shadow: 0 12px 30px color-mix(in srgb, var(${product.cssVar}) 40%, transparent);`}
                aria-label={`Open ${product.title} live demo - opens in new tab`}>
-              Try the PropertyCab demo
+              Try the live demo
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
             </a>
           )}
@@ -120,7 +120,7 @@ const techStack = [...new Set((product.stack ?? []).flatMap((group) => group.ite
             Request a walkthrough
           </a>
         </div>
-        <p class="-mt-2 mb-6 text-xs text-white/70">The public demo runs on PropertyCab, a client implementation; your portal carries your own name and branding.</p>
+        <p class="-mt-2 mb-6 text-xs text-white/70">The public demo is eLan Real Estate, our own white-label build; your portal carries your own name and branding.</p>
 
         <div class="flex flex-wrap gap-2">
           {techStack.map((tech) => (
@@ -181,7 +181,7 @@ const techStack = [...new Set((product.stack ?? []).flatMap((group) => group.ite
         <header>
           <p class="text-xs font-bold uppercase tracking-widest mb-2" style={`color: var(${product.cssVar});`}>Clear commercial model</p>
           <h2 id="commercial-model-heading" class="font-heading text-2xl sm:text-3xl font-bold text-[var(--text)]">A product foundation, configured for your business</h2>
-          <p class="mt-3 text-sm leading-relaxed text-[var(--text-dim)]">PropertyCab is a client implementation that demonstrates our real-estate capability. It is not the name of a fixed, identical package sold to every buyer.</p>
+          <p class="mt-3 text-sm leading-relaxed text-[var(--text-dim)]">eLan Real Estate is our white-label demo of the portal. It is not a fixed, identical package sold to every buyer.</p>
         </header>
 
         <div class="grid gap-4 sm:grid-cols-3">
