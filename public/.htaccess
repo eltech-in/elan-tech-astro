@@ -263,8 +263,9 @@ AddCharset utf-8 .md
   # "index.md" is relative, so it resolves against each page's own URL.
   <Files "index.html">
     Header merge Vary "Accept"
-    Header add Link "<index.md>; rel=\"alternate\"; type=\"text/markdown\""
-    Header add Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+    # Single-quoted: LiteSpeed sends backslash-escaped double quotes literally.
+    Header add Link '<index.md>; rel="alternate"; type="text/markdown"'
+    Header add Link '</llms.txt>; rel="describedby"; type="text/plain"'
   </Files>
 
   # Markdown copies: kept out of search results (the HTML page is the canonical one) and
@@ -273,6 +274,8 @@ AddCharset utf-8 .md
     Header merge Vary "Accept"
     Header set Cache-Control "private, max-age=0, must-revalidate"
     Header set X-Robots-Tag "noindex"
+    # LiteSpeed ignores AddCharset; Markdown (RFC 7763) should name its charset.
+    Header set Content-Type "text/markdown; charset=utf-8"
   </FilesMatch>
 
   # Sitemap & robots: 1 hour
