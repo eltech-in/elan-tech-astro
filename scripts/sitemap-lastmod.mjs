@@ -97,4 +97,11 @@ const updated = xml.replace(/<url><loc>([^<]+)<\/loc>(?!<lastmod>)/g, (match, lo
 });
 if (missing.length) throw new Error(`sitemap-lastmod: no source date for ${missing.join(', ')}`);
 writeFileSync(sitemapPath, updated, 'utf8');
-console.log(`Sitemap lastmod added to ${count} URLs.`);
+
+// The index (the file robots.txt points to) gets the newest page date, so readers that stop at
+// the index still see when the site last changed.
+const indexPath = join(root, 'dist', 'sitemap-index.xml');
+const newestDate = [...updated.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(([, d]) => d).sort().at(-1);
+const indexXml = readFileSync(indexPath, 'utf8');
+writeFileSync(indexPath, indexXml.replace(/(<sitemap><loc>[^<]+<\/loc>)(?!<lastmod>)/g, `$1<lastmod>${newestDate}</lastmod>`), 'utf8');
+console.log(`Sitemap lastmod added to ${count} URLs (index: ${newestDate}).`);

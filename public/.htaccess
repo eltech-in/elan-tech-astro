@@ -187,7 +187,11 @@ RewriteRule ^web-design-company-hyderabad$                   /web-design-company
 # A request that asks for Markdown (Accept: text/markdown) gets the page's index.md,
 # written beside index.html by scripts/build-markdown.mjs. Browsers never send this type,
 # so people always get HTML. The same file is also reachable directly at /<page>/index.md.
+# Markdown only when it is preferred: HTML not accepted at all, or text/markdown listed first.
+# A browser or renderer that lists HTML first always gets HTML.
 RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+RewriteCond %{HTTP_ACCEPT} !text/html [NC,OR]
+RewriteCond %{HTTP_ACCEPT} text/markdown.*text/html [NC]
 RewriteCond %{DOCUMENT_ROOT}/$1index.md -f
 RewriteRule ^(.*/)?$ /$1index.md [L]
 
@@ -278,9 +282,10 @@ AddCharset utf-8 .md
     Header set Content-Type "text/markdown; charset=utf-8"
   </FilesMatch>
 
-  # Sitemap & robots: 1 hour
-  <FilesMatch "(sitemap.*\.xml|sitemap\.xsl|robots\.txt)$">
-    Header set Cache-Control "public, max-age=3600"
+  # Sitemap, robots and llms.txt: 5 minutes, so crawlers and the CDN see a deploy quickly
+  # (with 1 hour, scans right after a deploy read the old files).
+  <FilesMatch "(sitemap.*\.xml|sitemap\.xsl|robots\.txt|llms\.txt)$">
+    Header set Cache-Control "public, max-age=300"
   </FilesMatch>
 </IfModule>
 

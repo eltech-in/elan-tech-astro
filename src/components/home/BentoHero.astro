@@ -4,7 +4,7 @@
 // built on the theme tokens, so it also follows the dark-mode toggle.
 import { Image } from 'astro:assets';
 import { homepageSeoBaseline } from '../../data/seoStability';
-import { navProducts } from '../../data/navigation';
+import { products } from '../../data/products';
 import { indexedCountries } from '../../data/countries';
 import shotPhoenix from '../../assets/portfolio/phoenix-luminaries.avif';
 import shotHealthyGenie from '../../assets/portfolio/healthy-genie.avif';
@@ -22,7 +22,8 @@ const work = [
   { img: shotAbhay, name: 'Abhay Tembhurne', kind: 'Land surveying · Astro' },
   { img: shotAsbim, name: 'ASBIM Consulting', kind: 'BIM consulting' },
 ];
-const productNames = navProducts.map((p) => p.label.replace(/ (Portal|Management System|System)$/, ''));
+// Software products only (4 Dec 2026): DigiBizID is a venture, not part of the products catalogue.
+const productNames = products.map((p) => p.title.replace(/ (Portal|Management System|System)$/, ''));
 const countries = indexedCountries.filter((c) => c.code !== 'IN');
 ---
 <section aria-labelledby="hero-heading" class="bento-hero">
@@ -74,10 +75,10 @@ const countries = indexedCountries.filter((c) => c.code !== 'IN');
 
     <a class="tile t-products" href="/products/">
       <p class="label">Products</p>
-      <p class="num">{navProducts.length}<span> ready-to-adapt products</span></p>
+      <p class="num">{products.length}<span> ready-to-adapt products</span></p>
       <ul class="chips" role="list">
         {productNames.slice(0, 5).map((n) => <li>{n}</li>)}
-        <li>+{navProducts.length - 5} more</li>
+        <li>+{products.length - 5} more</li>
       </ul>
     </a>
 

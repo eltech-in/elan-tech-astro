@@ -1068,6 +1068,7 @@ section('Agent readiness (4 Dec 2026)');
   const urlCount = (sitemapXml.match(/<url>/g) || []).length;
   const lastmodCount = (sitemapXml.match(/<lastmod>\d{4}-\d{2}-\d{2}T[^<]+<\/lastmod>/g) || []).length;
   check('Sitemap gives every URL a lastmod date', urlCount > 50 && lastmodCount === urlCount, `${lastmodCount} of ${urlCount}`);
+  check('Sitemap index carries a lastmod date', /<sitemap><loc>https:\/\/elan-tech\.net\/sitemap-0\.xml<\/loc><lastmod>\d{4}-\d{2}-\d{2}T/.test(readFileSync(join(DIST, 'sitemap-index.xml'), 'utf8')));
   check('robots.txt declares content signals', /^Content-Signal: search=yes, ai-input=yes, ai-train=yes$/m.test(readFileSync(join(DIST, 'robots.txt'), 'utf8')));
   const llms = readFileSync(join(DIST, 'llms.txt'), 'utf8');
   const llmsLinks = (llms.match(/\]\(https:\/\/[^)]+\)/g) || []).length;
@@ -1080,12 +1081,13 @@ section('Agent readiness (4 Dec 2026)');
   check('Markdown copies hold page text only (front matter, no markup)', homeMd.startsWith('---\ntitle: ') && homeMd.includes('url: https://elan-tech.net/') && !/<(script|style|svg|div)\b/.test(homeMd) && homeMd.length < 30000);
   check('Pages advertise their Markdown copy', fileContains('index.html', '<link rel="alternate" type="text/markdown" href="/index.md">') && fileContains('services/ecommerce/index.html', 'href="/services/ecommerce/index.md"') && fileNotContains('404.html', '<link rel="alternate" type="text/markdown"'));
   const htaccess = readFileSync(join(DIST, '.htaccess'), 'utf8');
-  check('Server sends Markdown for Accept: text/markdown, with Vary and Link headers', htaccess.includes('RewriteCond %{HTTP_ACCEPT} text/markdown [NC]') && htaccess.includes('RewriteRule ^(.*/)?$ /$1index.md [L]') && htaccess.includes('Header merge Vary "Accept"') && htaccess.includes(`Header add Link '<index.md>; rel="alternate"; type="text/markdown"'`) && htaccess.includes(`Header add Link '</llms.txt>; rel="describedby"; type="text/plain"'`) && htaccess.includes('Header set Content-Type "text/markdown; charset=utf-8"') && !htaccess.includes('Header add Link "') && htaccess.includes('Header set Cache-Control "private, max-age=0, must-revalidate"'));
+  check('Server sends Markdown for Accept: text/markdown, with Vary and Link headers', htaccess.includes('RewriteCond %{HTTP_ACCEPT} text/markdown [NC]') && htaccess.includes('RewriteCond %{HTTP_ACCEPT} !text/html [NC,OR]') && htaccess.includes('RewriteCond %{HTTP_ACCEPT} text/markdown.*text/html [NC]') && htaccess.includes('robots\\.txt|llms\\.txt)$">\n    Header set Cache-Control "public, max-age=300"') && htaccess.includes('RewriteRule ^(.*/)?$ /$1index.md [L]') && htaccess.includes('Header merge Vary "Accept"') && htaccess.includes(`Header add Link '<index.md>; rel="alternate"; type="text/markdown"'`) && htaccess.includes(`Header add Link '</llms.txt>; rel="describedby"; type="text/plain"'`) && htaccess.includes('Header set Content-Type "text/markdown; charset=utf-8"') && !htaccess.includes('Header add Link "') && htaccess.includes('Header set Cache-Control "private, max-age=0, must-revalidate"'));
   check('Markdown rule runs before the index.html fallback', htaccess.indexOf('RewriteCond %{HTTP_ACCEPT} text/markdown') < htaccess.indexOf('RewriteRule ^(.+?)/?$ /$1/index.html [L]'));
   check('WebMCP tools register on page load (read-only)', fileContains('index.html', 'registerTool', 'get_page_content', 'list_site_pages', 'get_pricing', 'get_contact_details', 'readOnlyHint') && fileNotContains('index.html', 'toolautosubmit'));
   const homeHtml = readFileSync(join(DIST, 'index.html'), 'utf8');
   const biggestInlineStyle = Math.max(0, ...[...homeHtml.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1].length));
   check('Site stylesheet is a cached file, not pasted into each page', homeHtml.includes('<link rel="stylesheet" href="/_astro/') && biggestInlineStyle < 8000, `largest inline style ${biggestInlineStyle} bytes`);
+  check('Homepage products tile counts the seven software products (DigiBizID is a venture)', fileContains('index.html', '<p class="num" data-astro-cid-zddjh6nt>7<span data-astro-cid-zddjh6nt> ready-to-adapt products', '+2 more'));
   check('Portfolio page has one main landmark', (readFileSync(join(DIST, 'portfolio/index.html'), 'utf8').match(/<main\b/g) || []).length === 1);
 }
 

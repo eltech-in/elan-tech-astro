@@ -18,6 +18,7 @@
     execute: (input: Record<string, unknown>) => Promise<ToolResult>;
   };
   type ModelContext = { registerTool?: (tool: Tool) => unknown };
+  const warn = (name: string, error: unknown) => console.warn(`WebMCP: could not register ${name}`, error);
 
   const text = (value: string, isError = false): ToolResult => ({ content: [{ type: 'text', text: value }], ...(isError ? { isError } : {}) });
 
@@ -98,10 +99,12 @@
   const modelContext = (navigator as Navigator & { modelContext?: ModelContext }).modelContext;
   if (modelContext?.registerTool) {
     for (const tool of tools) {
+      // Some implementations return a promise: catch its rejection too, so a refused tool never
+      // surfaces as an uncaught page error.
       try {
-        modelContext.registerTool(tool);
+        Promise.resolve(modelContext.registerTool(tool)).catch((error) => warn(tool.name, error));
       } catch (error) {
-        console.warn(`WebMCP: could not register ${tool.name}`, error);
+        warn(tool.name, error);
       }
     }
   }
