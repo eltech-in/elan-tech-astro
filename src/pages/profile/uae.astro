@@ -8,6 +8,8 @@ import QRCode from 'qrcode';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import '../../styles/night.css';
 import { COMPANY } from '../../data/company';
+import { testimonials } from '../../data/testimonials';
+import { techGroups, technologies } from '../../data/techStack';
 import logo from '../../assets/brand/elan-tech-logo.svg';
 import nishant from '../../assets/team/nishant-barde.avif';
 import ken from '../../assets/portfolio/ken-global.avif';
@@ -27,7 +29,17 @@ const uaePage = 'https://elan-tech.net/web-design-company-dubai-uae/';
 const qrSvg = await QRCode.toString(uaePage, { type: 'svg', margin: 1, errorCorrectionLevel: 'M', color: { dark: '#0A0E1A', light: '#FFFFFF' } });
 const whatsapp = `${COMPANY.whatsapp.href}?text=${encodeURIComponent('Hi Nishant, I saw the eLan Technology profile and would like to talk about a project.')}`;
 
-const slides = ['Cover', 'Who we are', 'Where we help', 'Ways to work', 'Automation', 'Recent work', 'UAE upgrades', 'Products: property', 'Products: operations', 'How we work', 'Contact'];
+const slides = ['Cover', 'Who we are', 'Where we help', 'Ways to work', 'Automation', 'Recent work', 'Client reviews', 'UAE upgrades', 'Products: property', 'Products: operations', 'Technologies', 'How we work', 'Contact'];
+
+// LinkedIn recommendations for Nishant Barde (wording from src/data/testimonials.ts; names abbreviated there).
+const reviewIds = [2, 3, 7, 4, 6];
+const reviews = reviewIds.map((id) => testimonials.find((t) => t.id === id && t.source === 'LinkedIn recommendation')!).filter(Boolean);
+const [featuredReview, ...otherReviews] = reviews;
+const year = (d?: string) => (d ? d.slice(0, 4) : '');
+// Technologies we have used on delivered work, from the same data as /technologies/.
+const techByGroup = techGroups.map((g) => ({ group: g, items: technologies.filter((t) => t.group === g).map((t) => t.name) })).filter((g) => g.items.length);
+const industries = ['Healthcare', 'Education', 'Manufacturing', 'Architecture', 'Real estate', 'Food and meal commerce', 'Retail and handicrafts', 'Wellness', 'Professional services', 'Associations and societies'];
+const countries = ['India', 'United States', 'Canada', 'Australia', 'New Zealand', 'Japan'];
 
 const stats = [
   { value: 24, suffix: '+', label: 'years of delivery' },
@@ -119,7 +131,7 @@ const steps = [
           <figure class="frame f3"><span class="dots"></span><Image src={ken} alt="" widths={[480, 720]} sizes="30vw" loading="eager" /></figure>
         </div>
       </div>
-      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>01 / 11</span></p>
+      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>01 / 13</span></p>
     </section>
 
     <!-- 02 Who we are -->
@@ -156,7 +168,7 @@ const steps = [
           </div>
         </div>
       </div>
-      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>02 / 11</span></p>
+      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>02 / 13</span></p>
     </section>
 
     <!-- 03 Where we can help -->
@@ -175,7 +187,7 @@ const steps = [
           ))}
         </ul>
       </div>
-      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>03 / 11</span></p>
+      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>03 / 13</span></p>
     </section>
 
     <!-- 04 Three ways to work with us -->
@@ -194,7 +206,7 @@ const steps = [
           ))}
         </ul>
       </div>
-      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>04 / 11</span></p>
+      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>04 / 13</span></p>
     </section>
 
     <!-- 05 Automation in action -->
@@ -222,7 +234,7 @@ const steps = [
           </div>
         </div>
       </div>
-      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>05 / 11</span></p>
+      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>05 / 13</span></p>
     </section>
 
     <!-- 06 Recent work -->
@@ -248,13 +260,43 @@ const steps = [
         </div>
         <p class="fine center" data-reveal style="--d: 6">All projects shown were delivered from India for clients in India and abroad. None is presented as a UAE project.</p>
       </div>
-      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>06 / 11</span></p>
+      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>06 / 13</span></p>
+    </section>
+
+    <!-- Client reviews (LinkedIn) -->
+    <section class="slide alt" id="s7" data-num="06" aria-labelledby="rev-title" data-slide>
+      <div class="wrap">
+        <p class="kicker" data-reveal>06 · What clients say</p>
+        <h2 id="rev-title" class="title" data-reveal style="--d: 1">Long relationships, in clients’ own words.</h2>
+        <div class="rev-grid">
+          <figure class="tilt-card tilt-card--lg rev-featured" style="--card-color: var(--ac-indigo); --d: 2" data-reveal>
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <blockquote>{featuredReview.quote}</blockquote>
+            <figcaption>
+              <span class="rev-name">{featuredReview.author}</span>
+              <span class="rev-role">{featuredReview.role}, {featuredReview.company} · {year(featuredReview.datePublished)}</span>
+              <span class="li-badge"><span class="li-mark" aria-hidden="true">in</span>LinkedIn recommendation</span>
+            </figcaption>
+          </figure>
+          <ul class="rev-list" role="list">
+            {otherReviews.map((r, i) => (
+              <li class="tilt-card rev" style={`--card-color: var(${['--ac-cyan', '--ac-emerald', '--ac-amber', '--ac-pink', '--ac-violet'][i % 5]}); --d: ${i + 3}`} data-reveal>
+                <blockquote>“{r.quote}”</blockquote>
+                <p class="rev-meta"><span class="rev-name">{r.author}</span> · {r.role}, {r.company}{r.datePublished && <> · {year(r.datePublished)}</>}</p>
+                <span class="li-badge small"><span class="li-mark" aria-hidden="true">in</span>LinkedIn</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <p class="fine center" data-reveal style="--d: 8">Recommendations for Nishant Barde on LinkedIn; names are shortened for privacy. <a href="https://www.linkedin.com/in/bnishant/" target="_blank" rel="noopener noreferrer">See them on LinkedIn</a> or <a href="/testimonials/">read more client feedback</a>.</p>
+      </div>
+      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>07 / 13</span></p>
     </section>
 
     <!-- 07 Digital upgrades for UAE teams -->
-    <section class="slide alt" id="s7" data-num="06" aria-labelledby="upg-title" data-slide>
+    <section class="slide" id="s8" data-num="07" aria-labelledby="upg-title" data-slide>
       <div class="wrap">
-        <p class="kicker" data-reveal>06 · Digital upgrades for UAE teams</p>
+        <p class="kicker" data-reveal>07 · Digital upgrades for UAE teams</p>
         <h2 id="upg-title" class="title" data-reveal style="--d: 1">What a UAE project usually involves.</h2>
         <ul class="grid4" role="list">
           {upgrades.map((u, i) => (
@@ -267,13 +309,13 @@ const steps = [
         </ul>
         <p class="note" data-reveal style="--d: 6">Translation, payment and shipping providers, and every integration are confirmed while scoping, before anything is promised.</p>
       </div>
-      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>07 / 11</span></p>
+      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>08 / 13</span></p>
     </section>
 
     <!-- 08 Products: property and hospitality -->
-    <section class="slide" id="s8" data-num="07" aria-labelledby="p1-title" data-slide>
+    <section class="slide alt" id="s9" data-num="08" aria-labelledby="p1-title" data-slide>
       <div class="wrap">
-        <p class="kicker" data-reveal>07 · Configurable software · property and hospitality</p>
+        <p class="kicker" data-reveal>08 · Configurable software · property and hospitality</p>
         <h2 id="p1-title" class="title" data-reveal style="--d: 1">Start from working software, not a blank page.</h2>
         <p class="lead tight" data-reveal style="--d: 1">Configurable products we adapt to your brand, workflow and data, so a project starts from tested software.</p>
         <div class="re-grid">
@@ -299,13 +341,13 @@ const steps = [
           </article>
         </div>
       </div>
-      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>08 / 11</span></p>
+      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>09 / 13</span></p>
     </section>
 
     <!-- 09 Products: conferences, memberships, operations -->
-    <section class="slide alt" id="s9" data-num="08" aria-labelledby="p2-title" data-slide>
+    <section class="slide" id="s10" data-num="09" aria-labelledby="p2-title" data-slide>
       <div class="wrap">
-        <p class="kicker" data-reveal>08 · Configurable software · events and operations</p>
+        <p class="kicker" data-reveal>09 · Configurable software · events and operations</p>
         <h2 id="p2-title" class="title" data-reveal style="--d: 1">Products for associations, events and day-to-day operations.</h2>
         <div class="groups">
         {opsGroups.map((g, gi) => (
@@ -324,13 +366,44 @@ const steps = [
         ))}
         </div>
       </div>
-      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>09 / 11</span></p>
+      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>10 / 13</span></p>
+    </section>
+
+    <!-- Technologies and industries -->
+    <section class="slide alt" id="s11" data-num="10" aria-labelledby="tech-title" data-slide>
+      <div class="wrap">
+        <p class="kicker" data-reveal>10 · Technologies and industries</p>
+        <h2 id="tech-title" class="title" data-reveal style="--d: 1">Proven tools, chosen for each project.</h2>
+        <div class="tech-layout">
+          <ul class="tech-groups" role="list">
+            {techByGroup.map((g, gi) => (
+              <li class="tilt-card tech-group" style={`--card-color: var(${['--ac-indigo', '--ac-amber', '--ac-emerald', '--ac-cyan', '--ac-pink', '--ac-violet', '--ac-teal'][gi % 7]}); --d: ${gi + 2}`} data-reveal>
+                <h3 class="group-h">{g.group}</h3>
+                <p class="chips">{g.items.map((t, ti) => <span style={`--c: ${ti}`}>{t}</span>)}</p>
+              </li>
+            ))}
+          </ul>
+          <div class="tech-side">
+            <div class="tilt-card side-card" style="--card-color: var(--accent); --d: 3" data-reveal>
+              <h3 class="card-h">Industries we have built for</h3>
+              <p class="chips soft">{industries.map((t, ti) => <span style={`--c: ${ti}`}>{t}</span>)}</p>
+            </div>
+            <div class="tilt-card side-card" style="--card-color: var(--ac-violet); --d: 4" data-reveal>
+              <h3 class="card-h">Clients served in</h3>
+              <p class="chips soft">{countries.map((t, ti) => <span style={`--c: ${ti}`}>{t}</span>)}</p>
+              <p class="fine">Plus agencies we support white-label. Some client work is under NDA and not shown.</p>
+            </div>
+            <p class="note side-note" data-reveal style="--d: 5">Also on request: Contentful, Directus, Gatsby, ERPNext and Zoho, chosen during scoping when they fit better.</p>
+          </div>
+        </div>
+      </div>
+      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>11 / 13</span></p>
     </section>
 
     <!-- 10 How we work -->
-    <section class="slide" id="s10" data-num="09" aria-labelledby="how-title" data-slide>
+    <section class="slide" id="s12" data-num="11" aria-labelledby="how-title" data-slide>
       <div class="wrap">
-        <p class="kicker" data-reveal>09 · How we work</p>
+        <p class="kicker" data-reveal>11 · How we work</p>
         <h2 id="how-title" class="title" data-reveal style="--d: 1">Four steps, written down at every stage.</h2>
         <ol class="timeline" role="list" data-timeline>
           {steps.map((s, i) => (
@@ -343,17 +416,17 @@ const steps = [
         </ol>
         <p class="note" data-reveal style="--d: 6">Hosting, maintenance, licences and source-code rights are agreed in the proposal, so there are no surprises later.</p>
       </div>
-      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>10 / 11</span></p>
+      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>12 / 13</span></p>
     </section>
 
     <!-- 11 Start a conversation -->
-    <section class="slide ns close" id="s11" data-num="10" aria-labelledby="close-title" data-slide>
+    <section class="slide ns close" id="s13" data-num="12" aria-labelledby="close-title" data-slide>
       <div class="ns-stars" aria-hidden="true"></div>
       <div class="ns-beam" aria-hidden="true"></div>
       <div class="ns-spot" aria-hidden="true"></div>
       <div class="wrap close-grid">
         <div>
-          <p class="kicker light" data-reveal>10 · Start a conversation</p>
+          <p class="kicker light" data-reveal>12 · Start a conversation</p>
           <h2 id="close-title" class="close-title" data-reveal style="--d: 1">What’s one workflow you’d like to <span class="grad">improve?</span></h2>
           <p class="cover-sub" data-reveal style="--d: 2">Tell us where time is lost today. We’ll suggest a practical first step, and say honestly if you don’t need us.</p>
           <div class="close-person" data-reveal style="--d: 3">
@@ -371,7 +444,7 @@ const steps = [
           <figcaption>Scan to open our UAE page</figcaption>
         </figure>
       </div>
-      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>11 / 11</span></p>
+      <p class="slide-foot" aria-hidden="true"><span>eLan Technology · Company profile</span><span>elan-tech.net</span><span>13 / 13</span></p>
     </section>
   </div>
 
@@ -636,12 +709,52 @@ const steps = [
   .close-role { font-size: .82rem; color: rgba(226, 230, 255, .7); }
   .contacts { margin-top: 1.25rem !important; }
 
+  /* Client reviews */
+  .rev-grid { margin-top: 2rem; display: grid; gap: 1.1rem; }
+  @media (min-width: 1024px) { .rev-grid { grid-template-columns: .9fr 1.4fr; align-items: stretch; } }
+  .rev-featured { margin: 0; padding: 2rem 1.75rem; display: flex; flex-direction: column; }
+  .quote-mark { font-family: Georgia, serif; font-size: 6rem; line-height: .7; color: var(--card-color); opacity: .5; }
+  :global(.deck-js) .slide.in .quote-mark { animation: bob 5s ease-in-out infinite; }
+  @keyframes bob { 50% { transform: translateY(-6px) rotate(-4deg); } }
+  .rev-featured blockquote { margin-top: .5rem; font-family: var(--font-heading); font-weight: 700; font-size: clamp(1.15rem, 1.6vw, 1.45rem); line-height: 1.45; color: var(--text); }
+  .rev-featured figcaption { margin-top: auto; padding-top: 1.5rem; display: grid; gap: .2rem; }
+  .rev-name { font-weight: 800; color: var(--text); }
+  .rev-role { font-size: .85rem; color: var(--text-dim); }
+  .li-badge { margin-top: .6rem; display: inline-flex; align-items: center; gap: .45rem; justify-self: start; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #0a66c2; }
+  :global(:root:not(.light)) .li-badge { color: #70b5f9; }
+  .li-mark { display: inline-grid; place-items: center; width: 1.15rem; height: 1.15rem; border-radius: .2rem; background: #0a66c2; color: #fff; font-size: .7rem; font-weight: 900; letter-spacing: 0; text-transform: none; }
+  .li-badge.small { margin-top: .5rem; font-size: .62rem; }
+  .rev-list { display: grid; gap: 1rem; }
+  @media (min-width: 640px) { .rev-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .rev { padding: 1.2rem 1.25rem; display: flex; flex-direction: column; }
+  .rev blockquote { font-size: .88rem; line-height: 1.6; color: var(--text-dim); }
+  .rev-meta { margin-top: auto; padding-top: .75rem; font-size: .78rem; color: var(--text-dim); }
+  .fine a { font-weight: 700; color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Technologies and industries */
+  .tech-layout { margin-top: 2rem; display: grid; gap: 1.1rem; }
+  @media (min-width: 1024px) { .tech-layout { grid-template-columns: 1.5fr 1fr; align-items: start; } }
+  .tech-groups { display: grid; gap: .9rem; }
+  @media (min-width: 640px) { .tech-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .tech-group { padding: 1rem 1.1rem; }
+  .tech-group .group-h { color: var(--card-color); }
+  .chips { margin-top: .6rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+  .chips span { font-size: .78rem; font-weight: 700; padding: .3rem .6rem; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+  .chips.soft span { font-weight: 600; color: var(--text-dim); }
+  :global(.deck-js) .chips span { opacity: 0; transform: translateY(8px) scale(.96); transition: opacity .45s ease, transform .45s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--c, 0) * 45ms + 350ms); }
+  :global(.deck-js) .slide.in .chips span { opacity: 1; transform: none; }
+  .tech-side { display: grid; gap: .9rem; }
+  .side-card { padding: 1.25rem; }
+  .side-note { margin-top: .25rem; font-size: .88rem; }
+
   /* Reveal animations (only when JavaScript runs and motion is allowed) */
   :global(.deck-js) [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--d, 0) * 110ms); }
   :global(.deck-js) .slide.in [data-reveal] { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
     :global(.deck-js) [data-reveal] { opacity: 1; transform: none; transition: none; }
     .f1, .f2, .f3, .flow-step, .slide::after, .live::before { animation: none !important; }
+    :global(.deck-js) .chips span { opacity: 1; transform: none; transition: none; }
+    .quote-mark { animation: none !important; }
     .browser :global(img), .shot :global(img) { transition: none; }
     :global(html) { scroll-snap-type: none !important; }
   }
@@ -673,6 +786,9 @@ const steps = [
     .slide.ns .slide-foot { color: rgba(226, 230, 255, .55); border-top-color: rgba(255, 255, 255, .12); }
     .slide::after { animation: none !important; }
     .slide[data-num]::before { font-size: 30mm; top: 6mm; right: 10mm; }
+    :global(.deck-js) .chips span { opacity: 1 !important; transform: none !important; }
+    .rev-grid { grid-template-columns: .9fr 1.4fr; } .rev-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3mm; } .rev { padding: 3.5mm 4mm; } .rev blockquote { font-size: 8.5pt; }
+    .tech-layout { grid-template-columns: 1.5fr 1fr; } .tech-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3mm; } .chips span { font-size: 7.5pt; }
     .re-grid { grid-template-columns: 1.55fr 1fr; } .re-feature { grid-template-columns: 1.25fr 1fr; }
     .slide { padding: 10mm 0 16mm !important; }
     .slide:not(.ns) { background: var(--bg) !important; } .slide.alt { background: var(--bg-card) !important; }
