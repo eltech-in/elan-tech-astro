@@ -348,7 +348,7 @@ check('25 August Shopify SEO checklist is published and indexed', fileContains(
 ));
 check('1 September Astro 7 business guide is published and indexed', fileContains(
   'blog/technology-trends/what-is-astro-7-business-guide/index.html',
-  '<title>Astro 7 Explained: What It Is, Release, Benefits &amp; Limits (2026) | eLan Technology</title>',
+  '<title>What Is Astro 7? Benefits, Costs &amp; When to Use It (2026) | eLan Technology</title>',
   '<link rel="canonical" href="https://elan-tech.net/blog/technology-trends/what-is-astro-7-business-guide/">',
   '2026-09-01T00:00:00.000Z',
   'FAQPage',
