@@ -100,7 +100,7 @@ const cards = [
     secondary: '#06A6A6',
     mark: 'IDEA',
   },
-  // The website-audit card (website-audit.png, ₹999) is designed separately; nothing on the site is offered free.
+  // The website-audit card (website-audit.png, ₹1,999) is designed separately; nothing on the site is offered free.
 ];
 
 function escapeXml(value) {

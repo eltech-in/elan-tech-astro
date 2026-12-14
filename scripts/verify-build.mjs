@@ -249,12 +249,12 @@ check('Lead and checkout forms load with the page, not on scroll', ['contact/ind
 // Payment forms may load on scroll: their server-rendered pay button is disabled until the form is ready.
 // 27 Nov 2026: no package prices on country pages; audits and the booking advance in local currency.
 check('Country pages show audits and the booking advance in their own currency, no package prices', [
-  ['web-design-company-usa/index.html', 'US$19', 'US$99'],
+  ['web-design-company-usa/index.html', 'US$22', 'US$99'],
   ['web-design-company-canada/index.html', 'C$25', 'C$139'],
   ['web-design-company-australia/index.html', 'A$29', 'A$149'],
   ['web-design-company-new-zealand/index.html', 'NZ$29', 'NZ$169'],
   ['web-design-company-japan/index.html', '¥2,900', '¥14,900'],
-  ['web-design-company-dubai-uae/index.html', 'AED 69', 'AED 369'],
+  ['web-design-company-dubai-uae/index.html', 'AED 79', 'AED 369'],
   ['web-design-company-european-union/index.html', '€19', '€89'],
 ].every(([page, ...needles]) => fileContains(page, ...needles, 'id="book-online"', 'Pay booking advance', 'Every project is quoted to its scope')
   && fileNotContains(page, 'US$590', 'C$790', 'A$890', 'NZ$990', '¥89,000', 'AED 2,190', '€549')));
@@ -325,7 +325,7 @@ check('ADA service: remediation + WCAG title and 48-hour target response', fileC
 ));
 check('Website audit: concise title with the fee', fileContains(
   'website-audit/index.html',
-  '<title>Website Audit from ₹999: Scope, Findings &amp; Next Steps | eLan Technology</title>',
+  '<title>Website Audit from ₹1,999: Scope, Findings &amp; Next Steps | eLan Technology</title>',
 ));
 check('Trends article: title matches what the article delivers', fileContains(
   'blog/technology-trends/website-development-trends-april-2026/index.html',
@@ -627,7 +627,7 @@ check('Recent launches are present', fileContains(
   'https://deetyaa.com/',
   'Ophthalmological Society Nagpur',
   'Samarth Realty',
-  'BrandEar',
+  'Phoenix Luminaries',
 ));
 check('Five ecommerce projects are showcased', fileContains(
   'portfolio/index.html',
@@ -648,7 +648,7 @@ check('Commerce platforms are prominent and linked', fileContains(
 check('Upcoming work includes new previews and retains earlier projects', fileContains(
   'portfolio/index.html',
   'Healthy Genie', 'Jog Hospitality', 'Chandak Instruments Pvt. Ltd.',
-  'MMSintered', 'AviForge', 'AnyCore BPO', 'MASS Architects', 'New Edge Ventures',
+  'AviForge', 'AnyCore BPO', 'MASS Architects', 'New Edge Ventures',
   'CITL',
 ));
 check('ASBIM and Parekh use production domains and Divine is removed', fileContains('portfolio/index.html', 'https://asbimconsulting.com/', 'https://theparekhopticals.in/') && fileNotContains('portfolio/index.html', 'Divine Advisory') && fileNotContains('portfolio/index.html', 'https://asbim.elantech.cloud/') && fileNotContains('portfolio/index.html', 'https://parekh.elantech.in/'));
@@ -774,9 +774,9 @@ check('Homepage H1 remains on the 90-day baseline', fileContains(
   'Web Design &amp; Development',
   'Trusted by 500+ Businesses',
 ));
-check('Homepage recent work leads with Phoenix Luminaries (latest launch), then Healthy Genie', (() => {
+check('Homepage recent work leads with MM Sintered Products (latest launch), then BrandEar', (() => {
   const names = [...readFileSync(join(DIST, 'index.html'), 'utf8').matchAll(/<figcaption[^>]*><b[^>]*>([^<]+)<\/b>/g)].map((m) => m[1]);
-  return names[0] === 'Phoenix Luminaries' && names[1] === 'Healthy Genie' && names.includes('Trimit Architects');
+  return names[0] === 'MM Sintered Products' && names[1] === 'BrandEar' && names.includes('Phoenix Luminaries') && names.includes('Trimit Architects');
 })());
 check('Homepage uses qualified accessibility claims', fileContains(
   HP,
@@ -931,7 +931,7 @@ check('Website audit is booked only by payment (no unpaid request form)', fileNo
     .filter((path) => freeOffer.test(readFileSync(path, 'utf8').replace(/<script[\s\S]*?<\/script>/g, '').replace(/href="[^"]*"/g, '')));
   check('No page offers a free audit, review, consultation or quote', offenders.length === 0, offenders.slice(0, 5).map((f) => f.replace(DIST + '/', '')).join(', '));
 }
-check('Audit page shows the ₹999 fee and paid schema offer', fileContains('website-audit/index.html', '₹999', '"price":"999"', 'Accessibility Quick Check', 'US and international websites only'));
+check('Audit page shows the ₹1,999 fee and paid schema offer', fileContains('website-audit/index.html', '₹1,999', '"price":"1999"', 'Accessibility Quick Check', 'US and international websites only'));
 // 27 Nov 2026: ADA / WCAG accessibility services are international only. No INR price anywhere for them,
 // the server refuses INR for the quick check, India's country page does not offer them, and the ADA page
 // shows the price ladder (quick check, full audit, remediation range, ACR, monitoring).
@@ -946,9 +946,9 @@ await (async () => {
 check('India country page does not offer accessibility services; other country pages do', fileNotContains('web-design-company-india/index.html', 'Accessibility quick check')
   && fileContains('web-design-company-usa/index.html', 'Accessibility quick check', 'US$1,500'));
 check('ADA page shows the accessibility price ladder', fileContains('services/ada-compliant-web-design/index.html', 'Accessibility quick check', 'WCAG 2.2 AA audit and remediation plan', 'US$1,500', 'US$2,500', 'US$8,000', 'ACR / VPAT', 'US$750', 'US$199'));
-check('Country pages show audit prices in their own currency', fileContains('web-design-company-dubai-uae/index.html', 'AED 69', 'AED 369')
+check('Country pages show audit prices in their own currency', fileContains('web-design-company-dubai-uae/index.html', 'AED 79', 'AED 369')
   && fileContains('web-design-company-canada/index.html', 'C$25', 'C$139')
-  && fileContains('web-design-company-usa/index.html', 'US$19', 'US$99')
+  && fileContains('web-design-company-usa/index.html', 'US$22', 'US$99')
   && fileContains('web-design-company-australia/index.html', 'A$29')
   && fileContains('web-design-company-japan/index.html', '¥2,900')
   && fileContains('web-design-company-new-zealand/index.html', 'NZ$29'));
@@ -969,10 +969,17 @@ check('UAE guide is linked from homepage, blog, market page and sitemap', ['inde
 const octoberPortfolio = readFileSync(join(DIST, 'portfolio/index.html'), 'utf8');
 const octoberUpcoming = octoberPortfolio.match(/<section id="launching-soon"[\s\S]*?<\/section>/)?.[0] ?? '';
 check('ASBIM and Parekh are no longer upcoming', octoberUpcoming.length > 0 && !/ASBIM Consulting|Parekh Opticals|Divine Advisory/.test(octoberUpcoming));
-check('All five supplied new preview URLs are present', ['https://jog-hospitality.netlify.app/', 'https://starlit-semolina-bd9639.netlify.app/', 'https://mmsintered.netlify.app/', 'https://aviforge.netlify.app/', 'https://wandering-frost-5791.elantech-pms.workers.dev/'].every(url => octoberUpcoming.includes(url)));
+check('Remaining supplied preview URLs are present', ['https://jog-hospitality.netlify.app/', 'https://starlit-semolina-bd9639.netlify.app/', 'https://aviforge.netlify.app/', 'https://wandering-frost-5791.elantech-pms.workers.dev/'].every(url => octoberUpcoming.includes(url)));
 check('Projects awaiting preview have no empty destination links', octoberUpcoming.includes('MASS Architects') && octoberUpcoming.includes('New Edge Ventures') && octoberUpcoming.includes('Preview link coming soon') && !/href=""/.test(octoberUpcoming));
 // 26 November 2026: Phoenix Luminaries is the latest launch; Healthy Genie stays a launched production project.
-check('Phoenix Luminaries is the latest launch on the portfolio', fileContains('portfolio/index.html', 'Phoenix Luminaries', 'https://phoenixlightings.com/', 'Latest launch', 'Industrial Lighting Manufacturer'));
+check('Phoenix Luminaries stays on the portfolio as a recent launch', fileContains('portfolio/index.html', 'Phoenix Luminaries', 'https://phoenixlightings.com/', 'Industrial Lighting Manufacturer'));
+// 14 December 2026: MM Sintered Products launched (latest launch); BrandEar rebuilt in Astro (recent redesign).
+const decPortfolio = readFileSync(join(DIST, 'portfolio/index.html'), 'utf8');
+const decRedesigns = decPortfolio.match(/<section id="redesigned-work"[\s\S]*?<\/section>/)?.[0] ?? '';
+check('MM Sintered Products is the latest launch on the portfolio', fileContains('portfolio/index.html', 'MM Sintered Products', 'https://mmsintered.com/', 'Latest launch', 'Sintered Components Manufacturer') && !octoberUpcoming.includes('MMSintered') && !octoberUpcoming.includes('mmsintered'));
+check('No page links the old MMSintered preview', fileNotContains('portfolio/index.html', 'mmsintered.netlify.app') && fileNotContains('index.html', 'mmsintered.netlify.app'));
+check('BrandEar is listed under recent redesigns with its new screenshot', decRedesigns.includes('BrandEar') && decRedesigns.includes('https://brandear.in/') && decRedesigns.includes('Performance Marketing'));
+check('MM Sintered logo is in the homepage client carousel', fileContains('index.html', 'MM Sintered - eLan Technology client'));
 check('Healthy Genie remains a launched production project, not upcoming', fileContains('portfolio/index.html', 'Medusa.js Meal Commerce', 'https://healthygenie.in/', 'Production launch') && !octoberUpcoming.includes('Healthy Genie') && fileNotContains('portfolio/index.html', 'healthygenie.elantech.cloud'));
 check('Phoenix Luminaries logo is in the homepage client carousel', fileContains('index.html', 'Phoenix Luminaries - eLan Technology client'));
 // 27 Nov 2026: one eCommerce page leads with Medusa.js and Shopify; the Shopify page redirects to its section,

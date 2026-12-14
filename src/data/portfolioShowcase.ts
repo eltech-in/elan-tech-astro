@@ -44,19 +44,40 @@ const healthyGenieLaunch: PortfolioShowcaseItem = {
   location: 'Pune, India',
 };
 
-export const latestLaunch: PortfolioShowcaseItem = {
+const phoenixLaunch: PortfolioShowcaseItem = {
   title: 'Phoenix Luminaries',
   label: 'Industrial Lighting Manufacturer',
   description: 'A new Astro website for an ISO-certified Indian manufacturer of high mast lighting, street light and decorative poles, LED luminaires and mobile lighting towers, with a full product catalogue, project proof and quote requests.',
   image: '/portfolio/phoenix-luminaries.avif',
   liveUrl: 'https://phoenixlightings.com/',
   stack: ['Astro', 'Product Catalogue', 'Quote Requests'],
-  note: 'Latest launch',
+  note: 'Recently launched',
   location: 'India',
+};
+
+// 14 December 2026: MM Sintered Products is the latest launch; Phoenix Luminaries leads Recently launched.
+export const latestLaunch: PortfolioShowcaseItem = {
+  title: 'MM Sintered Products',
+  label: 'Sintered Components Manufacturer',
+  description: 'A new Astro website for a Nagpur powder-metallurgy manufacturer, in business since 1982, of sintered bronze, iron and copper bushes, bearings and metal filters, with a product range, material specifications and quote requests for engineering buyers.',
+  image: '/portfolio/mm-sintered.avif',
+  liveUrl: 'https://mmsintered.com/',
+  stack: ['Astro', 'Product Catalogue', 'Quote Requests'],
+  note: 'Latest launch',
+  location: 'Nagpur, India',
 };
 
 // Long-standing clients whose earlier WordPress websites were redesigned and rebuilt in Astro.
 export const recentRedesigns: PortfolioShowcaseItem[] = [
+  {
+    title: 'BrandEar',
+    label: 'Performance Marketing · Redesigned',
+    description: 'A new website for a performance marketing and SEO agency that sets out paid ads, SEO and AI search services, real campaign results and the team, with a free growth audit as the main enquiry route.',
+    image: '/portfolio/brandear.avif',
+    liveUrl: 'https://brandear.in/',
+    stack: ['Astro', 'Service Pages', 'Audit Enquiries'],
+    note: 'Rebuilt from our earlier WordPress website',
+  },
   {
     title: 'Trimit Architects',
     label: 'Architecture · Redesigned',
@@ -87,6 +108,7 @@ export const recentRedesigns: PortfolioShowcaseItem[] = [
 ];
 
 export const recentLaunches: PortfolioShowcaseItem[] = [
+  phoenixLaunch,
   healthyGenieLaunch,
   asbimLaunch,
   {
@@ -146,14 +168,6 @@ export const recentLaunches: PortfolioShowcaseItem[] = [
     image: '/portfolio/samarth-realty.avif',
     liveUrl: 'https://samarthrealty.co.in/',
     stack: ['Property Showcase', 'Bilingual Content', 'Lead Generation'],
-  },
-  {
-    title: 'BrandEar',
-    label: 'Digital Marketing',
-    description: 'A bold agency website that turns a broad service offering into an easy path from first visit to campaign enquiry.',
-    image: '/elan-client-logos/brandear.avif',
-    liveUrl: 'https://brandear.in/',
-    stack: ['Brand Website', 'Conversion UX', 'SEO'],
   },
 ];
 
@@ -277,14 +291,6 @@ export const launchingSoon: PortfolioShowcaseItem[] = [
     image: '/elan-client-logos/Chandak-Instruments.avif',
     liveUrl: 'https://starlit-semolina-bd9639.netlify.app/',
     note: 'Client logo shown · Development preview',
-  },
-  {
-    title: 'MMSintered',
-    label: 'Business Website · In development',
-    description: 'A new website for MMSintered, currently in development. The working preview may change as content and design are reviewed.',
-    image: '',
-    liveUrl: 'https://mmsintered.netlify.app/',
-    note: 'Development preview - not the final production website',
   },
   {
     title: 'AviForge',

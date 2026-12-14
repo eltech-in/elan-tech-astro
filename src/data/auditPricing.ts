@@ -13,7 +13,8 @@ export type Currency = 'INR' | 'USD' | 'CAD' | 'AUD' | 'NZD' | 'JPY' | 'AED' | '
 
 export const AUDIT_PRICES = {
   /** Website audit: public-page review of SEO, speed, mobile and public security signals. */
-  website: { INR: 999, USD: 19, CAD: 25, AUD: 29, NZD: 29, JPY: 2900, AED: 69, GBP: 15, EUR: 19 },
+  /** 14 Dec 2026 (owner): India ₹1,999; US$ and AED set to the equivalent of ₹2,000 (about ₹92.9 per US$; AED pegged at 3.6725). */
+  website: { INR: 1999, USD: 22, CAD: 25, AUD: 29, NZD: 29, JPY: 2900, AED: 79, GBP: 15, EUR: 19 },
   /** Accessibility quick check (ADA / WCAG). International only: no INR price (see ACCESSIBILITY_PRICES). */
   accessibility: { USD: 99, CAD: 139, AUD: 149, NZD: 169, JPY: 14900, AED: 369, GBP: 79, EUR: 89 },
 } as const satisfies Record<string, Partial<Record<Currency, number>>>;
