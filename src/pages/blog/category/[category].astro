@@ -35,6 +35,7 @@ const categoryLabels: Record<string, string> = {
   'accessibility': 'Accessibility',
   'technology-trends': 'Technology',
   'company-news': 'Company News',
+  'business-automation': 'Business Automation',
 };
 
 const categoryLabel = categoryLabels[category] ?? category;
@@ -82,6 +83,11 @@ const categoryHeadings: Record<string, { h1: string; intro: string }> = {
     intro:
       "Performance marketing, content strategy, and lead generation for B2B and service businesses. Real playbooks on Google Ads, LinkedIn, content marketing funnels, and attribution. Less theory, more numbers you can act on.",
   },
+  'business-automation': {
+    h1: 'CRM, ERP & Business Automation Guides',
+    intro:
+      'Practical guides for growing businesses deciding how to connect sales, inventory, purchasing and finance: when a custom CRM fits, when ERPNext fits, how to integrate existing tools and what to settle before development begins.',
+  },
   'company-news': {
     h1: 'eLan Technology News & Milestones',
     intro:
@@ -101,6 +107,11 @@ const categorySeo: Record<string, { title: string; description: string }> = {
     title: 'Shopify, Medusa.js & eCommerce Development Guides',
     description:
       'Practical ecommerce guides covering Shopify, Medusa.js, subscriptions, payments, shipping, AI shopping, platform selection and conversion.',
+  },
+  'business-automation': {
+    title: 'CRM, ERP & Business Automation Guides | eLan Technology',
+    description:
+      'Guides to custom CRM development, ERPNext customisation and business workflow automation: costs, integrations, data migration and ownership.',
   },
   'company-news': {
     title: 'eLan Technology News, Launches & Milestones',

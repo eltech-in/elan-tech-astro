@@ -8,6 +8,7 @@ export const blogCategoryLabels: Record<string, string> = {
   accessibility: 'Accessibility',
   'technology-trends': 'Technology',
   'company-news': 'Company News',
+  'business-automation': 'Business Automation',
 };
 
 export const blogCategoryColors: Record<string, string> = {
@@ -19,6 +20,7 @@ export const blogCategoryColors: Record<string, string> = {
   accessibility: '--ac-indigo',
   'technology-trends': '--ac-violet',
   'company-news': '--ac-teal',
+  'business-automation': '--ac-emerald',
 };
 
 export const blogCategoryLabel = (cat: string) => blogCategoryLabels[cat] ?? cat;

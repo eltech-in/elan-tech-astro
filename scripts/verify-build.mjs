@@ -995,11 +995,20 @@ check('Canada audit article is emitted with practical scope and limitations', fi
 check('Canada audit article links authoritative guidance and service journeys', fileContains(canadaAuditArticle, 'https://www.ontario.ca/page/how-make-websites-accessible', 'https://www.w3.org/WAI/test-evaluate/', '/web-design-company-canada/', '/services/ada-compliant-web-design/', '/get-quote/'));
 check('Canada page and earlier article link the new guide', fileContains('web-design-company-canada/index.html', '/blog/accessibility/website-accessibility-audit-deliverables-canada/') && fileContains('blog/accessibility/accessibility-audit-vs-remediation/index.html', '/blog/accessibility/website-accessibility-audit-deliverables-canada/'));
 check('Canada guide remains discoverable from blog and sitemap', fileContains('blog/index.html', 'website-accessibility-audit-deliverables-canada') && fileContains('sitemap-0.xml', '/blog/accessibility/website-accessibility-audit-deliverables-canada/'));
-check('24 November portal guide is discoverable from homepage, blog and sitemap', ['index.html', 'blog/index.html', 'sitemap-0.xml'].every(path => fileContains(path, '/blog/web-design/custom-business-portal-development/')));
+// 14 Dec 2026: the homepage lists only the newest three posts, so newer posts push this one off it.
+// Requiring the homepage would block the daily rebuild that publishes future-dated posts.
+check('24 November portal guide is discoverable from the blog and sitemap', ['blog/index.html', 'sitemap-0.xml'].every(path => fileContains(path, '/blog/web-design/custom-business-portal-development/')));
+check('November and December calendar posts are published at their URLs', [
+  'blog/accessibility/ada-website-remediation-guide/index.html',
+  'blog/ecommerce/shopify-vs-zoho-commerce-vs-medusa-js/index.html',
+  'blog/business-automation/custom-crm-vs-erpnext/index.html',
+].every((page) => fileContains(page, '"datePublished"')) && fileContains('blog/accessibility/ada-website-remediation-guide/index.html', '17 November 2026'));
+check('Platform guide names only real Shopify work (KEN Global is not a Shopify build)', fileContains('blog/ecommerce/shopify-vs-zoho-commerce-vs-medusa-js/index.html', 'https://rangresha.com/') && fileNotContains('blog/ecommerce/shopify-vs-zoho-commerce-vs-medusa-js/index.html', 'Ken Global'));
 section('V  Late-October UAE article and portfolio release');
 const uaeGuidePath = 'blog/ecommerce/uae-ecommerce-implementation-checklist/';
 check('UAE guide has scoped bilingual, payment and operational guidance', fileContains(`${uaeGuidePath}index.html`, 'UAE Ecommerce Checklist', 'Zoho Commerce', 'stock', 'Arabic', 'qualified', 'https://u.ae/en/information-and-services/business/ecommerce/', '/web-design-company-dubai-uae/'));
-check('UAE guide is linked from homepage, blog, market page and sitemap', ['index.html', 'blog/index.html', 'web-design-company-dubai-uae/index.html', 'sitemap-0.xml'].every(path => fileContains(path, uaeGuidePath)));
+// 14 Dec 2026: not the homepage, which lists only the newest three posts.
+check('UAE guide is linked from the blog, market page and sitemap', ['blog/index.html', 'web-design-company-dubai-uae/index.html', 'sitemap-0.xml'].every(path => fileContains(path, uaeGuidePath)));
 const octoberPortfolio = readFileSync(join(DIST, 'portfolio/index.html'), 'utf8');
 const octoberUpcoming = octoberPortfolio.match(/<section id="launching-soon"[\s\S]*?<\/section>/)?.[0] ?? '';
 check('ASBIM and Parekh are no longer upcoming', octoberUpcoming.length > 0 && !/ASBIM Consulting|Parekh Opticals|Divine Advisory/.test(octoberUpcoming));

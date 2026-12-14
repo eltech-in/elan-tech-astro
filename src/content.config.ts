@@ -24,6 +24,7 @@ const blog = defineCollection({
       'accessibility',
       'technology-trends',
       'company-news',
+      'business-automation',
     ]),
     tags: z.array(z.string()).default([]),
     readTime: z.number(),
