@@ -278,6 +278,18 @@ await checkRedirect(
 );
 await checkStatus('WordPress tag URL returns 410', `${SITE_URL}/tag/verification-probe`, [410]);
 await checkStatus('Malformed literal wildcard URL returns 410', `${SITE_URL}/*`, [410]);
+// Audit fixes, 14 Dec 2026 (F4, F5, N3, N6).
+await checkStatus('WordPress login probe returns 410', `${SITE_URL}/wp-login.php`, [410]);
+await checkStatus('WordPress admin probe returns 410', `${SITE_URL}/wp-admin/`, [410]);
+await checkRedirect('Default sitemap path', `${SITE_URL}/sitemap.xml`, 301, '/sitemap-index.xml');
+await checkStatus('security.txt is published', `${SITE_URL}/.well-known/security.txt`, [200]);
+{
+  const manifest = await checkStatus('Web app manifest returns 200', `${SITE_URL}/manifest.webmanifest`, [200]);
+  if (manifest) {
+    const type = manifest.headers.get('content-type') || '';
+    result('Web app manifest has the manifest MIME type', type.includes('application/manifest+json'), type || 'missing Content-Type');
+  }
+}
 
 await checkStatus('Cloudflare _headers is not public', `${SITE_URL}/_headers`, [404]);
 await checkStatus('Cloudflare _redirects is not public', `${SITE_URL}/_redirects`, [404]);

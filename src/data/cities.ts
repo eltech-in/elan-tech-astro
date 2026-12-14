@@ -393,7 +393,7 @@ export const cities: CityData[] = [
     distanceFromNagpur: '690 km',
     tagline: 'Ecommerce builds and integrations for Pune businesses, delivered by our team in Nagpur',
     seoTitle: 'Ecommerce & Web Design Company Serving Pune | eLan Technology',
-    seoDescription: 'Ecommerce and website development for Pune businesses: Shopify and Medusa.js stores, payments, shipping and business-system integrations, delivered from Nagpur. See our Pune meal-commerce build.',
+    seoDescription: 'Ecommerce and website development for Pune businesses: Shopify and Medusa.js stores, payments, shipping and system integrations, delivered from Nagpur.',
     primaryKeyword: 'web design company Pune',
     secondaryKeywords: [
       'website design Pune',

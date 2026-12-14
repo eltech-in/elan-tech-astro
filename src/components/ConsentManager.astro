@@ -16,8 +16,8 @@ const { standalone = false } = Astro.props;
     <p class="privacy-banner__eyebrow">Privacy choices</p>
     <h2 id="privacy-consent-title">You decide whether analytics are used.</h2>
     <p id="privacy-consent-description">
-      Necessary storage keeps preferences working. Optional analytics help us improve the website
-      and stay off unless you choose to allow them. <a href="/cookie-policy/">Read the cookie policy</a>.
+      Optional analytics help us improve the site and stay off unless you allow them.
+      Necessary storage only keeps your choices. <a href="/cookie-policy/">Cookie policy</a>.
     </p>
     <p id="privacy-signal-note" class="privacy-banner__signal" hidden>
       Your browser privacy signal is active, so analytics stay off by default. You may still make an explicit analytics choice here.
@@ -127,7 +127,7 @@ const { standalone = false } = Astro.props;
   }
   .privacy-banner[hidden], .privacy-choices-float[hidden] { display: none; }
   .privacy-banner__copy { max-width: 30rem; }
-  .privacy-banner__eyebrow { margin: 0 0 .35rem; color: var(--accent); font-size: .68rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+  .privacy-banner__eyebrow { margin: 0 0 .35rem; color: var(--accent); font-size: .75rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
   .privacy-banner h2, .privacy-dialog h2 { margin: 0; font-family: var(--font-heading); font-size: clamp(1.15rem, 2vw, 1.45rem); font-weight: 800; line-height: 1.2; }
   .privacy-banner__copy > p:not(.privacy-banner__eyebrow):not(.privacy-banner__signal) { margin: .55rem 0 0; color: var(--text-dim); font-size: .88rem; line-height: 1.6; }
   .privacy-banner a, .privacy-dialog a { color: var(--accent); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
@@ -163,6 +163,17 @@ const { standalone = false } = Astro.props;
   .privacy-switch input:checked + span::after { transform: translateX(1.28rem); background: var(--accent); }
   .privacy-switch input:disabled + span { opacity: .45; cursor: not-allowed; }
   .privacy-dialog__links { display: flex; flex-wrap: wrap; gap: 1rem; margin: .85rem 0 1.1rem; font-size: .76rem; }
+  /* Audit N8 (14 Dec 2026): on phones the banner was covering about half the first screen,
+     including the hero buttons. Same three equal choices, less height. */
+  @media (max-width: 639px) {
+    .privacy-banner { gap: .8rem; padding: .9rem; }
+    .privacy-banner__eyebrow { display: none; }
+    .privacy-banner h2 { font-size: 1.05rem; }
+    .privacy-banner__copy > p:not(.privacy-banner__eyebrow):not(.privacy-banner__signal) { margin-top: .35rem; font-size: .82rem; line-height: 1.5; }
+    .privacy-banner__actions { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+    .privacy-banner__actions .privacy-button--primary { grid-column: auto; }
+    .privacy-banner__actions .privacy-button { padding: .45rem .4rem; font-size: .78rem; line-height: 1.2; }
+  }
   @media (min-width: 760px) {
     .privacy-banner { padding: 1.2rem 1.3rem; }
     .privacy-dialog__actions { grid-template-columns: 1fr auto; }

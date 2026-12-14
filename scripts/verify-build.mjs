@@ -325,11 +325,11 @@ check('ADA service: remediation + WCAG title and 48-hour target response', fileC
 ));
 check('Website audit: concise title with the fee', fileContains(
   'website-audit/index.html',
-  '<title>Website Audit from ₹1,999: Scope, Findings &amp; Next Steps | eLan Technology</title>',
+  '<title>Website Audit from ₹1,999: Scope, Findings &amp; Next Steps</title>',
 ));
 check('Trends article: title matches what the article delivers', fileContains(
   'blog/technology-trends/website-development-trends-april-2026/index.html',
-  '<title>Web Development Trends 2026: What Is Worth Adopting | eLan Technology</title>',
+  '<title>Web Development Trends 2026: What Is Worth Adopting</title>',
 ));
 check('AI article: query-aligned title', fileContains(
   'blog/technology-trends/ai-web-development-2026/index.html',
@@ -382,14 +382,15 @@ const expandedCities = [
   ['Indore', 'indore', 'Web Design &amp; Development Company in Indore'],
   ['Kolkata', 'kolkata', 'Web Design &amp; Development Company in Kolkata'],
   ['Lucknow', 'lucknow', 'Web Design &amp; Development Company in Lucknow'],
-  ['Chandigarh', 'chandigarh', 'Web Design Company in Chandigarh | Websites &amp; Landing Pages'],
+  // Over 65 characters with the brand ending, so SEOHead drops it (audit F2, 14 Dec 2026).
+  ['Chandigarh', 'chandigarh', 'Web Design Company in Chandigarh | Websites &amp; Landing Pages', ''],
 ];
 
-for (const [name, slug, title] of expandedCities) {
+for (const [name, slug, title, ending = ' | eLan Technology'] of expandedCities) {
   const page = `web-design-company-${slug}/index.html`;
   check(`${name}: page, canonical and service-area schema`, fileContains(
     page,
-    `<title>${title} | eLan Technology</title>`,
+    `<title>${title}${ending}</title>`,
     `<link rel="canonical" href="https://elan-tech.net/web-design-company-${slug}/">`,
     '"areaServed"',
   ));
@@ -541,6 +542,37 @@ check('Tracking parameters remain crawlable for canonical discovery',
   && fileNotContains('robots.txt', 'utm_campaign=')
 );
 check('Thin SEO archive remains noindex and absent from sitemap', fileContains('blog/category/seo/index.html', '<meta name="robots" content="noindex,nofollow">') && fileNotContains('sitemap-0.xml', '/blog/category/seo/'));
+{
+  // Audit F1 (14 Dec 2026): no sitemap URL may carry a noindex robots tag.
+  const sitemapUrls = [...readFileSync(join(DIST, 'sitemap-0.xml'), 'utf8').matchAll(/<loc>https:\/\/elan-tech\.net(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
+  const noindexInSitemap = sitemapUrls.filter((path) => {
+    const file = join(DIST, path, 'index.html');
+    return existsSync(file) && /<meta name="robots" content="[^"]*noindex/i.test(readFileSync(file, 'utf8'));
+  });
+  check('No noindex page is listed in the sitemap', sitemapUrls.length > 50 && noindexInSitemap.length === 0, noindexInSitemap.join(', '));
+}{
+  // Audit F2 (14 Dec 2026): no indexed title runs past 65 characters because of the brand
+  // ending, apart from the pages in the running title test (src/data/seoStability.ts).
+  const testPaths = ['/blog/technology-trends/what-is-astro-7-business-guide/', '/contact/', '/faq/', '/services/web-development/', '/services/digital-marketing/', '/services/website-design/'];
+  const decode = (t) => t.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+  const sitemapPaths = [...readFileSync(join(DIST, 'sitemap-0.xml'), 'utf8').matchAll(/<loc>https:\/\/elan-tech\.net(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
+  const longBranded = sitemapPaths.filter((path) => {
+    if (testPaths.includes(path)) return false;
+    const title = decode(readFileSync(join(DIST, path, 'index.html'), 'utf8').match(/<title>([^<]*)<\/title>/)?.[1] ?? '');
+    return title.length > 65 && /[|\-–] eLan Technology$/.test(title);
+  });
+  check('Long titles drop the brand ending (except the title-test pages)', longBranded.length === 0, longBranded.join(', '));
+  check('Title-test pages keep their 5 Dec titles', fileContains('services/web-development/index.html', '<title>Custom Web Development: Portals, Web Apps &amp; Websites | eLan Technology</title>'));
+}
+check('security.txt is published with a contact and expiry', fileContains('.well-known/security.txt', 'Contact: mailto:info@elan-tech.net', 'Expires: 2027-'));
+check('Server rules: WordPress probes 410, manifest type, sitemap.xml redirect', fileContains('.htaccess',
+  'RewriteRule ^(wp-admin|wp-includes|wp-content|wp-json)(/.*)?$  -  [G,L]',
+  'RewriteRule ^(wp-login|xmlrpc)\\.php$',
+  'AddType application/manifest+json .webmanifest',
+  'RewriteRule ^sitemap\\.xml$  /sitemap-index.xml  [L,R=301]',
+) && fileNotContains('.htaccess', 'RewriteRule ^wp-login\\.php$         /  [L,R=301]'));
+check('Homepage LCP image is fetched at high priority', fileContains('index.html', 'fetchpriority="high"'));
+
 check('Useful web-design archive is indexed after content expansion', fileContains('blog/category/web-design/index.html', '<meta name="robots" content="index,follow">') && fileContains('sitemap-0.xml', '/blog/category/web-design/'));
 check('Internal CTAs avoid crawlable form parameters',
   generatedHtmlFiles(DIST).every((path) => {

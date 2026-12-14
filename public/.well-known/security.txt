@@ -1,0 +1,5 @@
+# Security contact for elan-tech.net (RFC 9116). Renew "Expires" before it passes.
+Contact: mailto:info@elan-tech.net
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://elan-tech.net/.well-known/security.txt

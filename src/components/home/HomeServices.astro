@@ -49,7 +49,7 @@ const tick = '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" vie
 
             <span class="relative mb-4 flex items-center gap-3">
               <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-md" style={`background: color-mix(in srgb, var(${s.cssVar}) 16%, transparent); color: var(${s.cssVar});`} aria-hidden="true" set:html={s.iconSvg} />
-              <span class="tile-label text-[10px] font-bold uppercase tracking-[0.2em]" style={`color: var(${s.cssVar});`}>{size === 'large' ? 'Flagship' : 'Service'} · {num}</span>
+              <span class="tile-label text-xs font-bold uppercase tracking-[0.2em]" style={`color: var(${s.cssVar});`}>{size === 'large' ? 'Flagship' : 'Service'} · {num}</span>
             </span>
 
             <h3 class:list={['relative mb-1.5 font-heading font-bold text-[var(--text)]', size === 'large' ? 'text-2xl md:text-3xl' : 'text-lg']}>{s.title}</h3>

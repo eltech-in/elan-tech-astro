@@ -65,7 +65,7 @@ const countries = indexedCountries.filter((c) => c.code !== 'IN');
       <div class="shots" aria-hidden="true">
         {work.map((w, i) => (
           <figure class="shot" style={`--d:${i}`}>
-            <Image src={w.img} alt={`${w.name} website homepage`} widths={[480, 720, 960]} sizes="(min-width: 1024px) 34vw, 92vw" loading={i === 0 ? 'eager' : 'lazy'} />
+            <Image src={w.img} alt={`${w.name} website homepage`} widths={[480, 720, 960]} sizes="(min-width: 1024px) 34vw, 92vw" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />
             <figcaption><b>{w.name}</b><span>{w.kind}</span></figcaption>
           </figure>
         ))}
@@ -131,7 +131,7 @@ const countries = indexedCountries.filter((c) => c.code !== 'IN');
   a.tile:focus-visible { outline: 3px solid #6366f1; outline-offset: 3px; }
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
-  .label { font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--text-muted); }
+  .label { font-size: .75rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--text-muted); }
   .num { margin-top: .5rem; font-family: var(--font-heading); font-size: 2.1rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
   .num span { font-family: inherit; font-size: .95rem; font-weight: 600; letter-spacing: 0; color: var(--text-dim); }
   .cap { margin-top: .45rem; font-size: .88rem; line-height: 1.5; color: var(--text-dim); }
@@ -179,13 +179,13 @@ const countries = indexedCountries.filter((c) => c.code !== 'IN');
   .shot figcaption b { font-family: var(--font-heading); font-size: 1.05rem; }
   .shot figcaption span { color: rgba(255,255,255,.75); }
   @keyframes swap { 0% { opacity: 0; } 2.5%, 16.7% { opacity: 1; } 19.2%, 100% { opacity: 0; } }
-  .badge { position: absolute; top: .9rem; left: .9rem; padding: .3rem .7rem; border-radius: var(--radius-md); font-size: .72rem; font-weight: 700;
+  .badge { position: absolute; top: .9rem; left: .9rem; padding: .3rem .7rem; border-radius: var(--radius-md); font-size: .75rem; font-weight: 700;
     color: #0f172a; background: rgba(255,255,255,.92); box-shadow: 0 4px 14px rgba(0,0,0,.2); }
 
   /* Bottom row */
   .t-products { --n: 4; grid-column: span 3; }
   .chips { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .8rem; }
-  .chips li { padding: .22rem .6rem; border-radius: var(--radius-md); font-size: .74rem; font-weight: 600; color: var(--text-dim); background: var(--bg); border: 1px solid var(--border); }
+  .chips li { padding: .22rem .6rem; border-radius: var(--radius-md); font-size: .75rem; font-weight: 600; color: var(--text-dim); background: var(--bg); border: 1px solid var(--border); }
   .t-audit { --n: 5; grid-column: span 3; padding-bottom: 3rem; background: linear-gradient(160deg, rgba(242,103,34,.12), transparent 60%), var(--bg-card); }
   .t-world { --n: 6; grid-column: span 3; }
   .flags { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem .6rem; margin-top: .8rem; }
@@ -213,7 +213,6 @@ const countries = indexedCountries.filter((c) => c.code !== 'IN');
     .stores li::before { width: .35rem; height: .35rem; margin-right: .35rem; }
     .t-stat .big { font-size: 2.2rem; }
     .t-hero { padding: 1.6rem 1.25rem; }
-    .pill { font-size: .72rem; }
     .tile { border-radius: var(--radius-xl); }
   }
   /* Fit to the screen height (owner request, 26 Nov 2026): the headline tile, including both buttons,
@@ -235,7 +234,8 @@ const countries = indexedCountries.filter((c) => c.code !== 'IN');
     .ctas { margin-top: clamp(.8rem, 2.2vh, 1.8rem); margin-top: clamp(.8rem, 2.2svh, 1.8rem); }
   }
   @media (max-width: 639px) {
-    .pill { font-size: .66rem; padding: .32rem .7rem; gap: .4rem; }
+    /* Audit N7 (14 Dec 2026): labels stay at 12px or larger on phones. */
+    .pill { font-size: .75rem; padding: .32rem .7rem; gap: .4rem; }
     .ctas { gap: .5rem; flex-wrap: nowrap; }
     .btn, .ghost { flex: 1 1 auto; justify-content: center; padding: .7rem .8rem; font-size: .86rem; white-space: nowrap; }
   }

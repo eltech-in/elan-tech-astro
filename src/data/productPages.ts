@@ -31,7 +31,7 @@ export const productPages: Record<string, ProductPageContent> = {
   'elan-central-cms': {
     metaTitle: 'eLan Central CMS: Payload CMS for Astro Websites | eLan Technology',
     metaDescription:
-      'eLan Central CMS is our customised Payload CMS for Astro websites. Edit pages, posts, media and SEO in one dashboard, then publish fast static pages to your own hosting.',
+      'eLan Central CMS is our customised Payload CMS for Astro websites: edit pages, posts, media and SEO in one dashboard, then publish fast static pages.',
     eyebrow: 'Content Platform for Astro Websites',
     featuresHeading: 'Edit in one place. Publish fast, static pages.',
     featuresIntro: 'eLan Central CMS is Payload CMS, customised by us. It manages the content of the Astro websites we build.',
@@ -103,7 +103,7 @@ export const productPages: Record<string, ProductPageContent> = {
   'project-management-system': {
     metaTitle: 'Project Management System for Agencies and Service Teams | eLan Technology',
     metaDescription:
-      'A configurable project management system for agencies and service businesses: clients, projects, tasks, team schedule, billing, enquiries, domain renewals and reminders in one workspace.',
+      'Configurable project management system for agencies and service businesses: clients, projects, tasks, schedules, billing, enquiries and renewal reminders.',
     eyebrow: 'Project Management Software',
     featuresHeading: 'One workspace for delivery, billing and follow-up',
     featuresIntro: 'The modules below are in the system we use every day for our own client work.',
@@ -170,7 +170,7 @@ export const productPages: Record<string, ProductPageContent> = {
   'insurance-agency-management-portal': {
     metaTitle: 'Insurance Agency Management Software: Policies, Renewals, Commissions | eLan Technology',
     metaDescription:
-      'A configurable management portal for insurance agencies: LIC, health, motor and general insurance, RD and FD, renewals, quotations, commissions, sub-agents, CRM and customer family records.',
+      'Configurable portal for insurance agencies: LIC, health, motor and general policies, RD and FD, renewals, quotes, commissions, sub-agents and family records.',
     eyebrow: 'Insurance Agency Software',
     featuresHeading: 'Policies, customers and commissions in one system',
     featuresIntro: 'The portal covers the policy types and money flows an insurance agency handles every day.',

@@ -33,7 +33,7 @@ const initials = (name: string) => name.replace(/\./g, '').split(/\s+/).filter(B
                 <span class="block text-sm font-bold text-[var(--text)]">{t.author}</span>
                 <span class="block truncate text-xs text-[var(--text-muted)]">{t.role}, {t.company}</span>
               </span>
-              <span class="ml-auto shrink-0 rounded-md bg-[var(--bg)] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">{t.source === 'Direct client feedback' ? 'Client' : t.source === 'Google review' ? 'Google' : 'LinkedIn'}</span>
+              <span class="ml-auto shrink-0 rounded-md bg-[var(--bg)] px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">{t.source === 'Direct client feedback' ? 'Client' : t.source === 'Google review' ? 'Google' : 'LinkedIn'}</span>
             </figcaption>
           </figure>
         </li>

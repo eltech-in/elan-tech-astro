@@ -1,5 +1,6 @@
 ---
 import SchemaMarkup from './SchemaMarkup.astro';
+import { TITLE_LIMIT, titleTestPaths } from '../data/seoStability';
 
 interface Props {
   title: string;
@@ -58,9 +59,18 @@ function buildCanonical(input?: string): string {
 }
 
 const canonicalURL = buildCanonical(canonical);
-const pageTitle = title.includes('eLan Technology')
+const brandedTitle = title.includes('eLan Technology')
   ? title
   : `${title} | eLan Technology`;
+// Drop a trailing " | eLan Technology" (or " - eLan Technology") when it would push the
+// title past Google's cut-off, except on pages in the running title test.
+const BRAND_ENDING = /\s+[|\-–]\s+eLan Technology$/;
+const pageTitle =
+  brandedTitle.length > TITLE_LIMIT &&
+  BRAND_ENDING.test(brandedTitle) &&
+  !titleTestPaths.includes(normalizePath(Astro.url.pathname))
+    ? brandedTitle.replace(BRAND_ENDING, '')
+    : brandedTitle;
 const robotsContent = noindex ? 'noindex,nofollow' : 'index,follow';
 const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogImage}`;
 ---

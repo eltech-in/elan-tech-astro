@@ -5,7 +5,21 @@ import react from '@astrojs/react'
 import sitemap, { ChangeFreqEnum } from '@astrojs/sitemap'
 import mdx from '@astrojs/mdx'
 import compressor from 'astro-compressor'
+import { readFileSync } from 'node:fs'
 import { isIndexedLocationSlug } from './src/data/indexPolicy.ts'
+
+// The sitemap is written after the pages, so its filter can read each built page.
+// 14 Dec 2026 (audit F1): any page that tells search engines "noindex" stays out
+// of the sitemap automatically (for example a blog category with under 3 posts).
+const distDir = new URL('./dist/', import.meta.url)
+function isNoindexPage(page) {
+  try {
+    const html = readFileSync(new URL(`.${new URL(page).pathname}index.html`, distDir), 'utf8')
+    return /<meta name="robots" content="[^"]*noindex/i.test(html)
+  } catch {
+    return false
+  }
+}
 
 export default defineConfig({
   site: 'https://elan-tech.net',
@@ -47,6 +61,8 @@ export default defineConfig({
         // src/data/indexPolicy.ts, the same list the layouts use for robots meta.
         const location = page.match(/\/web-design-company-([a-z-]+)\/?$/)
         if (location && !isIndexedLocationSlug(location[1])) return false
+
+        if (isNoindexPage(page)) return false
 
         return true
       },

@@ -81,13 +81,15 @@ RewriteRule ^tag(/.*)?$            -  [G,L]
 # Malformed literal wildcard URL reported by GSC. It was never a real page.
 RewriteRule ^\*$                   -  [G,L]
 
-# ─── 6. WordPress / common attack paths → home ──────────────────────────────
-RewriteRule ^wp-admin(/.*)?$        /  [L,R=301]
-RewriteRule ^wp-login\.php$         /  [L,R=301]
-RewriteRule ^wp-content(/.*)?$      /  [L,R=301]
-RewriteRule ^wp-includes(/.*)?$     /  [L,R=301]
-RewriteRule ^wp-json(/.*)?$         /  [L,R=301]
-RewriteRule ^xmlrpc\.php$           /  [L,R=301]
+# Audit N6: some SEO tools and directories assume the default sitemap path.
+RewriteRule ^sitemap\.xml$  /sitemap-index.xml  [L,R=301]
+
+# ─── 6. WordPress / common attack paths → 410 Gone ──────────────────────────
+# 14 Dec 2026 (audit F4): these used to 301 to the homepage, which counts as a
+# soft 404 and served the full homepage to every bot probing them. The site has
+# no WordPress, so they are gone for good. No legacy image lives under wp-content.
+RewriteRule ^(wp-admin|wp-includes|wp-content|wp-json)(/.*)?$  -  [G,L]
+RewriteRule ^(wp-login|xmlrpc)\.php$                          -  [G,L]
 RewriteRule ^\.env$                 /  [L,R=301]
 RewriteRule ^\.git(/.*)?$           /  [L,R=301]
 
@@ -217,6 +219,8 @@ AddType video/mp4 .mp4
 AddType image/avif .avif
 # Markdown copies of pages for AI agents (see 8b).
 AddType text/markdown .md
+# Audit F5: with nosniff, browsers need the right type to use the manifest.
+AddType application/manifest+json .webmanifest
 AddCharset utf-8 .md
 
 # ─── 10. Security headers ───────────────────────────────────────────────────
