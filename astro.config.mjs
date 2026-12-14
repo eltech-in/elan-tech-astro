@@ -12,6 +12,7 @@ import { isIndexedLocationSlug } from './src/data/indexPolicy.ts'
 // 14 Dec 2026 (audit F1): any page that tells search engines "noindex" stays out
 // of the sitemap automatically (for example a blog category with under 3 posts).
 const distDir = new URL('./dist/', import.meta.url)
+/** @param {string} page */
 function isNoindexPage(page) {
   try {
     const html = readFileSync(new URL(`.${new URL(page).pathname}index.html`, distDir), 'utf8')
