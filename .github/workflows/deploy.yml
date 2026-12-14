@@ -16,6 +16,10 @@ name: Deploy to Hostinger
 on:
   push:
     branches: [main]
+  # Daily rebuild at 10:15 India time (14 Dec 2026), just after the usual 10:00 post time, so a post with a future publishDate goes live
+  # on its date without anyone committing that day. An unchanged site redeploys identically.
+  schedule:
+    - cron: '45 4 * * *'
   workflow_dispatch:
     inputs:
       force:
@@ -34,6 +38,10 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    # Build in India time: GitHub's runners use UTC, so a post dated midnight India time
+    # was shown a day early (11 Nov appeared as 10 Nov).
+    env:
+      TZ: Asia/Kolkata
     environment:
       name: production
       url: https://elan-tech.net/

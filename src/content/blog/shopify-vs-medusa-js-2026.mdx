@@ -1,8 +1,8 @@
 ---
 title: "Medusa.js vs Shopify: Costs, Ownership and Best Fit in 2026"
-description: "Choose Shopify or Medusa.js with a practical comparison of costs, hosting, maintenance, migration and ownership, backed by Rangresha and Puritas project experience."
+description: "Choose Shopify or Medusa.js with a practical comparison of costs, hosting, maintenance, migration and ownership, backed by Rangresha, Puritas and Healthy Genie project experience."
 publishDate: 2026-06-30
-updatedDate: 2026-11-23
+updatedDate: 2026-12-29
 author: "eLan Technology Team"
 category: "ecommerce"
 tags: ["Shopify vs Medusa", "Medusa.js", "Shopify development", "headless commerce", "ecommerce platform comparison"]
@@ -32,6 +32,10 @@ faq:
     answer: "No automatic one-to-one migration should be assumed. Products, orders, customers, app-specific data, subscriptions, passwords and payment tokens need separate mapping and provider checks. Agree a sample migration, URL redirects, cutover and rollback before committing."
 ---
 
+**Choose Shopify if you want a hosted store your team can run without managing servers, and your edge is brand, products and marketing. Choose Medusa.js if your edge depends on custom commerce logic, such as subscriptions, B2B pricing or deep ERP and warehouse integrations, and you can fund ongoing engineering. Compare total operating cost over two to three years, not the platform fee.**
+
+Already leaning towards Medusa.js? Go straight to the [Medusa.js implementation and running costs guide](/blog/ecommerce/medusa-js-implementation-running-costs/) for budget ranges, or see our [Medusa.js development service](/services/ecommerce/medusa-js-development/).
+
 Shopify and Medusa.js can both power excellent ecommerce experiences, but they optimise for different kinds of responsibility.
 
 Shopify is a hosted commerce platform with mature merchant tools and an extensive ecosystem. Medusa.js is a modular commerce framework designed to be extended around custom requirements.
@@ -46,7 +50,7 @@ The useful question is not “Which platform is better?” It is:
 
 **Short answer:** Shopify usually suits a business that wants to operate a store without managing its core commerce infrastructure. Medusa.js suits a business willing to fund engineering and operations for more control over its commerce application. Neither choice automatically guarantees lower costs, faster pages, better rankings or complete ownership of every component.
 
-This guide draws on our [Rangresha Shopify work](https://rangresha.com/) and [Puritas Medusa.js work](https://puritas.in/). These are implementation examples, not claims that another store will achieve the same results. Platform references were reviewed on **13 October 2026**; plans, provider availability and supported features can change.
+This guide draws on our [Rangresha Shopify work](https://rangresha.com/) and our Medusa.js work for [Puritas](https://puritas.in/) and [Healthy Genie](https://healthygenie.in/). These are implementation examples, not claims that another store will achieve the same results. Platform references were reviewed on **13 October 2026**; plans, provider availability and supported features can change.
 
 ## Shopify and Medusa.js at a glance
 
@@ -63,6 +67,27 @@ This guide draws on our [Rangresha Shopify work](https://rangresha.com/) and [Pu
 | Ongoing team | Merchant team plus specialists as needed | Merchant and an ongoing product-engineering capability |
 
 </div>
+
+## Which fits your store? A quick decision table
+
+Find the rows that describe your business. If most point the same way, start there; if they split, the [decision framework](#a-practical-decision-framework) below helps you weigh them.
+
+<div class="comparison-table" role="region" aria-label="Decision table: situations that usually suit Shopify or Medusa.js; scroll horizontally on small screens" tabindex="0">
+
+| If this describes you | Usually fits | Why |
+|---|---|---|
+| You need to launch within weeks with a small team | Shopify | Hosting, checkout and admin are ready on day one |
+| Your products, pricing and checkout are fairly standard | Shopify | Built-in features and apps cover most needs |
+| Subscriptions with custom rules (skips, swaps, delivery slots, pauses) | Medusa.js | Subscription states and workflows can be modelled exactly |
+| B2B price lists, approvals or account-specific catalogues | Either; check the detail | Shopify covers many B2B cases; Medusa.js suits unusual rules |
+| Orders must sync two-way with an ERP, warehouse or POS you control | Medusa.js | Integrations run in your own backend, not through app limits |
+| Payment or checkout flows that Shopify's supported providers and checkout cannot handle | Medusa.js | Payment logic is built into your own backend; check Shopify's provider list for your country first |
+| No developer budget after launch | Shopify | Shopify maintains the platform; Medusa.js needs ongoing engineering |
+| You want to own the code, data model and hosting | Medusa.js | Open-source framework on infrastructure you choose |
+
+</div>
+
+For realistic budgets on the Medusa.js side, including hosting and maintenance, see the [Medusa.js implementation and running costs guide](/blog/ecommerce/medusa-js-implementation-running-costs/).
 
 ## Custom storefront design
 
@@ -133,6 +158,8 @@ Compare:
 
 Shopify often has a lower operational burden. Medusa can deliver better long-term fit when custom workflows would otherwise require expensive workarounds.
 
+For typical Medusa.js budget ranges and what drives them, read our [Medusa.js implementation and running costs guide](/blog/ecommerce/medusa-js-implementation-running-costs/).
+
 ### Build a like-for-like cost estimate
 
 Separate a development quotation from a software subscription. A Shopify plan is not a quotation for a custom theme, migration or integration. A free framework licence is not a quotation for an operational Medusa store.
@@ -182,7 +209,7 @@ With Medusa.js, self-hosted and managed deployment choices have different respon
 
 For either option, put response windows, included support hours, exclusions and chargeable feature changes in writing. A store can be technically live but commercially difficult to operate if its support model is undefined.
 
-## What our two implementations demonstrate
+## What our implementations demonstrate
 
 ### Rangresha: custom Shopify design
 
@@ -195,6 +222,12 @@ The relevant lesson: when the merchant needs a distinctive brand presentation an
 For [Puritas](https://puritas.in/), our implementation includes a custom subscription module, Razorpay and PhonePe integrations, and shipping modules. It demonstrates why a modular backend can be useful when recurring orders and operational rules need custom engineering.
 
 The relevant lesson: define subscription states, payment confirmations, fulfilment rules and exception handling before choosing the architecture. These modules are project-specific; they are not automatically included in another Medusa engagement or available in every merchant country.
+
+### Healthy Genie: meal commerce on Medusa.js
+
+For [Healthy Genie](https://healthygenie.in/) in Pune, we built a Medusa.js and Next.js meal-commerce website that brings meal discovery, subscription plans and corporate meal enquiries into one customer journey. It shows Medusa.js handling a food business whose ordering model does not fit a standard product catalogue.
+
+The relevant lesson: when the product is a plan or a schedule rather than a single item, agree the plan rules, cut-off times and enquiry routes first; the platform choice follows from them.
 
 See the [selected ecommerce portfolio](/portfolio/) or discuss [custom Shopify development](/services/ecommerce/#shopify) and [Medusa.js implementation](/services/ecommerce/medusa-js-development/). Source delivery, IP rights and reuse of project components remain subject to the accepted proposal and relevant licences.
 
@@ -258,7 +291,7 @@ Choose **Medusa.js** when most of these are true:
 - You want control over code, data models, and infrastructure.
 - You have a long-term engineering and support plan.
 
-Still undecided? Our [ecommerce development process](/services/ecommerce/) begins with platform fit, not a predetermined recommendation.
+Leaning towards Medusa.js? Check the [running costs guide](/blog/ecommerce/medusa-js-implementation-running-costs/), then see how we scope a build on our [Medusa.js development service](/services/ecommerce/medusa-js-development/) page. Still undecided? Our [ecommerce development process](/services/ecommerce/) begins with platform fit, not a predetermined recommendation.
 
 ## Bring your requirements, not a predetermined platform
 

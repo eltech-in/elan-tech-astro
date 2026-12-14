@@ -572,6 +572,8 @@ check('Server rules: WordPress probes 410, manifest type, sitemap.xml redirect',
   'RewriteRule ^sitemap\\.xml$  /sitemap-index.xml  [L,R=301]',
 ) && fileNotContains('.htaccess', 'RewriteRule ^wp-login\\.php$         /  [L,R=301]'));
 check('Homepage LCP image is fetched at high priority', fileContains('index.html', 'fetchpriority="high"'));
+// 14 Dec 2026: dates must be shown in India time. A UTC build showed this 24 Nov post as 23 Nov.
+check('Blog dates are shown in India time (build with TZ=Asia/Kolkata)', fileContains('blog/web-design/custom-business-portal-development/index.html', '24 November 2026'));
 
 check('Useful web-design archive is indexed after content expansion', fileContains('blog/category/web-design/index.html', '<meta name="robots" content="index,follow">') && fileContains('sitemap-0.xml', '/blog/category/web-design/'));
 check('Internal CTAs avoid crawlable form parameters',

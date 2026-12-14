@@ -29,17 +29,27 @@ function lastCommit(file) {
 }
 const newest = (dates) => dates.filter(Boolean).reduce((a, b) => (b > a ? b : a), null);
 
+const now = new Date();
+
 // Blog posts from front matter (same fields the post layout uses for dateModified).
 const posts = readdirSync(blogDir)
   .filter((f) => /\.mdx?$/.test(f))
   .map((f) => {
     const fm = readFileSync(join(blogDir, f), 'utf8').split('---')[1] ?? '';
     const field = (name) => fm.match(new RegExp(`^${name}:\\s*["']?([0-9]{4}-[0-9]{2}-[0-9]{2})`, 'm'))?.[1];
-    const date = field('updatedDate') ?? field('publishDate');
+    const toDate = (value) => (value ? new Date(`${value}T00:00:00+05:30`) : null);
+    const published = toDate(field('publishDate'));
+    const updated = toDate(field('updatedDate'));
+    // 14 Dec 2026: never list a future date. A post whose publishDate is still ahead is hidden
+    // (unless publishEarly), so it adds nothing; an updatedDate still ahead falls back to the
+    // file's last commit, which is when the change really went out.
+    const hidden = published > now && !/^publishEarly:\s*true/m.test(fm);
+    let date = updated ?? published;
+    if (date > now) date = newest([lastCommit(join(blogDir, f)), published && published <= now ? published : null]);
     return {
       slug: f.replace(/\.mdx?$/, ''),
       category: fm.match(/^category:\s*["']?([a-z-]+)/m)?.[1],
-      date: date ? new Date(`${date}T00:00:00+05:30`) : null,
+      date: hidden ? null : date,
     };
   });
 
