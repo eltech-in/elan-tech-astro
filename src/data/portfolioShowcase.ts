@@ -55,6 +55,19 @@ const phoenixLaunch: PortfolioShowcaseItem = {
   location: 'India',
 };
 
+// 15 December 2026 (owner): PropertyCab's live site joins the portfolio. It left on 4 December, when the
+// eLan Real Estate demo replaced its old preview; that demo is still the product's only public demo.
+const propertyCabLaunch: PortfolioShowcaseItem = {
+  title: 'PropertyCab',
+  label: 'Real Estate Portal',
+  description: 'A Next.js portal for a Nagpur real estate business. Visitors search homes, offices and land to buy or rent, and post a property or requirement.',
+  image: '/portfolio/propertycab.avif',
+  liveUrl: 'https://propertycab.in/',
+  stack: ['Next.js', 'Property Search', 'Post Property & Requirements'],
+  note: 'Recently launched',
+  location: 'Nagpur, India',
+};
+
 // 14 December 2026: MM Sintered Products is the latest launch; Phoenix Luminaries leads Recently launched.
 export const latestLaunch: PortfolioShowcaseItem = {
   title: 'MM Sintered Products',
@@ -108,6 +121,7 @@ export const recentRedesigns: PortfolioShowcaseItem[] = [
 ];
 
 export const recentLaunches: PortfolioShowcaseItem[] = [
+  propertyCabLaunch,
   phoenixLaunch,
   healthyGenieLaunch,
   asbimLaunch,

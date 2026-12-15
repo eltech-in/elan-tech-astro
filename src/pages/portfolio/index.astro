@@ -196,7 +196,7 @@ const archiveMore = archiveProjects.slice(8);
                     format={getProjectImage(project.image).format === 'svg' ? undefined : 'avif'}
                     loading="lazy"
                     decoding="async"
-                    class:list={['h-full w-full transition duration-500 group-hover:scale-[1.035]', isLogo(project) ? 'object-contain p-8' : 'object-cover object-top']}
+                    class:list={['h-full w-full transition duration-500 group-hover:scale-[1.035]', isLogo(project) ? 'object-contain p-8' : index === 0 ? 'object-cover object-left-top' : 'object-cover object-top']}
                   />
                 </div>
                 <div class="pf-body">

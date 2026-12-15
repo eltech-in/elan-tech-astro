@@ -196,6 +196,9 @@ const markdownHref = /^\/404\/?$/.test(pagePath) ? null : `${pagePath}index.md`;
     <slot name="head" />
   </head>
   <body class="bg-[var(--bg)] text-[var(--text)] font-sans antialiased">
+    {/* Cloudflare: leave email addresses alone (15 Dec 2026). Its Email Obfuscation setting turned every
+        mailto link into /cdn-cgi/l/email-protection, which fails without JavaScript and for crawlers. */}
+    <Fragment set:html="<!--email_off-->" />
     {!standalone && <nav aria-label="Skip navigation"><SkipLink /></nav>}
     {!standalone && <Header />}
     <main id="main-content" tabindex="-1">
@@ -236,5 +239,6 @@ const markdownHref = /^\/404\/?$/.test(pagePath) ? null : `${pagePath}index.md`;
         });
       })();
     </script>
+    <Fragment set:html="<!--/email_off-->" />
   </body>
 </html>

@@ -1,4 +1,7 @@
-@import "tailwindcss";
+/* Scan src/ only (15 Dec 2026). By default Tailwind reads every file in the project that git does not
+   ignore, so untracked folders such as outputs/ added styles and gave local builds a different
+   stylesheet name from the deployed one. */
+@import "tailwindcss" source("../");
 
 /* =============================================
    Self-hosted fonts - Latin subset only

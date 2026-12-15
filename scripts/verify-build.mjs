@@ -571,6 +571,13 @@ check('Server rules: WordPress probes 410, manifest type, sitemap.xml redirect',
   'AddType application/manifest+json .webmanifest',
   'RewriteRule ^sitemap\\.xml$  /sitemap-index.xml  [L,R=301]',
 ) && fileNotContains('.htaccess', 'RewriteRule ^wp-login\\.php$         /  [L,R=301]'));
+// 15 Dec 2026: Cloudflare's Email Obfuscation must skip every page (it broke mailto links).
+check('Every page opts out of Cloudflare email obfuscation', generatedHtmlFiles(DIST).every((path) => {
+  const html = readFileSync(path, 'utf8');
+  const off = html.indexOf('<!--email_off-->');
+  const mail = html.indexOf('href="mailto:');
+  return mail === -1 || (off !== -1 && off < mail && html.lastIndexOf('<!--/email_off-->') > html.lastIndexOf('href="mailto:'));
+}));
 check('Homepage LCP image is fetched at high priority', fileContains('index.html', 'fetchpriority="high"'));
 // 14 Dec 2026: dates must be shown in India time. A UTC build showed this 24 Nov post as 23 Nov.
 check('Blog dates are shown in India time (build with TZ=Asia/Kolkata)', fileContains('blog/web-design/custom-business-portal-development/index.html', '24 November 2026'));
@@ -715,8 +722,12 @@ check('Confirmed launch domains are displayed', fileContains(
   'kenglobal.in',
   'asbimconsulting.com',
   'https://elanrealestate.elantech.cloud/',
-) && fileNotContains('portfolio/index.html', 'https://propertycab.in/'));
-check('No page links the PropertyCab site; the Real Estate demo is eLan Real Estate', generatedHtmlFiles(DIST).every((path) => !readFileSync(path, 'utf8').includes('propertycab.elantech.cloud'))
+  // 15 Dec 2026 (owner): PropertyCab's own live site is back on the portfolio as a client launch.
+  'https://propertycab.in/',
+  'Real Estate Portal',
+  '/_astro/propertycab.',
+));
+check('No page links the old PropertyCab preview; the Real Estate demo is eLan Real Estate', generatedHtmlFiles(DIST).every((path) => !readFileSync(path, 'utf8').includes('propertycab.elantech.cloud'))
   && fileNotContains('llms.txt', 'propertycab')
   && fileContains('products/real-estate-portal/index.html', 'href="https://elanrealestate.elantech.cloud/"', 'Try the live demo'));
 check('International client projects are added once to the portfolio', fileContains(
@@ -810,7 +821,7 @@ check('Homepage H1 remains on the 90-day baseline', fileContains(
 ));
 check('Homepage recent work leads with MM Sintered Products (latest launch), then BrandEar', (() => {
   const names = [...readFileSync(join(DIST, 'index.html'), 'utf8').matchAll(/<figcaption[^>]*><b[^>]*>([^<]+)<\/b>/g)].map((m) => m[1]);
-  return names[0] === 'MM Sintered Products' && names[1] === 'BrandEar' && names.includes('Phoenix Luminaries') && names.includes('Trimit Architects');
+  return names[0] === 'MM Sintered Products' && names[1] === 'BrandEar' && names.includes('PropertyCab') && names.includes('Phoenix Luminaries') && names.includes('Trimit Architects');
 })());
 check('Homepage uses qualified accessibility claims', fileContains(
   HP,
