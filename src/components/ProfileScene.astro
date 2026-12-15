@@ -1,0 +1,160 @@
+---
+// Illustrations for the "How can I help you?" conversation on Nishant's profile.
+// Decorative only. Colours come from --card-color and the theme tokens, so each card design recolours them.
+// Pieces marked .mv settle into place as the scene scrolls into view (where the browser supports it).
+interface Props { scene: 'ecommerce' | 'crm-erp' | 'accessibility' | 'audits' }
+const { scene } = Astro.props;
+---
+<svg class="scene" viewBox="0 0 640 210" aria-hidden="true" focusable="false" fill="none">
+  {scene === 'ecommerce' && (
+    <g>
+      <path class="ground" d="M60 192H580" />
+      <rect class="panel" x="128" y="58" width="384" height="134" rx="8" />
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <path class={i % 2 ? 'awning-b' : 'awning-a'} d={`M${116 + i * 68} 24h68v34a34 20 0 0 1 -68 0z`} />
+      ))}
+      {[0, 1, 2].map((i) => <rect class="tile" x={146 + i * 90} y="92" width="78" height="84" rx="8" />)}
+      <path class="ink" d="M170 112h24v20a8 8 0 0 1-8 8h-8a8 8 0 0 1-8-8zM194 117h5a6 6 0 0 1 0 12h-5" />
+      <path class="ink" d="M262 110l-10 8 5 8 5-3v19h26v-19l5 3 5-8-10-8-6 0a7 7 0 0 1-14 0z" />
+      <path class="ink" d="M351 118l14-7 14 7v17l-14 7-14-7zM351 118l14 7 14-7M365 125v17" />
+      {[0, 1, 2].map((i) => <path class="line" d={`M${160 + i * 90} 160h34`} />)}
+      <rect class="slot" x="416" y="92" width="78" height="84" rx="8" />
+      <g class="mv" style="--dx: 110px; --dy: -26px; --rot: 16deg;">
+        <rect class="solid" x="416" y="92" width="78" height="84" rx="8" />
+        <path class="on-solid" d="M440 128a16 16 0 0 1 28-9M470 108v12h-12M470 132a16 16 0 0 1-28 9M440 152v-12h12" />
+        <path class="on-solid" d="M438 163h34" />
+      </g>
+    </g>
+  )}
+  {scene === 'crm-erp' && (
+    <g>
+      {[['M150 52C250 52 250 76 372 76', 0], ['M128 112C230 112 260 106 372 106', 1], ['M176 166C260 166 270 136 372 136', 2]].map(([d]) => <path class="flow" d={d as string} pathLength="1" />)}
+      <g class="mv" style="--dx: -24px; --dy: -14px; --rot: -22deg;">
+        <g transform="rotate(-8 108 50)">
+          <rect class="panel" x="62" y="20" width="92" height="62" rx="6" />
+          <path class="line thin" d="M62 36h92M62 51h92M62 66h92M92 20v62M123 20v62" />
+          <rect class="tint" x="62" y="20" width="92" height="16" rx="6" />
+        </g>
+      </g>
+      <g class="mv" style="--dx: -34px; --dy: 6px; --rot: 18deg;">
+        <path class="panel" d="M40 92h80a8 8 0 0 1 8 8v26a8 8 0 0 1-8 8H66l-14 12v-12H40a8 8 0 0 1-8-8v-26a8 8 0 0 1 8-8z" />
+        <path class="line" d="M46 106h62M46 119h40" />
+      </g>
+      <g class="mv" style="--dx: 10px; --dy: 30px; --rot: 24deg;">
+        <g transform="rotate(7 160 166)">
+          <path class="panel" d="M128 134h50l14 14v50h-64z" />
+          <path class="line" d="M140 158h38M140 170h38M140 182h22" />
+        </g>
+      </g>
+      <rect class="panel strong" x="372" y="22" width="216" height="168" rx="8" />
+      <path class="tint" d="M380 22h200a8 8 0 0 1 8 8v16H372V30a8 8 0 0 1 8-8z" />
+      <circle class="solid" cx="388" cy="34" r="4" />
+      {[0, 1, 2].map((i) => (
+        <g>
+          <circle class={i === 2 ? 'ring' : 'solid'} cx="394" cy={76 + i * 30} r="8" />
+          {i < 2 && <path class="on-solid small" d={`M390 ${76 + i * 30}l3 3 5-6`} />}
+          <path class="line" d={`M412 ${76 + i * 30}h${[58, 44, 52][i]}`} />
+        </g>
+      ))}
+      {[34, 52, 44, 76].map((h, i) => <rect class={i === 3 ? 'solid' : 'bar'} x={494 + i * 21} y={146 - h} width="13" height={h} rx="3" />)}
+      <path class="line thin" d="M386 162h188" />
+      <path class="line" d="M386 176h70" />
+    </g>
+  )}
+  {scene === 'accessibility' && (
+    <g>
+      <rect class="panel" x="58" y="18" width="268" height="176" rx="8" />
+      <path class="tint" d="M66 18h252a8 8 0 0 1 8 8v14H58V26a8 8 0 0 1 8-8z" />
+      <circle class="dot" cx="74" cy="29" r="3.5" /><circle class="dot" cx="87" cy="29" r="3.5" /><circle class="dot" cx="100" cy="29" r="3.5" />
+      <path class="line" d="M82 58h52M82 106h66" />
+      <rect class="field" x="80" y="68" width="224" height="24" rx="6" /><path class="line" d="M92 80h84" />
+      <rect class="field" x="80" y="116" width="224" height="24" rx="6" /><path class="line" d="M92 128h52" />
+      <rect class="solid" x="80" y="154" width="92" height="26" rx="6" /><path class="on-solid" d="M102 167h48" />
+      <rect class="focus mv" style="--dy: -48px;" x="74" y="110" width="236" height="36" rx="10" />
+      <path class="flow" d="M310 128C352 128 350 62 392 62" pathLength="1" />
+      <path class="panel strong" d="M408 22h154a8 8 0 0 1 8 8v60a8 8 0 0 1-8 8H416l-16 14V30a8 8 0 0 1 8-8z" />
+      <path class="solid" d="M418 52h10l13-11v38l-13-11h-10z" />
+      <path class="wave" d="M451 51a14 14 0 0 1 0 18M460 43a25 25 0 0 1 0 34" />
+      <path class="line" d="M484 50h66M484 66h44" />
+      <g class="mv" style="--dx: -20px; --dy: 22px;">
+        <rect class="key" x="400" y="134" width="88" height="50" rx="8" /><rect class="panel" x="400" y="130" width="88" height="46" rx="8" />
+        <text class="num ink-num key-label" x="430" y="158">Tab</text>
+        <path class="ink" d="M452 153h18M464 147l6 6-6 6M474 146v14" />
+      </g>
+      <g class="mv" style="--dx: 22px; --dy: 22px;">
+        <circle class="panel strong" cx="534" cy="157" r="27" /><path class="solid" d="M534 130a27 27 0 0 1 0 54z" />
+        <text class="num ink-num big" x="521" y="164">A</text><text class="num big" x="546" y="164">a</text>
+      </g>
+    </g>
+  )}
+  {scene === 'audits' && (
+    <g>
+      <rect class="panel" x="58" y="18" width="294" height="176" rx="8" />
+      <path class="tint" d="M66 18h278a8 8 0 0 1 8 8v14H58V26a8 8 0 0 1 8-8z" />
+      <circle class="dot" cx="74" cy="29" r="3.5" /><circle class="dot" cx="87" cy="29" r="3.5" /><circle class="dot" cx="100" cy="29" r="3.5" />
+      <path class="line thick" d="M80 66h116" /><path class="line" d="M80 84h92M80 98h70" />
+      <rect class="tile" x="80" y="116" width="64" height="20" rx="6" />
+      <rect class="tile" x="226" y="58" width="104" height="78" rx="8" />
+      <path class="line thin" d="M234 128l26-28 18 18 14-13 30 23" />
+      <path class="line" d="M80 160h250M80 174h170" />
+      <path class="flow" d="M214 62C300 30 340 62 408 58" pathLength="1" />
+      <path class="flow" d="M160 126C250 150 330 104 408 108" pathLength="1" />
+      <path class="flow" d="M336 92C366 130 380 158 408 158" pathLength="1" />
+      {[[206, 66], [150, 126], [330, 84]].map(([x, y], i) => (
+        <g class="mv pop" style={`--dy: 0px; --d: ${i};`}>
+          <circle class="solid" cx={x} cy={y} r="13" />
+          <text class="num" x={x} y={y + 4.5}>{i + 1}</text>
+        </g>
+      ))}
+      {[150, 104, 64].map((w, i) => (
+        <g>
+          <circle class="ring" cx="422" cy={58 + i * 50} r="13" />
+          <text class="num ink-num" x="422" y={62.5 + i * 50}>{i + 1}</text>
+          <rect class={i === 0 ? 'solid' : 'bar'} x="446" y={48 + i * 50} width={w} height="10" rx="5" />
+          <path class="line" d={`M449 ${68 + i * 50}h${w * 0.6}`} />
+        </g>
+      ))}
+    </g>
+  )}
+</svg>
+
+<style>
+  .scene { display: block; height: auto; width: 100%; stroke-linecap: round; stroke-linejoin: round; overflow: visible; view-timeline: --scene block; --tl: --scene; }
+  .panel { fill: var(--bg-card); stroke: color-mix(in srgb, var(--text) 26%, var(--bg-card)); stroke-width: 1.5; }
+  .strong { stroke: var(--card-color); stroke-width: 2; }
+  .tile { fill: color-mix(in srgb, var(--card-color) 10%, var(--bg-card)); }
+  .tint, .awning-b { fill: color-mix(in srgb, var(--card-color) 20%, var(--bg-card)); }
+  .awning-a, .solid { fill: var(--card-color); }
+  .bar { fill: color-mix(in srgb, var(--card-color) 38%, var(--bg-card)); }
+  .dot { fill: color-mix(in srgb, var(--text) 35%, var(--bg-card)); }
+  .ink { stroke: var(--text); stroke-width: 2.2; }
+  .line { stroke: color-mix(in srgb, var(--text) 30%, var(--bg-card)); stroke-width: 5; }
+  .line.thin { stroke-width: 1.5; }
+  .line.thick { stroke: var(--text); stroke-width: 9; }
+  .ground { stroke: color-mix(in srgb, var(--text) 26%, transparent); stroke-width: 1.5; }
+  .slot { stroke: var(--card-color); stroke-width: 2; stroke-dasharray: 5 6; }
+  .ring { fill: var(--bg-card); stroke: var(--card-color); stroke-width: 2; }
+  .on-solid { stroke: var(--bg-card); stroke-width: 3.4; }
+  .on-solid.small { stroke-width: 2.2; }
+  .flow { stroke: var(--card-color); stroke-width: 2; stroke-dasharray: 1; }
+  .field { fill: var(--bg-card); stroke: color-mix(in srgb, var(--text) 40%, var(--bg-card)); stroke-width: 1.5; }
+  .focus { stroke: var(--card-color); stroke-width: 4; }
+  .wave { stroke: var(--card-color); stroke-width: 3; }
+  .key { fill: color-mix(in srgb, var(--text) 30%, var(--bg-card)); }
+  .num { fill: var(--bg-card); font: 700 13px var(--font-heading); text-anchor: middle; }
+  .ink-num { fill: var(--text); }
+  .num.big { font-size: 20px; }
+  .num.key-label { font-size: 14px; }
+  .mv { transform-box: fill-box; transform-origin: center; }
+  @media (prefers-reduced-motion: no-preference) {
+    /* var(--tl): the CSS minifier folds a plain timeline name into the animation shorthand, which browsers reject. */
+    @supports (animation-timeline: view()) {
+      .mv { animation: settle linear both; animation-timeline: var(--tl); animation-range: entry 70% cover 48%; }
+      .pop { animation-name: pop; animation-range: entry calc(60% + var(--d) * 14%) cover calc(30% + var(--d) * 8%); }
+      .flow { animation: draw linear both; animation-timeline: var(--tl); animation-range: entry 90% cover 52%; }
+    }
+  }
+  @keyframes settle { from { transform: translate(var(--dx, 0), var(--dy, 0)) rotate(var(--rot, 0)); } to { transform: none; } }
+  @keyframes pop { from { transform: scale(.2); } to { transform: none; } }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+</style>

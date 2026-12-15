@@ -12,6 +12,7 @@
 - [Portfolio](https://elan-tech.net/portfolio/): website design and ecommerce work
 - [Website audit](https://elan-tech.net/website-audit/): paid website and accessibility audits
 - [About](https://elan-tech.net/about/): company history and team
+- [Nishant Barde, founder](https://elan-tech.net/about/nishant-barde/): custom Shopify and Medusa.js stores, custom CRM and ERP, ADA and WCAG accessibility, website audits
 - [FAQ](https://elan-tech.net/faq/): common questions about projects and pricing
 - [Contact](https://elan-tech.net/contact/): email, phone, WhatsApp and office
 

@@ -863,9 +863,21 @@ check('Mobile profile header uses the redesigned portrait composition', fileCont
   'about/nishant-barde/index.html',
   'mobile-portrait-halo',
   'cover-specialisms',
-  'Websites',
+  'CRM &amp; ERP',
   'Commerce',
 ) && fileNotContains('about/nishant-barde/index.html', 'Professional focus'));
+// 15 Dec 2026 (owner): the profile leads with eCommerce, custom CRM / ERP, ADA / WCAG accessibility and website audits.
+check('Profile covers its four focus areas with proof and links', fileContains(
+  'about/nishant-barde/index.html',
+  'id="ecommerce"', 'id="crm-erp"', 'id="accessibility"', 'id="audits"', '/services/ada-compliant-web-design/',
+  'https://rangresha.com/', 'https://healthygenie.in/',
+  '/services/ecommerce/medusa-js-development/', '/services/custom-crm-erp-solutions/', '/website-audit/',
+  '"@type":"ProfilePage"',
+) && (() => {
+  // 15 Dec 2026 (owner): "How can I help you?" is the centre of the page, and every reply bubble leads to an answer.
+  const html = readFileSync(join(DIST, 'about/nishant-barde/index.html'), 'utf8');
+  return /How can I<\/span> <span[^>]*>help you\?/.test(html) && ['ecommerce', 'crm-erp', 'accessibility', 'audits', 'something-else'].every((id) => html.includes(`href="#${id}"`) && html.includes(`id="${id}"`));
+})());
 check('vCard uses version 3.0 with complete core fields', fileContains(
   'contact/nishant-barde.vcf',
   'BEGIN:VCARD',
