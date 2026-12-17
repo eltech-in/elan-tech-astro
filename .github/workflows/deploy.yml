@@ -21,11 +21,6 @@ on:
   schedule:
     - cron: '45 4 * * *'
   workflow_dispatch:
-    inputs:
-      force:
-        description: 'Deploy even during the 6–12 December 2026 trip freeze'
-        type: boolean
-        default: false
 
 concurrency:
   group: production-deploy
@@ -46,43 +41,26 @@ jobs:
       name: production
       url: https://elan-tech.net/
     steps:
-      # No automatic deploys while the owner is travelling (6–12 December 2026, India time).
-      # A manual run with "force" ticked still deploys. Delete this step after the trip.
-      - name: Check the deploy freeze
-        id: freeze
-        run: |
-          today=$(TZ=Asia/Kolkata date +%Y%m%d)
-          if [ "$today" -ge 20261206 ] && [ "$today" -le 20261212 ] && [ "${{ inputs.force }}" != "true" ]; then
-            echo "Deploy freeze (6–12 December 2026). Run the workflow manually with 'force' to deploy anyway."
-            echo "frozen=true" >> "$GITHUB_OUTPUT"
-          fi
-
       - uses: actions/checkout@v7
-        if: steps.freeze.outputs.frozen != 'true'
         with:
           # Full history: scripts/sitemap-lastmod.mjs dates each page by its last commit.
           fetch-depth: 0
 
       - uses: actions/setup-node@v7
-        if: steps.freeze.outputs.frozen != 'true'
         with:
           node-version: 26
           cache: npm
 
       - name: Install
-        if: steps.freeze.outputs.frozen != 'true'
         run: npm ci
 
       - name: Build
-        if: steps.freeze.outputs.frozen != 'true'
         run: npm run build
 
       - name: Check the build (all checks and audits)
-        if: steps.freeze.outputs.frozen != 'true'
         run: npm run verify
 
       - name: Prepare SSH
-        if: steps.freeze.outputs.frozen != 'true'
         env:
           SSH_KEY: ${{ secrets.HOSTINGER_SSH_PRIVATE_KEY }}
         # The server's public host keys, checked on 2026-11-16 against the fingerprints shown in
@@ -99,7 +77,6 @@ jobs:
           sed -i 's/^ *//' ~/.ssh/known_hosts
 
       - name: Upload dist/ to Hostinger
-        if: steps.freeze.outputs.frozen != 'true'
         env:
           SSH_HOST: ${{ vars.HOSTINGER_SSH_HOST || '82.112.232.47' }}
           SSH_PORT: ${{ vars.HOSTINGER_SSH_PORT || '65002' }}
@@ -108,14 +85,27 @@ jobs:
         # --delete removes files that are no longer part of the site (for example the old /dubai/ folder).
         # Files that only exist on the server under .well-known/ (SSL certificate checks) are
         # protected from --delete; the site's own .well-known/security.txt is still uploaded.
+        # Hostinger sometimes refuses GitHub's connection for a few minutes ("Connection timed out";
+        # 16-17 Dec 2026, while the owner's Mac could connect). Try up to 4 times, waiting 1, 2 and 4
+        # minutes in between. Repeating the upload is safe: rsync only sends what is still different.
         run: |
-          rsync -az --delete --stats \
-            --filter='protect .well-known/***' \
-            -e "ssh -p ${SSH_PORT:-65002} -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
-            dist/ "${SSH_USER}@${SSH_HOST}:${REMOTE_PATH}/"
+          for attempt in 1 2 3 4; do
+            status=0
+            rsync -az --delete --stats \
+              --filter='protect .well-known/***' \
+              -e "ssh -p ${SSH_PORT:-65002} -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes -o ConnectTimeout=30 -o ServerAliveInterval=15 -o ServerAliveCountMax=4" \
+              dist/ "${SSH_USER}@${SSH_HOST}:${REMOTE_PATH}/" || status=$?
+            [ "$status" -eq 0 ] && exit 0
+            if [ "$attempt" -eq 4 ]; then
+              echo "::error::Upload failed after 4 attempts (last exit code $status)."
+              exit "$status"
+            fi
+            wait=$((60 * (1 << (attempt - 1))))
+            echo "::warning::Upload attempt $attempt failed (exit code $status). Retrying in ${wait}s."
+            sleep "$wait"
+          done
 
       - name: Check the live site
-        if: steps.freeze.outputs.frozen != 'true'
         # Hostinger's CDN can serve old pages for a few minutes; a failure here does not undo the upload.
         continue-on-error: true
         run: npm run verify:live
