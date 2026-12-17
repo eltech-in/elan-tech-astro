@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 const layout = readFileSync('src/layouts/BaseLayout.astro', 'utf8');
 const analytics = layout.match(/<!-- Optional analytics:[\s\S]*?<script is:inline>([\s\S]*?)<\/script>/)[1];
 const confirmation = readFileSync('src/pages/thank-you.astro', 'utf8').match(/<script is:inline>([\s\S]*?)<\/script>/)[1];
-function runtime({ consent = null, hostname = 'elan-tech.net', pending = null, signal = false, debug = false, form = 'contact' } = {}) {
+function runtime({ gtm = false, consent = null, hostname = 'elan-tech.net', pending = null, signal = false, debug = false, form = 'contact' } = {}) {
   const scripts = [], events = {}, store = new Map(pending ? [['elan:lead-conversion-pending', JSON.stringify(pending)]] : []);
   const sandbox = {
     URL, URLSearchParams, Date, Object, Element: class {}, Event: class { constructor(type) { this.type = type; } },
@@ -13,7 +13,7 @@ function runtime({ consent = null, hostname = 'elan-tech.net', pending = null, s
     navigator: { globalPrivacyControl: signal },
     localStorage: { getItem: () => consent && JSON.stringify(consent) },
     sessionStorage: { getItem: key => store.get(key), removeItem: key => store.delete(key) },
-    document: { cookie: '', referrer: 'https://example.com/article/?email=private@example.com',
+    document: { querySelector: () => gtm ? {} : null, cookie: '', referrer: 'https://example.com/article/?email=private@example.com',
       createElement: () => ({}), head: { appendChild: item => scripts.push(item.src) },
       getElementsByTagName: () => [{ parentNode: { insertBefore: item => scripts.push(item.src) } }],
       addEventListener: (type, callback) => { events[`document:${type}`] = callback; } },
@@ -83,3 +83,29 @@ assert.equal(runtime({ consent: optedIn, hostname: 'localhost' }).scripts.length
 assert.equal(runtime({ consent: optedIn, signal: true }).scripts.length, 0);
 assert.equal(runtime({ consent: { ...optedIn, signalOverride: true }, signal: true }).scripts.length, 2);
 console.log('Measurement checks passed: consent, single GA4 route, privacy-safe URL, confirmed-lead deduplication, withdrawal, development and browser privacy signal.');
+
+const pendingContact = { formType: 'contact', createdAt: Date.now() };
+const routed = runtime({ gtm: true, consent: optedIn, pending: pendingContact });
+routed.runConfirmation();
+routed.runConfirmation();
+const routedEvents = ctx => ctx.sandbox.dataLayer.filter(item => item.event === 'elan_enquiry_success');
+assert.equal(routedEvents(routed).length, 1);
+assert.equal(routedEvents(routed)[0].form_name, 'contact');
+assert.equal(routed.calls().filter(call => call[1] === 'generate_lead').length, 0);
+assert.equal(routed.scripts.filter(src => src.includes('gtm.js?id=GTM-5B67BP5V')).length, 1);
+for (const options of [{}, { consent: optedIn, signal: true }, { consent: optedIn, hostname: 'localhost' }]) {
+  const blocked = runtime({ gtm: true, pending: pendingContact, ...options });
+  blocked.runConfirmation();
+  assert.equal(blocked.scripts.length, 0);
+  assert.equal(routedEvents(blocked).length, 0);
+}
+const noLead = runtime({ gtm: true, consent: optedIn });
+noLead.runConfirmation();
+noLead.clickContact('mailto:test@example.com');
+noLead.clickContact('/assets/elan-technology-uae-profile.pdf');
+assert.equal(routedEvents(noLead).length, 0);
+for (const name of ['email_click', 'brochure_download']) {
+  assert.equal(noLead.calls().filter(call => call[1] === name).length, 1);
+}
+assert.ok(!JSON.stringify(noLead.sandbox.dataLayer).includes('test@example.com'));
+console.log('GTM lead routing and contact intent checks passed.');
