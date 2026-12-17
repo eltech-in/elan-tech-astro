@@ -34,3 +34,12 @@ outputs/dubai-trip/film/music.wav
 
 # Personal Claude Code settings
 .claude/settings.local.json
+
+# Local working folders and server secrets (never committed)
+elan-tech-private/
+output/
+outputs/audits/
+outputs/homepage-options/
+outputs/page-backups/
+outputs/skill-updates/
+outputs/tools/
