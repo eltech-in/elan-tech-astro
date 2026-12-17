@@ -304,7 +304,22 @@ Suggested editorial order, subject to business review:
 | 10–16 Nov | Medusa implementation and running-cost guide | What drives development, hosting, upgrades and support cost? Link existing comparison |
 | 17–23 Nov | US accessibility remediation workflow | How do source fixes, manual tests and retesting work? Link US and accessibility services |
 | 24–30 Nov | Australia remote development handover checklist | What must be documented for maintainable ownership and support? Link Australia and relevant services |
-| December | One proof-led implementation article, then improve winners | Use Rangresha/Puritas or another approved project; Healthy Genie only with accurate development/launch status |
+| December (original plan) | One proof-led implementation article, then improve winners | No fixed dates or January titles were specified. See the revised schedule below. |
+
+### Revised editorial calendar: 14 December 2026–31 January 2027
+
+Updated 14 December. Dates are proposed work or publication dates, not scheduled releases. Source: 14 December GSC Web export; chart rows cover 15 October–12 December despite the “Last 3 months” filter. The Astro guide earned 3 clicks from 1,344 impressions (average position 8.82); the Shopify–Medusa comparison earned 2 from 423 (17.28). The Medusa service earned 981 impressions and the ADA/WCAG service 260, both with zero clicks and average positions 35.21 and 54.44 respectively. These are page totals, not query-by-page attribution.
+
+| Date | Type | Working title / task | Brief and internal links |
+|---|---|---|---|
+| 15 Dec | Refresh | What Is Astro 7? A Plain-English Guide for Business Owners | Keep the current URL. Check exact queries and current version references; improve the opening answer and title/description if supported. Link web development and Headless CMS. |
+| 22 Dec | New | From Website Enquiry to CRM Follow-Up: A Practical UAE Automation Guide | Use a labelled illustrative workflow: capture, assign, remind and report. Explain when existing tools suffice. Link UAE, CRM/ERP and API integration services. No UAE client claim. |
+| 29 Dec | Refresh | Medusa.js vs Shopify: Costs, Ownership and Best Fit | Keep the current URL. Clarify the decision table and link the Medusa service and cost guide; use approved Rangresha, Healthy Genie or Puritas examples. |
+| 5 Jan | New | Ecommerce WCAG Remediation: From Checkout Bug to Verified Fix | Show a labelled finding, code-level fix and retest. Link ADA/WCAG services and the US page. Avoid repeating the audit-versus-remediation guide or promising compliance. |
+| 12 Jan | New, subject to proof | What a Medusa.js Implementation Partner Should Deliver | Use one approved Healthy Genie or Puritas workflow. Cover integration responsibilities, exception handling and handover; link the Medusa service and cost guide rather than repeating their pricing content. |
+| 19 Jan | New | Remote Web Development Handover Checklist for Australian Businesses | Carry forward the November plan. Cover accounts, repositories, backups, training and support; link Australia and Web Development. Use only approved local evidence. |
+| 26 Jan | New | Astro + Contentful: How Headless Publishing Works for Editorial Teams | Show draft, preview and publish with a generic example. Link Headless CMS and the Astro guide. Do not reference the NDA project, location or identifying details. |
+| 31 Jan | Review | January editorial and search review | Review non-branded impressions, clicks and confirmed enquiries by destination. Compare complete equivalent windows where available; do not judge the late-January article on only five days of data. |
 
 Titles are editorial directions, not search-volume claims. Validate live results and query intent before publication. Add genuine screenshots/diagrams, author expertise, a scoped CTA and authoritative sources. Do not publish six near-identical country cost guides.
 
