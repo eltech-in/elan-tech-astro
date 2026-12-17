@@ -1132,10 +1132,10 @@ check('Location pages lead with local proof and delivery, with current prices an
   && fileContains('web-design-company-australia/index.html', 'Rushmore Group', 'How we work with Australia clients')
   && fileContains('web-design-company-new-zealand/index.html', 'Stems Flower Studio', 'How we work with New Zealand clients')
   && fileContains('web-design-company-japan/index.html', 'Headless CMS and frontend development for Japanese businesses'));
-// 30 Nov 2026: the UAE company profile is an unlisted deck page: noindex, out of the sitemap, no UAE claims.
-check('UAE company profile is unlisted and makes no UAE office or client claim', fileContains('profile/uae/index.html',
-  '<meta name="robots" content="noindex,nofollow">', 'Digital upgrades for', 'Illustrative example', 'Sample screen', 'None is presented as a UAE project', 'There is no eLan office in the UAE', 'LinkedIn recommendation', 'Bob G.', 'Technologies and industries')
-  && fileNotContains('profile/uae/index.html', 'affordable') && !readFileSync(join(DIST, 'sitemap-0.xml'), 'utf8').includes('/profile/'));
+// 17 Dec 2026 (owner): the Dubai trip is over. The UAE meeting deck and the trip videos are removed; old links redirect to the UAE page.
+check('Dubai trip deck and videos removed, old links redirect to the UAE page', !existsSync(join(DIST, 'profile/uae/index.html'))
+  && !existsSync(join(DIST, 'videos')) && fileContains('.htaccess', 'RewriteRule ^profile/uae/?$ /web-design-company-dubai-uae/ [L,R=301]')
+  && ['Meet us in Dubai', '<video', 'data-trip'].every((text) => fileNotContains('web-design-company-dubai-uae/index.html', text)));
 section('Agent readiness (4 Dec 2026)');
 {
   const sitemapXml = existsSync(join(DIST, 'sitemap-0.xml')) ? readFileSync(join(DIST, 'sitemap-0.xml'), 'utf8') : '';

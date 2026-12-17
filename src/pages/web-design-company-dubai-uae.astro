@@ -28,7 +28,6 @@ import shotCms from '../assets/uae/central-cms.png';
 import MarketArtwork from '../components/international/MarketArtwork.astro';
 import siteHealthyGenie from '../assets/uae/site-healthygenie.png';
 import siteRangresha from '../assets/uae/site-rangresha.png';
-import videoPoster from '../assets/uae/dubai-video-poster.jpg';
 
 const country = getCountryBySlug('dubai-uae')!;
 const pageUrl = `/web-design-company-${country.slug}/`;
@@ -52,17 +51,6 @@ const schema = [
   breadcrumbSchema(breadcrumbs.map((b) => ({ name: b.name, url: b.href }))),
   ...(country.faq.length > 0 ? [faqSchema(country.faq)] : []),
 ];
-
-// The Dubai visit band shows until the end of the trip (12 December 2026, noon in Dubai).
-// A small script also hides it in the browser after that time, between deploys.
-const TRIP_END = '2026-12-12T08:00:00Z';
-const showTrip = Date.now() < Date.parse(TRIP_END);
-
-// The Dubai introduction video. Paste the YouTube video ID here (the part after "v=" or
-// after "youtu.be/") to play it from YouTube; YouTube loads only when the visitor presses
-// play, through the privacy-enhanced youtube-nocookie.com player. While it is empty the
-// page plays the self-hosted copy in public/videos/ instead.
-const YOUTUBE_ID = '';
 
 const whatsapp = 'https://wa.me/918788834630';
 const platforms = ['Shopify', 'Medusa.js', 'Zoho Commerce', 'Payload CMS', 'Directus', 'ERPNext', 'Next.js', 'Astro', 'Node.js', 'NestJS', 'PostgreSQL', 'MySQL'];
@@ -203,40 +191,6 @@ const ICONS: Record<string, string> = {
       </div>
     </section>
 
-    {/* Dubai visit (until 12 December 2026) */}
-    {showTrip && (
-      <section class="sky visit" aria-labelledby="uae-visit" data-trip>
-        <div class="stars" aria-hidden="true"></div>
-        <div class="spot" aria-hidden="true"></div>
-        <div class="wrap visit-grid">
-          <div data-reveal>
-            <p class="eyebrow light">In Dubai · 7–12 December 2026</p>
-            <h2 id="uae-visit" class="h2 light">Meet us in Dubai.</h2>
-            <p class="sub light">We are in Dubai from noon on 7 December to noon on 12 December (Dubai time) for meetings with business owners and teams. Book a time to talk about your store, portal or business system.</p>
-            <div class="ctas">
-              <a href="/schedule-consultation/" class="btn-glow">Book a meeting in Dubai <span aria-hidden="true">→</span></a>
-              <a href={`${whatsapp}?text=${encodeURIComponent('Hi Nishant, I would like to meet in Dubai between 7 and 12 December.')}`} target="_blank" rel="noopener noreferrer" data-analytics-placement="uae-visit" class="btn-ghost">Message on WhatsApp<span class="sr-only"> (opens in a new tab)</span></a>
-            </div>
-          </div>
-          <figure class="video" data-reveal>
-            {YOUTUBE_ID ? (
-              <a class="yt" href={`https://www.youtube.com/watch?v=${YOUTUBE_ID}`} data-yt={YOUTUBE_ID} target="_blank" rel="noopener noreferrer">
-                <Image src={videoPoster} alt="" widths={[640, 1280]} sizes="(min-width: 1024px) 620px, 92vw" />
-                <span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" /></svg></span>
-                <span class="sr-only">Play the introduction video (YouTube)</span>
-              </a>
-            ) : (
-              <video controls playsinline preload="none" poster="/videos/elan-dubai-services-reel.jpg">
-                <source src="/videos/elan-dubai-services-reel.mp4" type="video/mp4" />
-                <a href="/videos/elan-dubai-services-reel.mp4">Watch the services reel (MP4)</a>
-              </video>
-            )}
-            <figcaption>eLan Technology’s UAE services reel: website design and development, branding, eCommerce, multilingual CMS, CRM and ERP, integrations, mobile apps and portals, accessibility and privacy, SEO and digital marketing, and ongoing maintenance. On-screen text with an instrumental soundtrack.</figcaption>
-          </figure>
-        </div>
-      </section>
-    )}
-
     <!-- ───────────── Products ───────────── -->
     <section class="band alt" aria-labelledby="uae-products">
       <div class="wrap">
@@ -362,22 +316,8 @@ const ICONS: Record<string, string> = {
     <ServicesCloud location={country.name} />
   </div>
 
-  <script is:inline define:vars={{ TRIP_END }}>
+  <script is:inline>
     (function () {
-      if (Date.now() >= Date.parse(TRIP_END)) document.querySelectorAll('[data-trip]').forEach(function (el) { el.remove(); });
-      // Click-to-play YouTube: swap the preview for the player only when asked.
-      document.querySelectorAll('.uae a[data-yt]').forEach(function (link) {
-        link.addEventListener('click', function (event) {
-          event.preventDefault();
-          var frame = document.createElement('iframe');
-          frame.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(link.getAttribute('data-yt')) + '?autoplay=1&rel=0&playsinline=1';
-          frame.title = 'eLan Technology: 90-second introduction';
-          frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-          frame.allowFullscreen = true;
-          frame.className = 'yt-frame';
-          link.replaceWith(frame);
-        });
-      });
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduce || !('IntersectionObserver' in window)) return;
       document.documentElement.classList.add('uae-reveal');
@@ -513,21 +453,7 @@ const ICONS: Record<string, string> = {
   .bl-col.rtl { justify-items: end; }
   .bl-cap { margin-top: 0.9rem; font-size: 0.78rem; color: rgba(224, 231, 255, 0.7) !important; }
 
-  /* ── Dubai visit ── */
-  .visit { padding: 6rem 0; }
-  .visit-grid { display: grid; gap: 3rem; align-items: center; }
-  @media (min-width: 1024px) { .visit-grid { grid-template-columns: 0.9fr 1.1fr; } }
-  .video { border-radius: var(--radius-lg); overflow: hidden; background: #000; box-shadow: 0 0 0 1px rgba(199, 210, 254, 0.25), 0 40px 100px -20px rgba(99, 102, 241, 0.7); }
-  .video video { display: block; width: 100%; aspect-ratio: 16 / 9; }
-  .yt { position: relative; display: block; aspect-ratio: 16 / 9; }
-  .yt :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .yt-play { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 5rem; height: 5rem; border-radius: 50%; transform: translate(-50%, -50%);
-    background: linear-gradient(180deg, #7c7ff7, #5b5bea); box-shadow: 0 0 0 8px rgba(99, 102, 241, 0.25), 0 20px 50px -10px rgba(99, 102, 241, 0.9); transition: transform 0.2s; }
-  .yt-play svg { width: 2rem; height: 2rem; margin-left: 0.25rem; fill: #fff; }
-  .yt:hover .yt-play { transform: translate(-50%, -50%) scale(1.06); }
-  .yt:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
-  .video :global(.yt-frame) { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
-  .video figcaption { padding: 0.8rem 1rem; font-size: 0.85rem; color: var(--ink-dim); background: #0b0c2a; }
+ padding: 0.8rem 1rem; font-size: 0.85rem; color: var(--ink-dim); background: #0b0c2a; }
 
   /* ── stacked product cards ── */
   .stack { display: grid; gap: 1.4rem; margin-top: 3rem; }

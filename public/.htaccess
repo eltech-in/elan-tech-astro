@@ -38,6 +38,11 @@ RewriteRule ^(.*)$ https://elan-tech.net/$1 [L,R=301]
 RewriteCond %{QUERY_STRING} ^service=ada-emergency$ [NC]
 RewriteRule ^get-quote/?$ /services/ada-compliant-web-design/? [L,R=301]
 
+# ─── 3b. Retired Dubai trip pages (trip ended 12 Dec 2026) ─────────────────
+# The UAE meeting deck was shared by link and QR code; send it to the UAE page.
+RewriteRule ^profile/uae/?$ /web-design-company-dubai-uae/ [L,R=301]
+RewriteRule ^videos/elan-dubai-(introduction|services-reel)\.(mp4|jpg)$ /web-design-company-dubai-uae/ [L,R=301]
+
 # ─── 4. Old flat blog URLs → new /blog/<category>/<slug>/ URLs ──────────────
 # Trailing slash on destinations avoids a second mod_dir hop.
 # Accessibility
