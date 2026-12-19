@@ -1043,6 +1043,14 @@ check('Phoenix Luminaries stays on the portfolio as a recent launch', fileContai
 const decPortfolio = readFileSync(join(DIST, 'portfolio/index.html'), 'utf8');
 const decRedesigns = decPortfolio.match(/<section id="redesigned-work"[\s\S]*?<\/section>/)?.[0] ?? '';
 check('MM Sintered Products is the latest launch on the portfolio', fileContains('portfolio/index.html', 'MM Sintered Products', 'https://mmsintered.com/', 'Latest launch', 'Sintered Components Manufacturer') && !octoberUpcoming.includes('MMSintered') && !octoberUpcoming.includes('mmsintered'));
+// 19 Dec 2026 (owner): the portfolio must list every launch shown on the homepage, in the same order.
+{
+  const titles = (html, pattern) => [...html.matchAll(pattern)].map((m) => m[1].trim());
+  const homeWork = titles(readFileSync(join(DIST, 'index.html'), 'utf8').match(/class="tile t-work"[\s\S]*?<\/a>/)?.[0] ?? '', /<figcaption[^>]*><b[^>]*>([^<]+)<\/b>/g);
+  const recentWork = titles(decPortfolio.match(/<section id="recent-work"[\s\S]*?<\/section>/)?.[0] ?? '', /<h3[^>]*>([^<]+)<\/h3>/g);
+  check('Portfolio launches start with every homepage launch, in the same order', homeWork.length >= 6
+    && homeWork.every((title, i) => recentWork[i] === title) && new Set(recentWork).size === recentWork.length);
+}
 check('No page links the old MMSintered preview', fileNotContains('portfolio/index.html', 'mmsintered.netlify.app') && fileNotContains('index.html', 'mmsintered.netlify.app'));
 check('BrandEar is listed under recent redesigns with its new screenshot', decRedesigns.includes('BrandEar') && decRedesigns.includes('https://brandear.in/') && decRedesigns.includes('Performance Marketing'));
 check('MM Sintered logo is in the homepage client carousel', fileContains('index.html', 'MM Sintered - eLan Technology client'));

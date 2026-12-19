@@ -1,22 +1,19 @@
 ---
 import { Image } from 'astro:assets';
 import { getPortfolioImage } from '../lib/images';
+import { latestLaunches } from '../data/portfolioShowcase';
 
 // Portfolio project images for the infinite-scroll carousel
 // Source: managed AVIF portfolio assets (all real client projects)
 const projects = [
-  { name: 'MM Sintered Products',     image: '/portfolio/mm-sintered.avif' },
-  { name: 'BrandEar',                 image: '/portfolio/brandear.avif' },
-  { name: 'PropertyCab',              image: '/portfolio/propertycab.avif' },
-  { name: 'Phoenix Luminaries',       image: '/portfolio/phoenix-luminaries.avif' },
-  { name: 'Healthy Genie',            image: '/portfolio/healthy-genie.avif' },
+  // Newest work first, from the list the portfolio page also uses.
+  ...latestLaunches.map((p) => ({ name: p.title, image: p.image })),
   { name: 'ISA Nagpur',              image: '/portfolio/isa-nagpur.avif' },
   { name: 'MDFWala',                 image: '/portfolio/mdfwala.avif' },
   { name: 'Samarth Realty',          image: '/portfolio/samarth-realty.avif' },
   { name: 'Ribolator USA',           image: '/portfolio/ribolator-usa.avif' },
   { name: 'CIPL Corporate Portal',    image: '/portfolio/cipl.avif' },
   { name: 'CSRI-BSB International',  image: '/portfolio/csri-bsb.avif' },
-  { name: 'Trimit Architects',        image: '/portfolio/trimitarch.avif' },
   { name: 'Aastha Hospital',         image: '/portfolio/aastha-hospital.avif' },
   { name: 'Aarch Meraki',             image: '/portfolio/aarchmeraki.avif' },
   { name: 'ABC Wiindo',               image: '/portfolio/abcwiindo.avif' },

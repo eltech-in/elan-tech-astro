@@ -91,28 +91,28 @@ const archiveMore = archiveProjects.slice(8);
           </div>
         </div>
 
-        <article class="hero-project group relative min-h-[300px] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--bg-card)] shadow-xl shadow-black/10 sm:min-h-[380px]">
-          <Image
-            src={getProjectImage(latestLaunch.image)}
-            alt={isLogo(latestLaunch) ? `${latestLaunch.title} brand mark` : `Homepage preview of ${latestLaunch.title}`}
-            widths={[640, 960, 1280]}
-            sizes="(max-width: 1023px) 100vw, 56vw"
-            format="avif"
-            loading="eager"
-            decoding="async"
-            class:list={['absolute inset-0 h-full w-full transition duration-700 group-hover:scale-[1.025]', isLogo(latestLaunch) ? 'object-contain bg-white p-12 pb-44' : 'object-cover object-top']}
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/75 to-slate-950/10"></div>
-          <div class="absolute left-4 top-4 flex items-center gap-2 rounded-md border border-white/30 bg-slate-950/60 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-md">
-            <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-400"></span>
-            {latestLaunch.note}
+        <article class="hero-project group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-slate-950 shadow-xl shadow-black/10">
+          <div class="aspect-video overflow-hidden">
+            <Image
+              src={getProjectImage(latestLaunch.image)}
+              alt={isLogo(latestLaunch) ? `${latestLaunch.title} brand mark` : `Homepage preview of ${latestLaunch.title}`}
+              widths={[640, 960, 1280]}
+              sizes="(max-width: 1023px) 100vw, 56vw"
+              format="avif"
+              loading="eager"
+              decoding="async"
+              class:list={['h-full w-full transition duration-700 group-hover:scale-[1.025]', isLogo(latestLaunch) ? 'object-contain bg-white p-12' : 'object-cover object-top']}
+            />
           </div>
-          <div class="absolute inset-x-0 bottom-0 p-5 sm:p-7">
-            <p class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-300">{latestLaunch.label}</p>
-            <div class="mt-2 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div class="p-5 sm:p-6">
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <p class="inline-flex items-center gap-2 rounded-md border border-white/30 px-3 py-1 text-xs font-bold text-white"><span class="h-2 w-2 animate-pulse rounded-full bg-emerald-400" aria-hidden="true"></span>{latestLaunch.note}</p>
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-300">{latestLaunch.label}</p>
+            </div>
+            <div class="mt-3 flex flex-col items-start gap-4">
               <div>
                 <h2 class="font-heading text-2xl font-black text-white sm:text-3xl">{latestLaunch.title}</h2>
-                <p class="mt-1 max-w-xl text-sm leading-6 text-slate-200">{latestLaunch.description}</p>
+                <p class="mt-1 max-w-2xl text-sm leading-6 text-slate-200">{latestLaunch.description}</p>
               </div>
               <a href={latestLaunch.liveUrl} target="_blank" rel="noopener noreferrer" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-bold text-slate-950 transition hover:bg-emerald-300" aria-label={`Visit ${latestLaunch.title}, opens in a new tab`}>
                 Visit the {latestLaunch.title} website <span aria-hidden="true">↗</span>
@@ -180,6 +180,7 @@ const archiveMore = archiveProjects.slice(8);
           <div>
             <p class="section-kicker text-[var(--ac-teal)]">Fresh from the studio</p>
             <h2 id="recent-title" class="section-title">Recently launched</h2>
+            <p class="section-intro">Our newest live websites first, including long-standing clients’ sites that we have just redesigned.</p>
           </div>
           <p class="pf-count">{recentLaunches.length} recent live websites</p>
         </header>
@@ -187,7 +188,7 @@ const archiveMore = archiveProjects.slice(8);
           {recentLaunches.map((project, index) => (
             <article class:list={['visual-card tilt-card group', index === 0 && 'is-wide']} style="--card-color: var(--ac-teal);">
               <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="block h-full" aria-label={`Visit ${project.title}, opens in a new tab`}>
-                <div class="relative aspect-[16/10] overflow-hidden bg-white">
+                <div class="relative aspect-video overflow-hidden bg-white">
                   <Image
                     src={getProjectImage(project.image)}
                     alt={`Website preview for ${project.title}`}
@@ -223,16 +224,16 @@ const archiveMore = archiveProjects.slice(8);
           </div>
           <p class="pf-count">{recentRedesigns.length} redesigned live websites</p>
         </header>
-        <div class="grid gap-4 sm:grid-cols-3">
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {recentRedesigns.map((project) => (
             <article class="visual-card tilt-card group" style="--card-color: var(--ac-cyan);">
               <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="block h-full" aria-label={`Visit ${project.title}, opens in a new tab`}>
-                <div class="relative aspect-[16/10] overflow-hidden bg-white">
+                <div class="relative aspect-video overflow-hidden bg-white">
                   <Image
                     src={getProjectImage(project.image)}
                     alt={`Homepage of the redesigned ${project.title} website`}
                     widths={[480, 720, 960]}
-                    sizes="(max-width: 639px) 100vw, 33vw"
+                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
                     format="avif"
                     loading="lazy"
                     decoding="async"
@@ -524,7 +525,7 @@ const archiveMore = archiveProjects.slice(8);
   .pf-title { margin-top: .3rem; font-family: var(--font-heading); font-size: 1rem; font-weight: 800; line-height: 1.3; color: var(--text); }
   .is-wide .pf-title { font-size: 1.35rem; }
   .pf-desc { margin-top: .35rem; font-size: .8rem; line-height: 1.5; color: var(--text-dim); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  .is-wide .pf-desc { -webkit-line-clamp: 5; font-size: .875rem; }
+  .is-wide .pf-desc { -webkit-line-clamp: 8; font-size: .875rem; }
   .pf-pills { margin-top: .6rem; display: flex; flex-wrap: wrap; gap: .3rem; }
 
   .visual-card:hover, .commerce-feature:hover, .woo-project:hover, .soon-card:hover, .selected-card:hover, .archive-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 48%, var(--border)); box-shadow: 0 14px 36px color-mix(in srgb, var(--text) 10%, transparent); }
@@ -556,7 +557,7 @@ const archiveMore = archiveProjects.slice(8);
     .pf-section { padding: 2.25rem 0; }
     .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
     .is-wide > a { display: block; }
-    .is-wide > a > div:first-child { aspect-ratio: 16 / 10; height: auto; min-height: 0; }
+    .is-wide > a > div:first-child { aspect-ratio: 16 / 9; height: auto; min-height: 0; }
     .pf-body { padding: .6rem .7rem .75rem; }
     .pf-title { font-size: .875rem; }
     .pf-grid > :not(.is-wide) .pf-desc, .pf-grid > :not(.is-wide) .pf-pills { display: none; }

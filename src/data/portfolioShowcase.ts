@@ -7,6 +7,8 @@ export interface PortfolioShowcaseItem {
   launchUrl?: string;
   stack?: string[];
   note?: string;
+  /** Short line under the name in the homepage "Recent work" tile. */
+  homeLabel?: string;
   country?: string;
   countrySlug?: string;
   location?: string;
@@ -41,6 +43,7 @@ const healthyGenieLaunch: PortfolioShowcaseItem = {
   liveUrl: 'https://healthygenie.in/',
   stack: ['Medusa.js', 'Next.js', 'Subscription Plans'],
   note: 'Production launch',
+  homeLabel: 'Medusa.js meal commerce, Pune',
   location: 'Pune, India',
 };
 
@@ -52,6 +55,7 @@ const phoenixLaunch: PortfolioShowcaseItem = {
   liveUrl: 'https://phoenixlightings.com/',
   stack: ['Astro', 'Product Catalogue', 'Quote Requests'],
   note: 'Recently launched',
+  homeLabel: 'Industrial lighting · Astro',
   location: 'India',
 };
 
@@ -65,10 +69,11 @@ const propertyCabLaunch: PortfolioShowcaseItem = {
   liveUrl: 'https://propertycab.in/',
   stack: ['Next.js', 'Property Search', 'Post Property & Requirements'],
   note: 'Recently launched',
+  homeLabel: 'Real estate portal · Next.js',
   location: 'Nagpur, India',
 };
 
-// 14 December 2026: MM Sintered Products is the latest launch; Phoenix Luminaries leads Recently launched.
+// 14 December 2026: MM Sintered Products is the latest launch.
 export const latestLaunch: PortfolioShowcaseItem = {
   title: 'MM Sintered Products',
   label: 'Sintered Components Manufacturer',
@@ -77,6 +82,7 @@ export const latestLaunch: PortfolioShowcaseItem = {
   liveUrl: 'https://mmsintered.com/',
   stack: ['Astro', 'Product Catalogue', 'Quote Requests'],
   note: 'Latest launch',
+  homeLabel: 'Latest launch · Sintered components, Astro',
   location: 'Nagpur, India',
 };
 
@@ -90,6 +96,7 @@ export const recentRedesigns: PortfolioShowcaseItem[] = [
     liveUrl: 'https://brandear.in/',
     stack: ['Astro', 'Service Pages', 'Audit Enquiries'],
     note: 'Rebuilt from our earlier WordPress website',
+    homeLabel: 'Marketing agency · Redesigned, Astro',
   },
   {
     title: 'Trimit Architects',
@@ -99,6 +106,7 @@ export const recentRedesigns: PortfolioShowcaseItem[] = [
     liveUrl: 'https://www.trimitarch.com/',
     stack: ['Astro', 'Project Galleries', 'Service Pages'],
     note: 'Rebuilt from our earlier WordPress website',
+    homeLabel: 'Architecture · Astro',
   },
   {
     title: 'Abhay Tembhurne',
@@ -120,10 +128,21 @@ export const recentRedesigns: PortfolioShowcaseItem[] = [
   },
 ];
 
-export const recentLaunches: PortfolioShowcaseItem[] = [
+const redesign = (title: string) => recentRedesigns.find((project) => project.title === title)!;
+
+// The one list of newest work, newest first (owner, 19 Dec 2026). The homepage "Recent work" tile, the homepage
+// carousel and the portfolio's "Recently launched" section all read it, so add a new launch here only.
+export const latestLaunches: PortfolioShowcaseItem[] = [
+  latestLaunch,
+  redesign('BrandEar'),
   propertyCabLaunch,
   phoenixLaunch,
   healthyGenieLaunch,
+  redesign('Trimit Architects'),
+];
+
+export const recentLaunches: PortfolioShowcaseItem[] = [
+  ...latestLaunches,
   asbimLaunch,
   {
     title: 'Parekh Opticals',

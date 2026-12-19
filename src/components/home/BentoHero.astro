@@ -6,22 +6,11 @@ import { Image } from 'astro:assets';
 import { homepageSeoBaseline } from '../../data/seoStability';
 import { products } from '../../data/products';
 import { indexedCountries } from '../../data/countries';
-import shotMmSintered from '../../assets/portfolio/mm-sintered.avif';
-import shotBrandear from '../../assets/portfolio/brandear.avif';
-import shotPropertyCab from '../../assets/portfolio/propertycab.avif';
-import shotPhoenix from '../../assets/portfolio/phoenix-luminaries.avif';
-import shotHealthyGenie from '../../assets/portfolio/healthy-genie.avif';
-import shotTrimit from '../../assets/portfolio/trimitarch.avif';
+import { latestLaunches } from '../../data/portfolioShowcase';
+import { getProjectImage } from '../../lib/images';
 
 const yearsExp = new Date().getFullYear() - 2002;
-const work = [
-  { img: shotMmSintered, name: 'MM Sintered Products', kind: 'Latest launch · Sintered components, Astro' },
-  { img: shotBrandear, name: 'BrandEar', kind: 'Marketing agency · Redesigned, Astro' },
-  { img: shotPropertyCab, name: 'PropertyCab', kind: 'Real estate portal · Next.js' },
-  { img: shotPhoenix, name: 'Phoenix Luminaries', kind: 'Industrial lighting · Astro' },
-  { img: shotHealthyGenie, name: 'Healthy Genie', kind: 'Medusa.js meal commerce, Pune' },
-  { img: shotTrimit, name: 'Trimit Architects', kind: 'Architecture · Astro' },
-];
+const work = latestLaunches.map((p) => ({ img: getProjectImage(p.image), name: p.title, kind: p.homeLabel ?? p.label }));
 // Software products only (4 Dec 2026): DigiBizID is a venture, not part of the products catalogue.
 const productNames = products.map((p) => p.title.replace(/ (Portal|Management System|System)$/, ''));
 const countries = indexedCountries.filter((c) => c.code !== 'IN');
