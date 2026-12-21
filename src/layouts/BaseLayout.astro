@@ -157,6 +157,14 @@ const markdownHref = /^\/404\/?$/.test(pagePath) ? null : `${pagePath}index.md`;
             y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
           })(window, document, 'clarity', 'script', 'ff08posqyo');
           window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+
+          // Ahrefs Web Analytics (cookieless), loaded with the other optional analytics.
+          var ahrefsScript = document.createElement('script');
+          ahrefsScript.async = true;
+          ahrefsScript.src = 'https://analytics.ahrefs.com/analytics.js';
+          ahrefsScript.setAttribute('data-key', 'ZOII55Xgabe1jHtXOb7ROw');
+          document.head.appendChild(ahrefsScript);
+
           window.dispatchEvent(new Event('elan:analytics-ready'));
         };
 
