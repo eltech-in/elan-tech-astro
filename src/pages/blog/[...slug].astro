@@ -21,7 +21,11 @@ const { Content } = await render(post);
 
 const toISO = (d: unknown) => (d instanceof Date ? d.toISOString() : String(d));
 const publishDateStr = toISO(post.data.publishDate);
-const updatedDateStr = post.data.updatedDate ? toISO(post.data.updatedDate) : publishDateStr;
+// A refresh scheduled on the editorial calendar (updatedDate in the future)
+// keeps the previous date until the daily 10:15 IST rebuild on or after that day.
+const updatedDateStr = post.data.updatedDate && post.data.updatedDate.getTime() <= Date.now()
+  ? toISO(post.data.updatedDate)
+  : publishDateStr;
 
 const postUrl = `/blog/${post.data.category}/${post.id}/`;
 const coverImage = post.id === 'digital-independence-21-years'

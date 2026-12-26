@@ -14,7 +14,7 @@ function runtime({ gtm = false, consent = null, hostname = 'elan-tech.net', pend
     localStorage: { getItem: () => consent && JSON.stringify(consent) },
     sessionStorage: { getItem: key => store.get(key), removeItem: key => store.delete(key) },
     document: { querySelector: () => gtm ? {} : null, cookie: '', referrer: 'https://example.com/article/?email=private@example.com',
-      createElement: () => ({}), head: { appendChild: item => scripts.push(item.src) },
+      createElement: () => ({ setAttribute(name, value) { this[name] = value; } }), head: { appendChild: item => scripts.push(item.src) },
       getElementsByTagName: () => [{ parentNode: { insertBefore: item => scripts.push(item.src) } }],
       addEventListener: (type, callback) => { events[`document:${type}`] = callback; } },
     addEventListener: (type, callback) => { (events[type] ||= []).push(callback); },
@@ -78,11 +78,14 @@ accepted.sandbox.__elanRevokeOptionalAnalytics();
 assert.equal(accepted.sandbox.__elanTrackEvent('whatsapp_click', {}), false);
 accepted.sandbox.__elanLoadOptionalAnalytics();
 assert.equal(accepted.sandbox.__elanTrackEvent('whatsapp_click', {}), true);
-assert.equal(accepted.scripts.length, 2, 'Re-consenting does not duplicate tags');
+// GA4, Clarity and Ahrefs Web Analytics (21 Dec 2026), each loaded once and only after consent.
+assert.equal(accepted.scripts.length, 3, 'Re-consenting does not duplicate tags');
+assert.equal(accepted.scripts.filter(src => src === 'https://analytics.ahrefs.com/analytics.js').length, 1, 'Ahrefs loads once after consent');
+assert.ok(!denied.scripts.some(src => String(src).includes('ahrefs')), 'Ahrefs never loads before consent');
 assert.equal(runtime({ consent: optedIn, hostname: 'localhost' }).scripts.length, 0);
 assert.equal(runtime({ consent: optedIn, signal: true }).scripts.length, 0);
-assert.equal(runtime({ consent: { ...optedIn, signalOverride: true }, signal: true }).scripts.length, 2);
-console.log('Measurement checks passed: consent, single GA4 route, privacy-safe URL, confirmed-lead deduplication, withdrawal, development and browser privacy signal.');
+assert.equal(runtime({ consent: { ...optedIn, signalOverride: true }, signal: true }).scripts.length, 3);
+console.log('Measurement checks passed: consent, single GA4 route, Ahrefs after consent, privacy-safe URL, confirmed-lead deduplication, withdrawal, development and browser privacy signal.');
 
 const pendingContact = { formType: 'contact', createdAt: Date.now() };
 const routed = runtime({ gtm: true, consent: optedIn, pending: pendingContact });

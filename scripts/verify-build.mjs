@@ -1032,6 +1032,15 @@ const uaeGuidePath = 'blog/ecommerce/uae-ecommerce-implementation-checklist/';
 check('UAE guide has scoped bilingual, payment and operational guidance', fileContains(`${uaeGuidePath}index.html`, 'UAE Ecommerce Checklist', 'Zoho Commerce', 'stock', 'Arabic', 'qualified', 'https://u.ae/en/information-and-services/business/ecommerce/', '/web-design-company-dubai-uae/'));
 // 14 Dec 2026: not the homepage, which lists only the newest three posts.
 check('UAE guide is linked from the blog, market page and sitemap', ['blog/index.html', 'web-design-company-dubai-uae/index.html', 'sitemap-0.xml'].every(path => fileContains(path, uaeGuidePath)));
+section('V-b  December editorial calendar (15, 22 and 29 Dec)');
+// 26 Dec 2026: the 22 Dec guide missed its date because deploys failed from 21 Dec.
+const crmGuidePath = 'blog/business-automation/uae-website-enquiry-crm-automation/';
+check('22 Dec UAE CRM guide is live in Business Automation, with its calendar date and service links', fileContains(`${crmGuidePath}index.html`, '"datePublished":"2026-12-22', '/web-design-company-dubai-uae/', '/services/custom-crm-erp-solutions/', '/services/integrations/', 'illustrative') && fileNotContains(`${crmGuidePath}index.html`, 'Dubai office in'));
+check('UAE CRM guide is linked from the blog, UAE page and sitemap', ['blog/index.html', 'web-design-company-dubai-uae/index.html', 'sitemap-0.xml'].every(path => fileContains(path, crmGuidePath)));
+check('15 Dec Astro 7 refresh keeps its URL, date and service links', fileContains('blog/technology-trends/what-is-astro-7-business-guide/index.html', '"dateModified":"2026-12-15', '/services/web-development/', '/services/headless-cms-development/', 'Astro 7.5'));
+const medusaGuide = 'blog/ecommerce/shopify-vs-medusa-js-2026/index.html';
+const medusaModified = readFileSync(join(DIST, medusaGuide), 'utf8').match(/"dateModified":"([^"]+)"/)?.[1] ?? '';
+check('29 Dec Medusa.js refresh has its decision table and links, and never shows a future update date', fileContains(medusaGuide, 'quick decision table', '/services/ecommerce/medusa-js-development/', '/blog/ecommerce/medusa-js-implementation-running-costs/', 'https://healthygenie.in/') && medusaModified !== '' && new Date(medusaModified).getTime() <= Date.now(), medusaModified);
 const octoberPortfolio = readFileSync(join(DIST, 'portfolio/index.html'), 'utf8');
 const octoberUpcoming = octoberPortfolio.match(/<section id="launching-soon"[\s\S]*?<\/section>/)?.[0] ?? '';
 check('ASBIM and Parekh are no longer upcoming', octoberUpcoming.length > 0 && !/ASBIM Consulting|Parekh Opticals|Divine Advisory/.test(octoberUpcoming));
