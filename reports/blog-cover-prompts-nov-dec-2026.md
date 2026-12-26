@@ -1,0 +1,12 @@
+# Blog covers — built-in imagegen
+
+Shared prompt prefix: Wide 16:9 editorial website cover. Premium photorealistic commercial product photography, clean striking silhouette, rich colours, realistic materials, one focused scene. Keep key subjects centred within middle 70%, ample peripheral background for cropping. No people, logos, watermark, headline or legible copy.
+
+- src/assets/blog/uae-website-enquiry-crm-automation-cover.avif — Dubai skyline with Burj Khalifa at golden sunset through real office window, in focus foreground a sleek tablet displaying a tidy CRM pipeline with three stages of cards and a single small envelope notification
+- src/assets/blog/custom-crm-vs-erpnext-cover.avif — Warehouse setting, teal and amber. A landscape tablet showing a colourful Kanban sales pipeline set against stacked kraft inventory boxes with barcode labels and handheld scanner
+- src/assets/blog/shopify-vs-zoho-commerce-vs-medusa-js-cover.avif — A row of three equally prominent distinct miniature boutique storefronts with striped awnings in lime, coral and midnight purple on a light powder blue seamless background, in each window the same pair of designer white sneakers. Architectural model photography
+- src/assets/blog/custom-business-portal-development-cover.avif — Warm walnut desk, close-up silver desktop monitor displaying a clean modern self-service client document portal with large blue folders, small green approval ticks and progress bars, matching real blue file folder, natural window shadows
+- src/assets/blog/ada-website-remediation-guide-cover.avif — Macro photo of dark mechanical keyboard, sharp prominent cyan illuminated Tab key bearing the standard tab arrow, soft background of ecommerce sneaker checkout screen with orange focus outline around button. Cinematic deep indigo
+- src/assets/blog/medusa-js-implementation-running-costs-cover.avif — Tactile miniature stainless shopping trolley carrying stacked purple server units with green LEDs, long curling white calculator receipt, violet studio on lavender seamless
+- src/assets/blog/what-is-astro-7-business-guide-cover.avif — A small handcrafted white retro rocket with orange flame launching vertically out of an open laptop through billowing cotton clouds, deep blue twilight studio with scattered stars
+- src/assets/blog/shopify-vs-medusa-js-2026-cover.avif — Two shopping bags side by side on a clean ivory stage: lime green paper bag and purple transparent acrylic bag assembled from modular violet blocks, dramatic diagonal sunlight and shadows, premium still life
