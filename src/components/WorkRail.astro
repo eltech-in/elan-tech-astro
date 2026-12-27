@@ -1,76 +1,86 @@
 ---
-interface Props { label: string; reverse?: boolean }
-const { label, reverse } = Astro.props;
+// Endless, clickable logo/screenshot strip. Moves one full set every `duration` seconds
+// (the old CSS carousels: 60 s for logos and technologies, 80 s for projects), loops
+// seamlessly in one direction, pauses on hover, touch or keyboard focus, and stays still
+// for visitors who prefer reduced motion (they can still swipe or scroll it).
+interface Props { label: string; reverse?: boolean; duration?: number }
+const { label, reverse, duration = 60 } = Astro.props;
 ---
-<div data-work-rail data-reverse={reverse} role="group" aria-label={label}>
-  <div class="controls" hidden>
-    <button type="button" aria-label={`Previous ${label}`}>←</button>
-    <button type="button" aria-label={`Pause ${label}`}>Ⅱ</button>
-    <button type="button" aria-label={`Next ${label}`}>→</button>
-  </div>
+<div data-work-rail data-reverse={reverse} data-duration={duration} role="group" aria-label={label}>
   <div class="track"><slot /></div>
 </div>
 <style>
-  .controls:not([hidden]) { display:flex; justify-content:center; gap:.5rem; margin-block:.5rem }
-  button { width:40px; height:40px; border-radius:50%; background:var(--bg-card); border:1px solid var(--border); color:var(--text); cursor:pointer }
-  button:hover { border-color:var(--accent); color:var(--accent) }
-  .track { display:flex; align-items:center; overflow-x:auto; padding-block:.75rem; overscroll-behavior-x:contain; scrollbar-width:thin }
-  .controls:not([hidden]) + .track { scrollbar-width:none }
-  .track :global(a:focus-visible),button:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+  .track { display:flex; align-items:center; overflow-x:auto; padding-block:.75rem; overscroll-behavior-x:contain; scroll-behavior:auto; scrollbar-width:none }
+  .track::-webkit-scrollbar { display:none }
+  .track :global(a:focus-visible) { outline:3px solid var(--accent); outline-offset:3px }
 </style>
 <script>
   for (const rail of document.querySelectorAll<HTMLElement>('[data-work-rail]')) {
     const track = rail.querySelector<HTMLElement>('.track')!;
-    const controls = rail.querySelector<HTMLElement>('.controls')!;
-    const [prev, toggle, next] = controls.querySelectorAll('button');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const label = rail.getAttribute('aria-label');
-    let direction = rail.hasAttribute('data-reverse') ? -1 : 1;
-    let visible = false, hovering = false, paused = motion.matches;
-    let frame = 0, last = 0, position = 0;
-    // Right-to-left rails start at the far end so they have room to move.
-    if (direction < 0 && !motion.matches) track.scrollLeft = track.scrollWidth;
+    const duration = (Number(rail.dataset.duration) || 60) * 1000;
+    const direction = rail.hasAttribute('data-reverse') ? -1 : 1;
+
+    // A hidden copy of the set makes the loop seamless; screen readers and keyboards skip it.
+    const copy = document.createDocumentFragment();
+    for (const item of Array.from(track.children)) {
+      const clone = item.cloneNode(true) as HTMLElement;
+      clone.setAttribute('aria-hidden', 'true');
+      clone.setAttribute('inert', '');
+      clone.querySelectorAll('a, [tabindex]').forEach((el) => el.setAttribute('tabindex', '-1'));
+      if (clone.matches('a')) clone.setAttribute('tabindex', '-1');
+      copy.appendChild(clone);
+    }
+    track.appendChild(copy);
+
+    let visible = false, hovering = false, holding = false;
+    let frame = 0, last = 0, position = 0, resumeTimer = 0;
+    const setWidth = () => track.scrollWidth / 2;
+
+    function wrap(value: number) {
+      const width = setWidth();
+      if (width <= 0) return 0;
+      return ((value % width) + width) % width;
+    }
     function animate(now: number) {
-      const end = track.scrollWidth - track.clientWidth;
-      position += direction * Math.min(now - last, 50) * .055;
+      const width = setWidth();
+      position = wrap(position + direction * Math.min(now - last, 50) * (width / duration));
       last = now;
-      if (position <= 0 || position >= end) direction = position <= 0 ? 1 : -1;
-      position = Math.max(0, Math.min(end, position));
       track.scrollLeft = position;
       frame = requestAnimationFrame(animate);
     }
     function sync() {
       cancelAnimationFrame(frame);
-      controls.hidden = track.scrollWidth <= track.clientWidth;
-      toggle.textContent = paused ? '▶' : 'Ⅱ';
-      toggle.setAttribute('aria-label', (paused ? 'Play ' : 'Pause ') + label);
-      if (!visible || paused || hovering || controls.hidden || document.hidden) return;
-      position = track.scrollLeft;
+      if (!visible || hovering || holding || motion.matches || document.hidden) return;
+      position = wrap(track.scrollLeft);
       last = performance.now();
       frame = requestAnimationFrame(animate);
     }
-    function pause() { paused = true; sync(); }
-    function move(sign: number) {
-      pause();
-      const end = track.scrollWidth - track.clientWidth;
-      const left = track.scrollLeft;
-      track.scrollTo({left: sign < 0 && left < 1 ? end : sign > 0 && left >= end - 1 ? 0 :
-        left + sign * track.clientWidth * .85, behavior: motion.matches ? 'instant' : 'smooth'});
+    // After a swipe, wheel or focus, wait a moment before moving again.
+    function hold() {
+      holding = true;
+      clearTimeout(resumeTimer);
+      sync();
     }
-    prev.onclick = () => move(-1);
-    next.onclick = () => move(1);
-    toggle.onclick = () => { paused = !paused; sync(); };
-    track.addEventListener('pointerenter', e => { hovering = e.pointerType === 'mouse'; sync(); });
+    function release(delay = 2500) {
+      clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(() => { holding = false; sync(); }, delay);
+    }
+
+    if (direction < 0) track.scrollLeft = setWidth();
+    track.addEventListener('pointerenter', (e) => { hovering = e.pointerType === 'mouse'; sync(); });
     track.addEventListener('pointerleave', () => { hovering = false; sync(); });
-    track.addEventListener('pointerdown', pause, {passive:true});
-    track.addEventListener('wheel', e => { if (e.deltaX) pause(); }, {passive:true});
-    track.addEventListener('focusin', e => {
-      pause();
-      if (e.target instanceof HTMLElement) e.target.scrollIntoView({block:'nearest',inline:'nearest'});
+    track.addEventListener('pointerdown', hold, { passive: true });
+    track.addEventListener('pointerup', () => release(), { passive: true });
+    track.addEventListener('pointercancel', () => release(), { passive: true });
+    track.addEventListener('wheel', (e) => { if (e.deltaX) { hold(); release(); } }, { passive: true });
+    track.addEventListener('focusin', (e) => {
+      hold();
+      if (e.target instanceof HTMLElement) e.target.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     });
-    motion.addEventListener('change', pause);
+    track.addEventListener('focusout', () => release(500));
+    motion.addEventListener('change', sync);
     document.addEventListener('visibilitychange', sync);
-    new ResizeObserver(sync).observe(track);
     new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(rail);
   }
 </script>
