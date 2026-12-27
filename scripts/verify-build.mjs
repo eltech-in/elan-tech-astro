@@ -1110,6 +1110,8 @@ check('ADA page shows the labelled own-site audit; audit guide shows real findin
     .map((file) => file.slice(DIST.length));
   check('Blog tables scroll inside a labelled box on phones', bareTables.length === 0, bareTables.join(', '));
 }
+check('EAA guide covers e-commerce requirements, burden, penalties, ADA comparison and checklist', fileContains('blog/accessibility/european-accessibility-act-eaa-compliance-guide/index.html',
+  'What the EAA Requires of a Website or Online Store', 'The Disproportionate Burden Exception', 'Penalties and Enforcement', 'EUR 100,000', 'EAA vs ADA: How They Compare', 'EAA Compliance Checklist for an Online Store', 'href="/blog/accessibility/ada-wcag-compliance-us-canada-2026/"', '2026-12-27'));
 check('Link names include their visible text (WCAG 2.5.3)', [': view product"', 'aria-label="Recent work', 'aria-label="Open privacy and cookie choices"'].every((needle) => fileNotContains('index.html', needle))
   && fileNotContains('portfolio/index.html', ', opens in a new tab"')
   && fileContains('index.html', 'aria-label="Client testimonials" tabindex="0"'));

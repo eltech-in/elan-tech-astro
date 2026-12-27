@@ -2,11 +2,11 @@
 title: "European Accessibility Act: Website Guide for Non-EU Businesses"
 description: "A practical guide to the European Accessibility Act for non-EU businesses: covered services, exemptions, accessibility requirements, audits, and remediation."
 publishDate: 2026-05-16
-updatedDate: 2026-11-12
+updatedDate: 2026-12-27
 author: "eLan Technology Team"
 category: "accessibility"
 tags: ["European Accessibility Act", "EAA 2025", "EU accessibility law", "EN 301 549", "WCAG", "accessibility for EU customers"]
-readTime: 9
+readTime: 13
 featuredImage:
   src: "../../assets/blog/european-accessibility-act-eaa-compliance-guide.avif"
   alt: "European Accessibility Act website guide for non-EU businesses"
@@ -24,6 +24,14 @@ faq:
     answer: "The directive exempts microenterprises that provide services. EU guidance describes a microenterprise as having fewer than 10 employees and annual turnover or balance-sheet total not exceeding EUR 2 million. Product obligations and other laws may still require separate analysis."
   - question: "Does WCAG conformance alone guarantee EAA compliance?"
     answer: "No. WCAG is central to web accessibility, but the EAA also includes service information, support, documentation, and sector-specific requirements implemented through national law. Treat WCAG testing as a core technical workstream, not the entire legal analysis."
+  - question: "What are the penalties for not complying with the European Accessibility Act?"
+    answer: "Each EU country sets its own penalties. The directive requires them to be effective, proportionate and dissuasive, and to come with remedial action. Germany's law, for example, allows fines of up to EUR 100,000 for offering a non-compliant service and up to EUR 10,000 for some other breaches. Authorities can also require the service to be fixed or stopped."
+  - question: "What is the disproportionate burden exception in the EAA?"
+    answer: "A business may rely on it only where meeting a requirement would fundamentally change the service or impose a disproportionate burden. It must carry out and document an assessment, keep the results for five years, renew it at least every five years or when the service changes, and inform the relevant authorities. It cannot be used if the business received funding to improve accessibility."
+  - question: "How is the European Accessibility Act different from the ADA?"
+    answer: "The EAA covers listed products and consumer services in the EU and is enforced by national authorities, with fines set in each country's law. ADA website claims in the US are mostly brought as private lawsuits. Both point to WCAG in practice, so one programme of WCAG 2.2 AA testing and fixes can support both."
+  - question: "Which WCAG version does the EAA require?"
+    answer: "The directive describes outcomes rather than naming a WCAG version. The harmonised European standard EN 301 549 incorporates WCAG 2.1 Level AA for web content. Testing against WCAG 2.2 AA covers WCAG 2.1 AA as well, plus a few newer criteria."
 ---
 
 The European Accessibility Act has applied to covered products and consumer services placed on the EU market since June 28, 2025. A business does not escape the Act merely because it is headquartered outside the EU, but the Act also does not automatically cover every website that can be viewed from Europe.
@@ -59,6 +67,18 @@ The European Commission lists covered products and services including:
 - E-commerce services
 
 For a website team, e-commerce is often the most relevant category. The analysis should still begin with the actual service and customer journey, not a blanket statement that every marketing website is covered.
+
+## What the EAA Requires of a Website or Online Store
+
+Annex I of the directive sets out the requirements in outcome terms. For a consumer service delivered online, Section III asks the provider to make the website, its online applications and any mobile apps "perceivable, operable, understandable and robust", the same four principles WCAG is built on. It also asks for accessible information about how the service works, and accessible support channels where they exist.
+
+Section IV(g) adds three requirements specific to e-commerce:
+
+1. Share the accessibility information about the products you sell when the manufacturer or other responsible operator provides it
+2. Make identification, security and payment functions accessible when they are delivered as part of your service
+3. Provide identification methods, electronic signatures and payment services that are perceivable, operable, understandable and robust
+
+In practice this puts the sign-in, checkout and payment steps at the centre of the work, including any third-party payment page or verification step a customer must pass through.
 
 ## What Non-EU Businesses Should Assess
 
@@ -99,6 +119,27 @@ Microenterprises providing services are exempt from the directive's service requ
 
 Do not publish a categorical exemption claim without confirming the legal facts.
 
+## The Disproportionate Burden Exception
+
+Article 14 lets a business meet the requirements only "to the extent" that doing so does not fundamentally alter the service or impose a disproportionate burden. It is a documented exception, not a general opt-out:
+
+- The business must carry out an assessment against the criteria in Annex VI of the directive
+- The assessment must be documented, and the results kept for five years after the service was last provided
+- A copy must be given to the authorities on request
+- A service provider relying on disproportionate burden must renew the assessment when the service changes, when the authorities ask, and in any case at least every five years
+- The business must inform the relevant authorities of each member state where the service is offered
+- It cannot rely on the exception if it received public or private funding meant to improve accessibility
+
+If a full rebuild is not affordable this year, record what you can fix now, what you cannot and why, and the plan for the rest. That is far stronger than an undocumented claim that accessibility is too expensive.
+
+## Penalties and Enforcement
+
+The directive leaves penalties to each EU country. Article 30 requires them to be "effective, proportionate and dissuasive", accompanied by remedial action, and to take into account how serious the non-compliance is and how many products or services are affected.
+
+Germany shows what that can look like. Its implementing law, the Barrierefreiheitsstärkungsgesetz (BFSG), treats breaches as administrative offences and allows [fines of up to EUR 100,000](https://www.gesetze-im-internet.de/bfsg/__37.html) for offering or providing a service that does not meet the requirements, and up to EUR 10,000 for some other breaches, such as failing to provide required information. Other countries set different amounts and procedures, so check the law of each country you sell into.
+
+A fine is not the only risk. Authorities can require a non-compliant service to be brought into line, and in serious cases restricted. Complaints can come from customers, consumer organisations and disability groups.
+
 ## WCAG, EN 301 549, and the EAA
 
 WCAG provides testable requirements for web content. EN 301 549 is the broader European accessibility standard for information and communication technology.
@@ -114,6 +155,25 @@ For website implementation, WCAG Level AA is the core technical reference, but a
 - Documentation required by national implementation
 
 WCAG conformance is therefore essential for many covered digital journeys, but it should not be marketed as a universal EAA certificate.
+
+## EAA vs ADA: How They Compare
+
+Many of our clients sell in both the US and the EU. The two regimes work differently, but the technical work overlaps.
+
+<div class="comparison-table" role="region" aria-label="European Accessibility Act and ADA compared; scroll horizontally on small screens" tabindex="0">
+
+| Topic | European Accessibility Act | ADA (US) |
+|---|---|---|
+| What it covers | Listed products and consumer services, including e-commerce | Places of public accommodation; courts differ on how this applies to websites |
+| Technical reference | EN 301 549, which incorporates WCAG 2.1 AA for web content | No standard in the statute; WCAG 2.1 or 2.2 AA is the usual benchmark in practice |
+| Who enforces it | National authorities in each EU country | Mostly private lawsuits and demand letters, plus the Department of Justice |
+| Penalties | Fines and remedial orders set in national law | Settlements, legal fees and court-ordered fixes |
+| Small business relief | Microenterprises providing services are exempt | No size exemption for websites |
+| Documentation | Public information on how the service meets the requirements; disproportionate burden assessments | No required statement, but evidence of testing and fixes helps in a dispute |
+
+</div>
+
+One programme of WCAG 2.2 AA testing, code-level fixes and retesting supports both. The differences are mainly in scope, documentation and who you may hear from. Our [ADA and WCAG guide for the US and Canada](/blog/accessibility/ada-wcag-compliance-us-canada-2026/) covers the American side.
 
 ## High-Priority Website Journeys
 
@@ -172,6 +232,21 @@ An accessibility statement should accurately describe the evaluated scope, stand
 
 Provide a feedback channel that disabled users can operate and define who owns the response. Feedback should feed into the same defect and release process used for other production issues.
 
+## EAA Compliance Checklist for an Online Store
+
+Use this as a working list with your developer and legal adviser:
+
+1. Confirm with counsel whether your store is offered to EU consumers, and in which countries
+2. Check the microenterprise thresholds and record the result
+3. List every step of the purchase journey, marking which parts you control and which belong to vendors
+4. Test sign-in, search, product pages, cart, checkout and payment against WCAG 2.2 AA, with keyboard and screen-reader checks
+5. Fix issues in the shared templates and components where they start, then retest
+6. Collect accessibility documentation from your payment, chat and app vendors
+7. Publish accessible information about how your service meets the requirements, with a working feedback route
+8. Document any disproportionate burden assessment, and inform the authorities if you rely on it
+9. Add accessibility checks to every release so fixed issues do not return
+10. Review the work at least once a year, and whenever the store changes significantly
+
 ## Avoid Instant-Compliance Claims
 
 An overlay or widget cannot establish conformance across the underlying content, semantics, forms, custom components, documents, and complete user journeys.
@@ -198,4 +273,5 @@ We provide technical accessibility services, not legal opinions or regulatory ce
 - [European Commission: European Accessibility Act](https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/european-accessibility-act-eaa_en)
 - [Your Europe: accessibility requirements for products and services](https://europa.eu/youreurope/business/selling-in-eu/selling-goods-services/accessibility/index_en.htm)
 - [Directive (EU) 2019/882](https://eur-lex.europa.eu/eli/dir/2019/882/oj)
+- [Germany: Barrierefreiheitsstärkungsgesetz (BFSG), section 37 on fines](https://www.gesetze-im-internet.de/bfsg/__37.html)
 - [W3C Web Content Accessibility Guidelines 2.2](https://www.w3.org/TR/WCAG22/)
