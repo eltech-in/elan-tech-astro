@@ -209,7 +209,8 @@ const markdownHref = /^\/404\/?$/.test(pagePath) ? null : `${pagePath}index.md`;
 
         window.__elanTrackEvent = function (name, parameters) {
           if (!window.__elanAnalyticsAllowed || isDevelopment) return false;
-          if (['generate_lead', 'form_error', 'whatsapp_click', 'phone_click', 'email_click', 'brochure_download', 'page_not_found'].indexOf(name) === -1) return false;
+          if (['generate_lead', 'form_error', 'whatsapp_click', 'phone_click', 'email_click', 'brochure_download', 'page_not_found',
+            'client_logo_click', 'technology_click', 'project_view', 'project_visit', 'contact_copy'].indexOf(name) === -1) return false;
           if (useGtmLeads && name === 'generate_lead') {
             window.dataLayer.push({ event: 'elan_enquiry_success', form_name: parameters.form_name,
               enquiry_type: parameters.enquiry_type, lead_source_path: parameters.lead_source_path,
@@ -224,6 +225,12 @@ const markdownHref = /^\/404\/?$/.test(pagePath) ? null : `${pagePath}index.md`;
           var link = event.target instanceof Element ? event.target.closest('a[href]') : null;
           if (!link) return;
           var href = link.getAttribute('href') || '';
+          var action = link.getAttribute('data-work');
+          if (['client_logo_click', 'technology_click', 'project_view', 'project_visit'].includes(action)) {
+            window.__elanTrackEvent(action, {placement: location.pathname === '/' ? 'homepage' : 'portfolio',
+              destination: link.hostname === location.hostname ? link.pathname + link.hash : link.hostname});
+            return;
+          }
           var name = /^mailto:/i.test(href) ? 'email_click' : /^tel:/i.test(href) ? 'phone_click' : /^https:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\//i.test(href) ? 'whatsapp_click' : '';
           if (!name && /(?:brochure|company[-_]profile|uae[-_]profile)[^/?#]*\.pdf(?:[?#]|$)/i.test(href)) {
             name = 'brochure_download';

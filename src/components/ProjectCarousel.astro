@@ -1,4 +1,6 @@
 ---
+import WorkRail from './WorkRail.astro';
+import { workLink } from '../data/workLinks';
 import { Image } from 'astro:assets';
 import { getPortfolioImage } from '../lib/images';
 import { latestLaunches } from '../data/portfolioShowcase';
@@ -38,8 +40,6 @@ const projects = [
   { name: 'Zest',                     image: '/portfolio/zest.avif' },
 ];
 
-// Triple for seamless loop (33.33% = one full set)
-const items = [...projects, ...projects];
 ---
 
 <section
@@ -92,15 +92,11 @@ const items = [...projects, ...projects];
     </div>
   </div>
 
-  <!-- Carousel track -->
-  <div class="relative w-full" aria-hidden="true">
-    <!-- Edge fades -->
-    <div class="pointer-events-none absolute inset-y-0 left-0 z-20 w-32 md:w-64 bg-gradient-to-r from-[var(--bg)] to-transparent"></div>
-    <div class="pointer-events-none absolute inset-y-0 right-0 z-20 w-32 md:w-64 bg-gradient-to-l from-[var(--bg)] to-transparent"></div>
-
-    <div class="flex w-fit animate-loop-scroll-slow py-4">
-      {items.map((project) => (
-        <div class="relative mx-2 md:mx-3 w-[180px] md:w-[240px] aspect-video shrink-0 overflow-hidden border border-white/10 shadow-xl transition-transform duration-500 hover:scale-[1.05]">
+  <WorkRail label="projects">
+      {projects.map((project) => {
+        const link = workLink(project.image);
+        return (
+        <a {...link} href={link.href ?? getPortfolioImage(project.image).src} data-work={link.target ? "project_visit" : "project_view"} aria-label={link.target ? `Visit ${project.name} (opens in a new tab)` : link.href ? `View ${project.name} project` : `View full-size ${project.name} preview`} class="group relative mx-2 md:mx-3 w-[180px] md:w-[240px] aspect-video shrink-0 overflow-hidden border border-white/10 shadow-xl transition-transform duration-500 hover:scale-[1.05]">
           <Image
             src={getPortfolioImage(project.image)}
             alt={project.name}
@@ -112,11 +108,10 @@ const items = [...projects, ...projects];
             class="h-full w-full object-cover"
           />
           <!-- Hover overlay -->
-          <div class="absolute inset-0 flex items-end bg-gradient-to-t from-black/80 via-black/20 to-transparent p-4 opacity-0 transition-opacity duration-300 hover:opacity-100">
-            <p class="font-bold text-white text-sm md:text-base">{project.name}</p>
+          <div class="absolute inset-0 flex items-end bg-gradient-to-t from-black/80 via-black/20 to-transparent p-4 opacity-0 transition-opacity duration-300 hover:opacity-100 group-focus-visible:opacity-100">
+            <p class="font-bold text-white text-sm md:text-base">{project.name} {link.target ? "↗" : link.href ? "→" : "⤢"}</p>
           </div>
-        </div>
-      ))}
-    </div>
-  </div>
+        </a>
+      )})}
+  </WorkRail>
 </section>

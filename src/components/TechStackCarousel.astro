@@ -1,4 +1,5 @@
 ---
+import WorkRail from './WorkRail.astro';
 // Tech Stack scrolling carousel - inline SVGs, no external images
 const techs = [
   {
@@ -96,7 +97,12 @@ const techs = [
 ];
 
 // Double for seamless infinite scroll
-const items = [...techs, ...techs];
+const links:Record<string,string> = {
+  Shopify:'/services/ecommerce/#shopify', WooCommerce:'/services/ecommerce/#woocommerce',
+  MedusaJS:'/services/ecommerce/medusa-js-development/', 'Adobe Commerce':'/services/ecommerce/',
+  Figma:'/services/website-design/', Astro:'/services/web-development/', 'Next.js':'/services/headless-cms-development/',
+  React:'/services/web-development/', WordPress:'/services/web-development/', 'Node.js':'/services/web-development/'
+};
 interface Props { compact?: boolean }
 const { compact = false } = Astro.props;
 ---
@@ -122,20 +128,14 @@ const { compact = false } = Astro.props;
     </h2>
   </div>}
 
-  <div class="relative w-full" aria-hidden="true">
-    <!-- Edge fades -->
-    <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 md:w-40 bg-gradient-to-r from-[var(--bg)] to-transparent"></div>
-    <div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 md:w-40 bg-gradient-to-l from-[var(--bg)] to-transparent"></div>
-
-    <div class="flex w-fit animate-scroll-ltr items-center">
-      {items.map((tech) => (
-        <div class="mx-4 md:mx-6 shrink-0 flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-5 py-3 opacity-90 hover:opacity-100 hover:border-[var(--accent)]/30 transition-all duration-300">
+  <WorkRail label="technologies" reverse>
+      {techs.map((tech) => (
+        <a data-work="technology_click" href={links[tech.name] ?? "/technologies/"} class="mx-4 md:mx-6 shrink-0 flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-5 py-3 opacity-90 hover:opacity-100 hover:border-[var(--accent)]/30 transition-all duration-300">
           <div class="h-8 w-8 md:h-10 md:w-10 shrink-0" set:html={tech.svg} />
           <span class="text-sm md:text-base font-medium text-[var(--text-dim)] whitespace-nowrap">
             {tech.name}
           </span>
-        </div>
+        </a>
       ))}
-    </div>
-  </div>
+  </WorkRail>
 </section>

@@ -1,4 +1,6 @@
 ---
+import WorkRail from '../components/WorkRail.astro';
+import { workLink } from '../data/workLinks';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BentoHero from '../components/home/BentoHero.astro';
 import HomeServices from '../components/home/HomeServices.astro';
@@ -85,13 +87,7 @@ function logoAlt(filename: string): string {
       </p>
     </div>
 
-    <!-- Scrolling carousel track (logos duplicated for seamless loop) -->
-    <div class="relative w-full" aria-hidden="true">
-      <!-- Edge fades -->
-      <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 md:w-40 bg-gradient-to-r from-[var(--bg)] to-transparent"></div>
-      <div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 md:w-40 bg-gradient-to-l from-[var(--bg)] to-transparent"></div>
-
-      <div class="flex w-fit animate-scroll-ltr items-center">
+    <WorkRail label="client logos" reverse>
         {(() => {
           const logos = [
             'MM-Sintered.avif', 'PropertyCab.avif', 'Phoenix-Luminaries.avif', '6simplex.avif', '77mishti-packaging.avif', 'Aarch-Meraki.svg', 'Abhirama.svg',
@@ -112,8 +108,11 @@ function logoAlt(filename: string): string {
             'team-agrotech.avif', 'the-core-pench.avif', 'the-free-media.avif', 'trimit-architects.avif',
             'vasundhara-pariwar.avif', 'we4change.avif', 'yashoda-maternity.avif',
           ];
-          return [...logos, ...logos].map((logo) => (
-            <div class="mx-2 flex h-16 w-36 shrink-0 items-center justify-center px-3 py-2 opacity-90 transition-opacity duration-300 hover:opacity-100 md:mx-3 md:h-[4.5rem] md:w-44 md:px-4">
+          return logos.map((logo) => {
+            const link = workLink(logo);
+            const Tag = link.href ? "a" : "div";
+            return (
+            <Tag {...link} data-work="client_logo_click" aria-label={link.href ? logoAlt(logo) + (link.target ? " (opens in a new tab)" : ": view project") : undefined} class="mx-2 flex h-16 w-36 shrink-0 items-center justify-center px-3 py-2 opacity-90 transition-opacity duration-300 [&[href]:hover]:opacity-100 md:mx-3 md:h-[4.5rem] md:w-44 md:px-4">
               <Image
                 src={getClientLogo(`/elan-client-logos/${logo}`)}
                 alt={logoAlt(logo)}
@@ -123,11 +122,10 @@ function logoAlt(filename: string): string {
                 decoding="async"
                 class="block h-auto max-h-full w-auto max-w-full object-contain"
               />
-            </div>
-          ));
+            </Tag>
+          )});
         })()}
-      </div>
-    </div>
+    </WorkRail>
   </section>
   <TechStackCarousel compact />
 

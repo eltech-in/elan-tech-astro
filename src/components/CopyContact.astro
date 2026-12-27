@@ -1,0 +1,26 @@
+---
+const { value, kind } = Astro.props as { value:string; kind:'email'|'phone' };
+---
+<div class="mt-3 flex flex-wrap items-center gap-x-3 text-sm" data-copy-contact={kind}>
+  <span dir="ltr" class="select-all">{value}</span>
+  <button type="button" hidden class="min-h-11 rounded-lg border border-current px-3 font-semibold active:scale-95">Copy {kind}</button>
+  <span role="status" class="text-xs"></span>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-copy-contact]').forEach(row => {
+    const button = row.querySelector('button')!;
+    const status = row.querySelector<HTMLElement>('[role=status]')!;
+    button.hidden = false;
+    button.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(row.querySelector('span')!.textContent!.trim());
+      } catch {
+        status.textContent = 'Select the text and copy it manually.';
+        return;
+      }
+      status.textContent = 'Copied';
+      const analytics = window as Window & {__elanTrackEvent?: (name:string, data:object)=>boolean};
+      analytics.__elanTrackEvent?.('contact_copy', {placement:row.dataset.copyContact === 'phone' ? 'digital_card' : 'careers'});
+    };
+  });
+</script>

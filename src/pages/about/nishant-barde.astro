@@ -1,4 +1,5 @@
 ---
+import CopyContact from '../../components/CopyContact.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import QRCode from 'qrcode';
 import { campaignUrl } from '../../utils/campaign';
@@ -439,6 +440,7 @@ const schema = [
             </ul>
           </section>
 
+          <CopyContact kind="phone" value={phone} />
           <button type="button" class="share-card-action group mt-10 flex min-h-16 w-full items-center gap-3 rounded-lg p-3.5 text-left" data-share-card>
             <span class="share-card-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-xl" aria-hidden="true">
               <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.1m-6.6 6.7 6.6 4.1"/></svg>
@@ -623,6 +625,7 @@ const schema = [
   .contact-row small, .contact-row strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .contact-row small { color: var(--text-muted); font-size: .68rem; }
   .contact-row strong { margin-top: .15rem; color: var(--text); font-size: .83rem; }
+  .quick-action:active { filter: brightness(.86); transform: scale(.975); }
   .share-card-action { border: 1px solid color-mix(in srgb, var(--ac-blue) 24%, var(--border)); background: linear-gradient(105deg, color-mix(in srgb, var(--ac-blue) 9%, var(--bg-card)), color-mix(in srgb, var(--accent) 8%, var(--bg-card))); box-shadow: 0 10px 28px rgba(15,23,42,.07), inset 0 1px 0 rgba(255,255,255,.5); transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
   .share-card-action:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--ac-blue) 55%, var(--border)); box-shadow: 0 15px 32px rgba(15,23,42,.12), inset 0 1px 0 rgba(255,255,255,.55); }
   .share-card-icon { background: linear-gradient(135deg, color-mix(in srgb, var(--ac-blue) 17%, var(--bg-card)), color-mix(in srgb, var(--accent) 13%, var(--bg-card))); color: var(--ac-blue); }

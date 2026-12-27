@@ -41,7 +41,9 @@ td.addRule('icon-links', {
   },
 });
 td.addRule('hidden', {
-  filter: (node) => node.getAttribute?.('aria-hidden') === 'true' || node.hasAttribute?.('hidden'),
+  // Interactive carousels replace the old decorative tracks. Keep the text
+  // alternative concise without hiding these links from screen readers.
+  filter: (node) => node.getAttribute?.('aria-hidden') === 'true' || node.hasAttribute?.('hidden') || node.hasAttribute?.('data-work-rail'),
   replacement: () => '',
 });
 td.addRule('decorative-images', {

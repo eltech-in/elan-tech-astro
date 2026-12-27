@@ -75,6 +75,10 @@ body {
 }
 
 html { scroll-padding-bottom: calc(var(--floating-controls-reserve, 0px) + 1rem); }
+:where([id^="work-"]) { scroll-margin-top: 7rem; }
+@media (max-width: 1023px) {
+  :where(.service-bento-flow) :where(h1,h2,h3,section,article)[id] { scroll-margin-top: 6rem; }
+}
 input, textarea, select, button, a { scroll-margin-bottom: 1rem; }
 .commerce-label--amber { color: #92400e; }
 .commerce-label--shopify { color: #047857; }

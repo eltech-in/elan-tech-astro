@@ -245,9 +245,14 @@ export default function MobileNav({ services = [], products = [] }: { services?:
                               <li key={sub.href}>
                                 <a
                                   href={sub.href}
+                                  aria-current={window.location.pathname === sub.href ? 'page' : undefined}
                                   onClick={close}
                                   style={{
-                                    display: 'block',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    minHeight: '44px',
+                                    overflowWrap: 'anywhere',
+                                    fontWeight: window.location.pathname === sub.href ? 700 : undefined,
                                     padding: '8px 12px',
                                     borderRadius: '8px',
                                     fontSize: '14px',

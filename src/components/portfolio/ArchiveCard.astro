@@ -10,7 +10,7 @@ const { project } = Astro.props;
 ---
 <li>
   <article class="archive-card tilt-card group h-full" style={`--card-color: ${project.accent};`}>
-    <a href={project.liveUrl || '/portfolio/'} target={project.liveUrl ? '_blank' : undefined} rel={project.liveUrl ? 'noopener noreferrer' : undefined} class="block h-full" aria-label={project.liveUrl ? `Visit ${project.title}, opens in a new tab` : `View ${project.title} in the portfolio`}>
+    <a data-work={project.liveUrl ? "project_visit" : undefined} href={project.liveUrl} target={project.liveUrl ? '_blank' : undefined} rel={project.liveUrl ? 'noopener noreferrer' : undefined} class="block h-full" aria-label={project.liveUrl ? `Visit ${project.title}, opens in a new tab` : undefined}>
       <div class="relative aspect-[16/10] overflow-hidden bg-white">
         <Image
           src={getProjectImage(project.image)}
