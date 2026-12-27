@@ -24,4 +24,5 @@ const { categories, counts, total, current } = Astro.props;
   .pill span { font-size: .75rem; font-weight: 600; color: var(--text-muted); }
   .pill:hover { border-color: var(--card-color); color: var(--text); }
   .pill.is-active { border-color: var(--card-color); color: var(--text); background: color-mix(in srgb, var(--card-color) 14%, var(--bg-card)); }
+  .pill.is-active span { color: var(--text-dim); } /* the tinted background drops --text-muted below 4.5:1 */
 </style>

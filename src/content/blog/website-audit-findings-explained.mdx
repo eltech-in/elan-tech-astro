@@ -20,6 +20,8 @@ faq:
     answer: "Group each finding by its effect on customers, not by the tool's colour. Fix broken enquiry and checkout journeys first, then measurement, then pages that search engines cannot reach or index, then mobile usability and speed on your most important pages, then content clarity. Give every fix an owner, an acceptance test and a date."
   - question: "What should I fix first after a website audit?"
     answer: "Anything that stops a customer from contacting or buying from you: forms that never reach the inbox, broken phone or WhatsApp links, checkout errors and pages that fail on mobile. Next, make sure your analytics records those enquiries correctly, so you can see whether later fixes help."
+  - question: "In site audit results, which issues are the most urgent?"
+    answer: "Most audit tools mark their most urgent findings as errors, usually shown in red, with warnings in amber or yellow and notices in blue or grey. The colour is the tool's opinion: an error on a page nobody visits can wait, while a warning on your best-selling page may not. Rank by the effect on customers and enquiries."
   - question: "How do I track improvements after fixing audit issues?"
     answer: "Keep a dated change log and compare equal periods, such as 28 days before and after, using Search Console, analytics and confirmed enquiries for the affected pages. A better tool score is useful, but more qualified enquiries is the result that matters."
   - question: "Can a website audit find problems in old code?"
@@ -62,7 +64,19 @@ HTTPS and response headers are useful public signals, but they cannot prove that
 
 Ask which pages and journeys were reviewed, which tools and manual checks were used, and what remains untested. Keep remediation and retest evidence rather than advertising a compliance badge without support.
 
+## How to read audit scores and colour codes
+
+Most audit tools sort findings into three levels, though the names and icons vary:
+
+- **Errors** (usually red, often with a cross or exclamation icon): the most urgent group, such as broken pages, broken internal links or pages blocked from search.
+- **Warnings** (usually amber or yellow): worth fixing, but rarely urgent, such as long titles or missing descriptions.
+- **Notices** (usually blue or grey): information to review, not necessarily a problem.
+
+Treat the colour as the tool's opinion, not your priority list. A red error on a page nobody visits can wait; an amber warning on your best-selling product page may not. The same goes for scores. A site health score counts warnings, so it can rise while nothing changes for customers. A speed score from 0 to 100 is a lab test on one device; aim for a fast, stable page on the devices your customers use rather than chasing 100.
+
 ## A simple way to prioritise the report
+
+<div class="comparison-table" role="region" aria-label="Priorities for audit findings; scroll horizontally on small screens" tabindex="0">
 
 | Priority | Example | How to verify |
 |---|---|---|
@@ -72,11 +86,53 @@ Ask which pages and journeys were reviewed, which tools and manual checks were u
 | Performance | Main image delays visible content | Comparable before/after tests and field trends where available |
 | Content clarity | Buyer cannot see scope, cost or next step | Updated page plus landing-page engagement and enquiry quality |
 
-For each fix, record an owner, acceptance test and completion date. Use equal 28-day reporting periods with landing pages, source/medium, consent limitations, confirmed enquiries and 404 paths. Keep the change log so you can distinguish a real improvement from a deployment or measurement change.
+</div>
+
+For each fix, record an owner, an acceptance test and a completion date.
+
+## Small changes worth making first
+
+Many of the most useful fixes take minutes or hours, not a redesign:
+
+- Send a test enquiry through every form and confirm it reaches the inbox
+- Fix broken internal links at their source, and redirect old URLs that have a genuine replacement
+- Remove accidental noindex tags and keep only indexable pages in the sitemap
+- Shorten page titles that are cut off in Google, keyword first
+- Compress and correctly size the main image on key pages
+- Add missing image descriptions and form labels, and fix low-contrast text
+
+In the real example below, most findings were quick fixes like these.
+
+## How to track the impact of fixes after a website audit
+
+A fix only counts if you can show what changed. Five steps keep the evidence clean:
+
+1. **Record a baseline before you change anything:** the figures below for the affected pages, over the last 28 days.
+2. **Keep a dated change log:** what changed, on which pages, and when it went live. Without dates you cannot tell a real improvement from a deployment, a tracking change or a seasonal swing.
+3. **Change one thing at a time on a page** where you can, so you know which fix made the difference.
+4. **Wait long enough.** Google needs days to weeks to recrawl and re-rank a page, so compare equal 28-day periods before and after, not yesterday with today.
+5. **Judge by enquiries, not tool scores.** A better score is useful; more qualified enquiries is the result that matters.
+
+<div class="comparison-table" role="region" aria-label="What to measure for each type of fix; scroll horizontally on small screens" tabindex="0">
+
+| Type of fix | What to measure | Where to find it |
+|---|---|---|
+| Forms and contact | Confirmed enquiries that reached the inbox, and their quality | Your inbox, CRM or enquiry register |
+| Titles and descriptions | Click-through rate and clicks for the affected pages | Google Search Console, Performance report |
+| Indexing and redirects | Pages indexed; crawl errors and 404 paths | Search Console Pages report and server logs |
+| Speed | Core Web Vitals for real visitors, plus before-and-after lab tests | Search Console Core Web Vitals report, PageSpeed Insights |
+| Accessibility | Barriers retested and passed, and task completion | Retest record and journey tests |
+| Content clarity | Engagement on the landing page and enquiries from it | Analytics landing-page report, with consent limits in mind |
+
+</div>
+
+Keep consent limits in mind: visitors who decline analytics do not appear in reports, so confirmed enquiries are the most reliable measure.
 
 ## A real example: what we found on our own website
 
 We audit our own site the same way we audit clients'. This is a shortened version of the findings sheet from our review of elan-tech.net on 14 December 2026, with the status on 27 December. It shows how severity, evidence and a fix fit together. It is our site, not a client's.
+
+<div class="comparison-table" role="region" aria-label="Findings from our own website audit; scroll horizontally on small screens" tabindex="0">
 
 | Finding | Area | Severity | Evidence | Fix | Status |
 |---|---|---|---|---|---|
@@ -87,6 +143,8 @@ We audit our own site the same way we audit clients'. This is a shortened versio
 | The web app manifest had the wrong file type | Technical | Low | Served as text/plain with nosniff, so browsers could ignore it | Add the correct MIME type | Fixed |
 | No security.txt and no /sitemap.xml path | Technical | Optional | Both returned 404 | Publish security.txt; redirect /sitemap.xml | Fixed |
 | Email authentication still in monitoring mode | Email and DNS | Optional | DMARC set to p=none; no CAA record | Review reports, then step up DMARC; add CAA | Open |
+
+</div>
 
 Two things to notice. Most items were quick server or metadata fixes, not a redesign. And the severity follows the effect on visitors and search, not the number of warnings a tool shows.
 

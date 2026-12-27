@@ -73,6 +73,8 @@ That is the right way to judge any web technology: by the experience and busines
 
 The headline changes in Astro 7.0, from the official release notes, in plain English:
 
+<div class="comparison-table" role="region" aria-label="Table: Change, What it means, Why a business might notice; scroll horizontally on small screens" tabindex="0">
+
 | Change | What it means | Why a business might notice |
 |---|---|---|
 | Vite 8 with Rolldown | The build tooling now uses a faster bundler written in Rust | Quicker builds and publishing for larger sites |
@@ -82,9 +84,13 @@ The headline changes in Astro 7.0, from the official release notes, in plain Eng
 | Route caching (stable) | A built-in way to cache pages on the server | Can lower server load and speed up repeat visits on server-rendered pages |
 | Advanced routing | Developers get more control over how each request is handled | Easier custom rules such as redirects, regions or access checks |
 
+</div>
+
 There are also developer conveniences, such as running the development server in the background and structured logs. Because the new compiler no longer quietly corrects broken HTML, an upgrade from an older version needs testing. That is one reason we treat an upgrade as a small project, not a button press.
 
 ### Astro 7 versions so far
+
+<div class="comparison-table" role="region" aria-label="Table: Version, Released, Main additions; scroll horizontally on small screens" tabindex="0">
 
 | Version | Released | Main additions |
 |---|---|---|
@@ -94,6 +100,8 @@ There are also developer conveniences, such as running the development server in
 | 7.3 | 3 September 2026 | Developer tooling and Cloudflare improvements |
 | 7.4 | 15 October 2026 | Build timing reports; minimum Node.js version raised to 22.22.0 |
 | [7.5](https://astro.build/blog/astro-750/) | 10 December 2026 | Portable build output, a new image service, experimental content storage options |
+
+</div>
 
 A well-maintained Astro 7 site picks these up as part of routine updates. If your developer is still on Astro 5 or earlier, ask when they plan to upgrade and how they will test it.
 
@@ -208,6 +216,8 @@ It can also support more complex experiences, but the architecture should follow
 
 These platforms solve different problems. One is not automatically better than the others.
 
+<div class="comparison-table" role="region" aria-label="Table: Option, Often suits, Main consideration; scroll horizontally on small screens" tabindex="0">
+
 | Option | Often suits | Main consideration |
 | --- | --- | --- |
 | Astro 7 | Fast, custom, content-led business websites | Editing and integrations should be planned around the team |
@@ -215,6 +225,8 @@ These platforms solve different problems. One is not automatically better than t
 | Shopify | Managed online stores that need dependable commerce operations | Custom storefront requirements can move beyond a standard theme |
 | Medusa.js | Businesses with custom commerce rules and greater platform ownership | Requires an experienced development and maintenance team |
 | Custom application | Logged-in tools and workflows unique to the business | Higher planning, testing and long-term ownership needs |
+
+</div>
 
 Sometimes the right answer is a combination. An Astro website may use a headless CMS for content and Shopify for checkout. A marketing site and customer portal may also use different technologies because they have different jobs.
 

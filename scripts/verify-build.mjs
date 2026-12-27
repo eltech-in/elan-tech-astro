@@ -1096,7 +1096,20 @@ check('Medusa.js page states UK and Europe terms without claiming accreditation'
   && fileContains('blog/ecommerce/medusa-js-implementation-running-costs/index.html', '/services/ecommerce/medusa-js-development/#uk-europe'));
 check('ADA page shows the labelled own-site audit; audit guide shows real findings', fileContains('services/ada-compliant-web-design/index.html',
   'id="own-audit"', 'We audited elan-tech.net', 'This is our website, not a client', '2.5.3 Label in Name', 'not a guarantee of legal compliance')
-  && fileContains('blog/web-design/website-audit-findings-explained/index.html', 'what we found on our own website', 'href="/website-audit/"'));
+  && fileContains('blog/web-design/website-audit-findings-explained/index.html', 'what we found on our own website', 'href="/website-audit/"', 'How to track the impact of fixes after a website audit', 'How to read audit scores and colour codes', 'Small changes worth making first'));
+{
+  // Plain tables are wider than a phone; every article table sits in a labelled scroll box.
+  const bareTables = generatedHtmlFiles(join(DIST, 'blog'))
+    .filter((file) => {
+      const html = readFileSync(file, 'utf8');
+      const article = html.split('class="blog-article')[1] ?? '';
+      const tables = (article.match(/<table/g) ?? []).length;
+      const wrapped = (article.match(/class="comparison-table"[^>]*>\s*<table/g) ?? []).length;
+      return tables > wrapped;
+    })
+    .map((file) => file.slice(DIST.length));
+  check('Blog tables scroll inside a labelled box on phones', bareTables.length === 0, bareTables.join(', '));
+}
 check('Link names include their visible text (WCAG 2.5.3)', [': view product"', 'aria-label="Recent work', 'aria-label="Open privacy and cookie choices"'].every((needle) => fileNotContains('index.html', needle))
   && fileNotContains('portfolio/index.html', ', opens in a new tab"')
   && fileContains('index.html', 'aria-label="Client testimonials" tabindex="0"'));
