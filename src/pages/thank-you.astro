@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { products } from '../data/products';
 ---
 
 <BaseLayout
@@ -8,7 +9,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   noindex={true}
 >
 
-  <script is:inline>
+  <script define:vars={{ productSlugs: products.map(p => p.slug) }}>
     (function () {
       var allowedForms = ['contact', 'website-audit', 'paid-booking', 'get-quote', 'rush-assessment', 'request-demo'];
       var formType = new URLSearchParams(window.location.search).get('form');
@@ -33,7 +34,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       function recordConfirmedLead() {
         if (sent || Date.now() - pending.createdAt >= 300000) return;
         if (typeof window.__elanTrackEvent !== 'function') return;
-        if (window.__elanTrackEvent('generate_lead', { form_name: formType })) {
+        var types = { contact: 'general', 'get-quote': 'quote', 'request-demo': 'demo', 'rush-assessment': 'urgent', 'paid-booking': 'booking', 'website-audit': 'audit' };
+        var paths = ['/contact/', '/get-quote/', '/request-demo/', '/website-audit/', '/pricing/', '/free-website-audit/', '/services/ada-compliant-web-design/emergency-remediation/'];
+        var data = { form_name: formType, enquiry_type: types[formType], lead_source_path: paths.includes(pending.source) ? pending.source : 'unknown' };
+        var services = ['Website Design', 'Web Development', 'eCommerce', 'Digital Marketing', 'Mobile App Development', 'Mobile App', 'Branding', 'API Integration', 'SEO / Audits', 'Maintenance & Security', 'ADA & WCAG Compliance', 'Other'];
+        if (formType === 'request-demo' && productSlugs.includes(pending.category)) data.product_category = pending.category;
+        if (['contact', 'get-quote'].includes(formType) && services.includes(pending.category)) data.service_category = pending.category;
+        if (formType === 'rush-assessment') data.service_category = 'ADA & WCAG Compliance';
+        if (formType === 'website-audit') data.service_category = 'Website Audit';
+        if (formType === 'paid-booking') data.service_category = pending.category === 'accessibility-audit' ? 'Accessibility Audit' : 'Booking Advance';
+        if (window.__elanTrackEvent('generate_lead', data)) {
           sent = true;
           try { sessionStorage.removeItem('elan:lead-conversion-pending'); } catch (_) {}
         }

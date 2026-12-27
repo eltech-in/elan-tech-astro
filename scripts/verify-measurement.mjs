@@ -4,7 +4,9 @@ import assert from 'node:assert/strict';
 
 const layout = readFileSync('src/layouts/BaseLayout.astro', 'utf8');
 const analytics = layout.match(/<!-- Optional analytics:[\s\S]*?<script is:inline>([\s\S]*?)<\/script>/)[1];
-const confirmation = readFileSync('src/pages/thank-you.astro', 'utf8').match(/<script is:inline>([\s\S]*?)<\/script>/)[1];
+// The thank-you script uses define:vars (product slugs), so read it from the build, where the values are filled in.
+const confirmation = Array.from(readFileSync('dist/thank-you/index.html', 'utf8').matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g), m => m[1])
+  .find(script => script.includes('elan:lead-conversion-pending'));
 function runtime({ gtm = false, consent = null, hostname = 'elan-tech.net', pending = null, signal = false, debug = false, form = 'contact' } = {}) {
   const scripts = [], events = {}, store = new Map(pending ? [['elan:lead-conversion-pending', JSON.stringify(pending)]] : []);
   const sandbox = {

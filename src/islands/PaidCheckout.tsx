@@ -112,7 +112,7 @@ export default function PaidCheckout({ product, currency: pinned, needsUrl = fal
               _razorpayOrderId: resp.razorpay_order_id, _razorpayPaymentId: resp.razorpay_payment_id,
               _subject: `Paid booking (${o.description}) from ${form.name}`,
             }).catch(() => { /* payment is recorded server-side and in Razorpay even if the alert fails */ });
-            redirectToThankYou(formType);
+            redirectToThankYou(formType, product);
           } catch (err) {
             setBusy(false);
             setError(`${(err as Error).message} Your payment reference is ${resp.razorpay_payment_id}. Please contact us with it.`);

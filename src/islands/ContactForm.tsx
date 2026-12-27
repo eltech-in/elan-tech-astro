@@ -103,7 +103,7 @@ export default function ContactForm() {
         ...data,
       });
       reset();
-      redirectToThankYou('contact');
+      redirectToThankYou('contact', SERVICES.find(s => s === data.service));
     } catch {
       setStatus('error');
       setErrorMsg('Something went wrong. Please try again or contact us directly.');

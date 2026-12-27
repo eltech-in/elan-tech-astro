@@ -108,7 +108,7 @@ export default function RequestDemoForm({ products: PRODUCTS }: { products: Demo
       });
 
       setFields(EMPTY_FIELDS);
-      redirectToThankYou('request-demo');
+      redirectToThankYou('request-demo', PRODUCTS.find(p => p.value === fields.product)?.value);
     } catch {
       setStatus('error');
       setErrorMessage('We could not send your request. Please try again or WhatsApp us at +91 87888 34630.');

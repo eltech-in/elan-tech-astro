@@ -124,7 +124,7 @@ export default function GetQuoteForm() {
         ...contact,
         ...project,
       });
-      redirectToThankYou('get-quote');
+      redirectToThankYou('get-quote', PROJECT_TYPES.find(s => s === projectType));
     } catch {
       setStatus('error');
       setErrorMsg('Something went wrong. Please try again or contact us directly.');

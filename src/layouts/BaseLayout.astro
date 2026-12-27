@@ -185,9 +185,11 @@ const markdownHref = /^\/404\/?$/.test(pagePath) ? null : `${pagePath}index.md`;
 
         window.__elanTrackEvent = function (name, parameters) {
           if (!window.__elanAnalyticsAllowed || isDevelopment) return false;
-          if (['generate_lead', 'whatsapp_click', 'phone_click', 'email_click', 'brochure_download', 'page_not_found'].indexOf(name) === -1) return false;
+          if (['generate_lead', 'form_error', 'whatsapp_click', 'phone_click', 'email_click', 'brochure_download', 'page_not_found'].indexOf(name) === -1) return false;
           if (useGtmLeads && name === 'generate_lead') {
-            window.dataLayer.push({ event: 'elan_enquiry_success', form_name: parameters.form_name });
+            window.dataLayer.push({ event: 'elan_enquiry_success', form_name: parameters.form_name,
+              enquiry_type: parameters.enquiry_type, lead_source_path: parameters.lead_source_path,
+              product_category: parameters.product_category, service_category: parameters.service_category });
             return true;
           }
           // Callers supply only fixed labels and paths, never contact details.
@@ -202,7 +204,12 @@ const markdownHref = /^\/404\/?$/.test(pagePath) ? null : `${pagePath}index.md`;
           if (!name && /(?:brochure|company[-_]profile|uae[-_]profile)[^/?#]*\.pdf(?:[?#]|$)/i.test(href)) {
             name = 'brochure_download';
           }
-          if (name) window.__elanTrackEvent(name, { page_path: location.pathname, placement: link.getAttribute('data-analytics-placement') || 'page' });
+          if (name) {
+            var placement = link.getAttribute('data-analytics-placement') || (link.closest('footer') ? 'footer' : link.closest('header') ? 'header' : 'page');
+            var details = { page_path: location.pathname, placement: placement };
+            if (name === 'brochure_download') details.download_type = /brochure/i.test(href) ? 'brochure' : 'company_profile';
+            window.__elanTrackEvent(name, details);
+          }
         });
 
         try {

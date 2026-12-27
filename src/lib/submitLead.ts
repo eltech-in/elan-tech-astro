@@ -112,6 +112,11 @@ type LeadResult = {
  * There is no third-party fallback: every enquiry passes the server's validation and spam checks.
  */
 export async function submitLead(formType: string, fields: LeadFields): Promise<void> {
+  function reportFailure(kind: string) {
+    if (typeof window === 'undefined') return;
+    const tracker = window as Window & { __elanTrackEvent?: (name: string, data: Record<string, string>) => boolean };
+    tracker.__elanTrackEvent?.('form_error', { form_name: formType, form_error_type: kind });
+  }
   const [token, challenge] = await Promise.all([formToken(), turnstileToken().catch(() => '')]);
 
   let response: Response;
@@ -133,22 +138,27 @@ export async function submitLead(formType: string, fields: LeadFields): Promise<
       }),
     });
   } catch {
+    reportFailure('network');
     throw new Error('No lead-delivery channel was available');
   }
 
   if (!response.ok) {
+    reportFailure(response.status === 429 ? 'rate_limit' : response.status >= 500 ? 'server' : 'rejected');
     throw new Error('The enquiry did not pass server validation');
   }
   const result = await response.json().catch(() => null) as LeadResult | null;
   if (!result?.ok || !result.stored) {
+    reportFailure('storage_unconfirmed');
     throw new Error('The enquiry was not stored');
   }
 }
 
-export function redirectToThankYou(formType: string): void {
+export function redirectToThankYou(formType: string, category = ''): void {
   try {
     sessionStorage.setItem('elan:lead-conversion-pending', JSON.stringify({
       formType,
+      category,
+      source: window.location.pathname,
       createdAt: Date.now(),
     }));
   } catch {
