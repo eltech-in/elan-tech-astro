@@ -1077,6 +1077,12 @@ check('Medusa.js page shows Healthy Genie and Puritas work and an ERP integratio
   'Medusa.js work we have delivered', 'What the business needed', 'Puritas', 'https://puritas.in/', 'Razorpay and PhonePe payment integrations', 'Your ERP owns inventory', 'none is included by default')
   && ['blog/ecommerce/shopify-vs-medusa-js-2026/index.html', 'blog/ecommerce/medusa-js-implementation-running-costs/index.html'].every((page) => fileContains(page, 'See our Medusa.js development service'))
   && fileContains('portfolio/index.html', '/services/ecommerce/medusa-js-development/#work'));
+// 27 Dec 2026 (owner): Nagpur page slipped from ~30 to ~48 in Google; six live Nagpur projects, buying FAQs and
+// descriptive links from the homepage hero, Pune and Raipur. No package prices on location pages.
+check('Nagpur page shows six live Nagpur projects and buying FAQs; descriptive links point to it', fileContains('web-design-company-nagpur/index.html',
+  'https://mmsintered.com/', 'https://propertycab.in/', 'https://abhaytembhurne.in/', 'https://www.trimitarch.com/', 'https://www.dizviz.com/', 'https://cementpipenagpur.com/', 'Which Nagpur businesses have you built websites for?')
+  && /href="\/web-design-company-nagpur\/"[^>]*>web design company in Nagpur<\/a>/.test(readFileSync(join(DIST, 'index.html'), 'utf8'))
+  && ['web-design-company-pune/index.html', 'web-design-company-raipur/index.html'].every((page) => fileContains(page, '>web design studio in Nagpur</a>')));
 // 27 Dec 2026 (owner): UK/EU working terms on the Medusa.js page (IST hours, GBP for the UK, EUR for the rest of
 // Europe, "implementation partner" is our service, not Medusa accreditation); own-site accessibility audit as proof.
 check('Medusa.js page states UK and Europe terms without claiming accreditation', fileContains('services/ecommerce/medusa-js-development/index.html',

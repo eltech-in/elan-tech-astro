@@ -127,11 +127,14 @@ const steps = [
 ];
 
 
-// ── Nagpur proof (27 Nov 2026): three approved, live Nagpur projects across different needs ──
+// ── Nagpur proof (27 Nov 2026; six from 27 Dec 2026): live Nagpur projects from the portfolio, across different needs ──
 const nagpurWork = [
   { name: 'Trimit Architects', type: 'Business website · redesigned', cssVar: '--ac-cyan', url: 'https://www.trimitarch.com/', built: 'A new website for a Nagpur architecture studio with 25 years of built work: nine services, projects grouped by building type and a clear route to start a project. Redesigned and rebuilt in Astro.' },
   { name: 'Dizviz', type: 'Institute enquiry journey · redesigned', cssVar: '--ac-violet', url: 'https://www.dizviz.com/', built: 'A new website for a Nagpur animation, VFX and design institute, bringing degree programmes, short courses, fees, placements and admissions enquiries into one journey. Rebuilt in Astro.' },
+  { name: 'MM Sintered Products', type: 'Manufacturer · latest launch', cssVar: '--ac-emerald', url: 'https://mmsintered.com/', built: 'An Astro website for a Nagpur manufacturer, established in 1982, of sintered bronze, iron and copper bushes, bearings and metal filters, with material specifications and quote requests.' },
+  { name: 'PropertyCab', type: 'Real estate portal · web development', cssVar: '--ac-blue', url: 'https://propertycab.in/', built: 'A property portal for a Nagpur real estate business: search to buy, rent or resell, plus property and requirement posting.' },
   { name: 'Cement Pipe Nagpur', type: 'Product catalogue · B2B enquiries', cssVar: '--ac-amber', url: 'https://cementpipenagpur.com/', built: 'A product-first website for a Nagpur RCC pipe manufacturer, presenting the pipe range and routing trade buyers to a B2B enquiry.' },
+  { name: 'Abhay Tembhurne', type: 'Professional services · redesigned', cssVar: '--ac-pink', url: 'https://abhaytembhurne.in/', built: 'A redesigned Astro website for a Nagpur land surveying and valuation practice: stockpile measurement, boundary surveys, soil investigation and valuation reports.' },
 ];
 const firstMeeting = [
   'Your current website or idea, and what it needs to achieve',
@@ -153,6 +156,7 @@ const quoteFactors = [
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <p class="text-xs font-bold uppercase tracking-[0.18em] text-[var(--accent)]">Nagpur-based team · operating since 2002</p>
       <h2 id="nagpur-proof-heading" class="mt-2 max-w-3xl font-heading text-3xl font-bold leading-tight text-[var(--text)] sm:text-4xl">Websites we have built for Nagpur businesses</h2>
+      <p class="mt-3 max-w-3xl text-[var(--text-dim)]">Six live projects for Nagpur manufacturers, institutes, property, architecture and professional practices, each planned and built by our team at PTG IT Park. <a href="/portfolio/" class="font-semibold text-[var(--text)] underline underline-offset-4">See the full portfolio</a>.</p>
       <ul class="mt-8 grid gap-5 lg:grid-cols-3" role="list">
         {nagpurWork.map((w) => (
           <li class="tilt-card flex flex-col p-6" style={`--card-color: var(${w.cssVar});`}>
@@ -506,11 +510,10 @@ const quoteFactors = [
             >
               <span
                 aria-hidden="true"
-                class="pointer-events-none absolute top-2 right-3 font-heading font-black leading-none select-none text-[5rem]"
+                data-num={s.num}
+                class="pointer-events-none absolute top-2 right-3 font-heading font-black leading-none select-none text-[5rem] before:content-[attr(data-num)]"
                 style={`color: var(${s.cssVar}); opacity: 0.16;`}
-              >
-                {s.num}
-              </span>
+              ></span>
               <span
                 aria-hidden="true"
                 class="pointer-events-none absolute -left-6 -bottom-6 h-28 w-28 rotate-[-20deg] opacity-[0.08]"

@@ -462,11 +462,10 @@ const packages = pricingTiers.map((tier, index) => ({
             >
               <span
                 aria-hidden="true"
-                class="pointer-events-none absolute top-2 right-3 font-heading font-black leading-none select-none text-[5rem]"
+                data-num={s.num}
+                class="pointer-events-none absolute top-2 right-3 font-heading font-black leading-none select-none text-[5rem] before:content-[attr(data-num)]"
                 style={`color: var(${s.cssVar}); opacity: 0.16;`}
-              >
-                {s.num}
-              </span>
+              ></span>
               <span
                 aria-hidden="true"
                 class="pointer-events-none absolute -left-6 -bottom-6 h-28 w-28 rotate-[-20deg] opacity-[0.08]"

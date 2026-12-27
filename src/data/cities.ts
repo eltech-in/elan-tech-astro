@@ -183,6 +183,26 @@ export const cities: CityData[] = [
         answer:
           'Yes. We start by auditing the existing URLs, content, analytics, search visibility and technical dependencies. The redesign plan includes a redirect map and acceptance checks; rankings and Core Web Vitals cannot be guaranteed, but changes are measured before and after launch.',
       },
+      {
+        question: 'Which Nagpur businesses have you built websites for?',
+        answer:
+          'Recent Nagpur projects include MM Sintered Products (a manufacturer since 1982), the PropertyCab real estate portal, Trimit Architects, the Dizviz design institute, Cement Pipe Nagpur and the Abhay Tembhurne surveying practice. Each one is live, and they are shown with what we built on this page and in our portfolio.',
+      },
+      {
+        question: 'Can you build an ecommerce store or a portal for a Nagpur business?',
+        answer:
+          'Yes. Beyond business websites we build ecommerce stores, property and member portals, and custom CRM or ERP tools. PropertyCab, a Nagpur property portal, is one example. The proposal sets out the features, integrations such as payments or WhatsApp, and who runs the system after launch.',
+      },
+      {
+        question: 'What should I prepare before asking for a website quote in Nagpur?',
+        answer:
+          'Your current website or idea, the pages and content you already have, any integrations you need (payments, bookings, CRM or WhatsApp), your timeline and budget range, and who will update the site. You can bring these to our office at PTG IT Park or share them on a call.',
+      },
+      {
+        question: 'Who owns the website, domain and content after launch?',
+        answer:
+          'Ownership of the domain, content, design and code, along with hosting and support responsibilities, is written into the signed proposal before work starts, so there are no surprises at handover.',
+      },
     ],
     portfolio: [
       {
