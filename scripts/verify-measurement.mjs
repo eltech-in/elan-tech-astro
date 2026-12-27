@@ -11,10 +11,10 @@ function runtime({ gtm = false, consent = null, hostname = 'elan-tech.net', pend
   const scripts = [], events = {}, store = new Map(pending ? [['elan:lead-conversion-pending', JSON.stringify(pending)]] : []);
   const sandbox = {
     URL, URLSearchParams, Date, Object, Element: class {}, Event: class { constructor(type) { this.type = type; } },
-    location: { hostname, href: `https://${hostname}/thank-you/?form=${form}&email=private@example.com&utm_source=linkedin${debug ? '&analytics_debug=1' : ''}`, pathname: '/thank-you/', search: `?form=${form}` },
+    location: { hostname, href: `https://${hostname}/thank-you/?form=${form}&email=private@example.com&utm_source=linkedin${debug ? '&analytics_debug=1' : ''}`, pathname: '/thank-you/', search: `?form=${form}${debug ? '&analytics_debug=1' : ''}` },
     navigator: { globalPrivacyControl: signal },
     localStorage: { getItem: () => consent && JSON.stringify(consent) },
-    sessionStorage: { getItem: key => store.get(key), removeItem: key => store.delete(key) },
+    sessionStorage: { getItem: key => store.get(key), setItem: (key, value) => store.set(key, value), removeItem: key => store.delete(key) },
     document: { querySelector: () => gtm ? {} : null, cookie: '', referrer: 'https://example.com/article/?email=private@example.com',
       createElement: () => ({ setAttribute(name, value) { this[name] = value; } }), head: { appendChild: item => scripts.push(item.src) },
       getElementsByTagName: () => [{ parentNode: { insertBefore: item => scripts.push(item.src) } }],
@@ -93,7 +93,7 @@ const pendingContact = { formType: 'contact', createdAt: Date.now() };
 const routed = runtime({ gtm: true, consent: optedIn, pending: pendingContact });
 routed.runConfirmation();
 routed.runConfirmation();
-const routedEvents = ctx => ctx.sandbox.dataLayer.filter(item => item.event === 'elan_enquiry_success');
+const routedEvents = ctx => (ctx.sandbox.dataLayer || []).filter(item => item.event === 'elan_enquiry_success');
 assert.equal(routedEvents(routed).length, 1);
 assert.equal(routedEvents(routed)[0].form_name, 'contact');
 assert.equal(routed.calls().filter(call => call[1] === 'generate_lead').length, 0);

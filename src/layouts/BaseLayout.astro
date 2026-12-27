@@ -66,8 +66,26 @@ const markdownHref = /^\/404\/?$/.test(pagePath) ? null : `${pagePath}index.md`;
         var MEASUREMENT_ID = 'G-EC0W1VE3NS';
         // Enable only after removing the duplicate initialization tag in GTM.
         var useGtmLeads = !!document.querySelector('meta[name="elan-gtm-leads"][content="enabled"]');
-        var isDevelopment = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+        // Exact hosts only: LAN, staging, preview and lookalike domains never opt in.
+        var isDevelopment = !['elan-tech.net', 'www.elan-tech.net'].includes(location.hostname);
         window.__elanAnalyticsAllowed = false;
+        // Don't clear shared production cookies from a preview subdomain either.
+        if (isDevelopment) return;
+
+        // Keep QA in DebugView across internal navigation and the thank-you redirect.
+        // Tab-scoped, expires after 30 minutes; analytics_debug=0 exits immediately.
+        var query = new URLSearchParams(location.search);
+        var debugChoice = query.get('analytics_debug');
+        var debugVisit = debugChoice === '1' || query.has('gtm_debug') ||
+          /^https:\/\/tagassistant\.google\.com(?:\/|$)/i.test(document.referrer);
+        var debugKey = 'elan:qa-until';
+        if (debugChoice === '0') debugVisit = false;
+        try {
+          if (debugChoice === '0') sessionStorage.removeItem(debugKey);
+          else if (debugVisit) sessionStorage.setItem(debugKey, String(Date.now() + 1800000));
+          else debugVisit = Number(sessionStorage.getItem(debugKey)) > Date.now();
+        } catch (_) { /* Explicit QA links still work when storage is unavailable. */ }
+        if (debugVisit) useGtmLeads = false;
         window.dataLayer = window.dataLayer || [];
         function gtag(){ dataLayer.push(arguments); }
         window.gtag = window.gtag || gtag;
@@ -136,7 +154,7 @@ const markdownHref = /^\/404\/?$/.test(pagePath) ? null : `${pagePath}index.md`;
           };
           // Do not populate debug_mode:false: GA's developer filter matches
           // populated debug parameters, not only the boolean true.
-          if (page.searchParams.get('analytics_debug') === '1') googleConfig.debug_mode = true;
+          if (debugVisit) googleConfig.debug_mode = true;
           gtag('config', MEASUREMENT_ID, googleConfig);
           var googleScript = document.createElement('script');
           googleScript.async = true;
@@ -148,6 +166,12 @@ const markdownHref = /^\/404\/?$/.test(pagePath) ? null : `${pagePath}index.md`;
             container.async = true;
             container.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-5B67BP5V';
             document.head.appendChild(container);
+          }
+
+          // Debug sessions use only direct GA4, never Clarity or Ahrefs.
+          if (debugVisit) {
+            window.dispatchEvent(new Event('elan:analytics-ready'));
+            return;
           }
 
           // Microsoft Clarity, with advertising storage permanently denied.
