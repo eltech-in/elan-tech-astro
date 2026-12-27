@@ -708,14 +708,11 @@ check('Ekalavya website and JUD portal are both showcased', fileContains(
   '/_astro/ekalavya-main.',
   '/_astro/ekalavya-jud-portal.',
 ));
-check('Alessanddra redesign is identified as a custom Astro build', fileContains(
-  'portfolio/index.html',
-  'Alessanddra Nirrwaan Photography',
-  'https://alessanddranirrwaan.com/',
-  'Astro Website</span>',
-  'custom Astro photography website',
-  '/_astro/anirwan.',
-));
+// 27 Dec 2026 (owner): Alessanddra Nirrwaan Photography removed from the portfolio.
+check('Alessanddra Nirrwaan Photography is no longer in the portfolio',
+  fileNotContains('portfolio/index.html', 'alessanddranirrwaan.com') &&
+  fileNotContains('portfolio/index.html', 'Alessanddra Nirrwaan') &&
+  fileNotContains('index.html', 'Alessanddra Nirrwaan'));
 // 4 Dec 2026 (owner): the eLan Real Estate demo replaces every PropertyCab link and card.
 check('Confirmed launch domains are displayed', fileContains(
   'portfolio/index.html',

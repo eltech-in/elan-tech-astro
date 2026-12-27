@@ -88,12 +88,11 @@ export function projectTech(tags: string[] = []): string[] {
  * on 2026-11-12: the site now runs something else, or shows no trace of the
  * recorded framework. They stay in the portfolio, but are not used as proof of
  * a technology until `technologies` in portfolio.ts is confirmed or corrected.
- *   ar-photo-studio  recorded Astro; live site shows no Astro build output
  *   elitefx          recorded Next.js; live site is a Vite single-page app
  *   msmehub          recorded Next.js + Strapi; live site runs WordPress
  *   csri-bsb         recorded MERN; live site runs WordPress
  */
-export const stackUnconfirmed = new Set(['ar-photo-studio', 'elitefx', 'msmehub', 'csri-bsb']);
+export const stackUnconfirmed = new Set(['elitefx', 'msmehub', 'csri-bsb']);
 
 /** Real technologies for a portfolio project, or none while its stack is unconfirmed. */
 export const confirmedTech = (project: { slug: string; technologies: string[] }): string[] =>
