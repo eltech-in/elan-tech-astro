@@ -10,7 +10,7 @@ const { project } = Astro.props;
 ---
 <li>
   <article class="archive-card tilt-card group h-full" style={`--card-color: ${project.accent};`}>
-    <a data-work={project.liveUrl ? "project_visit" : undefined} href={project.liveUrl} target={project.liveUrl ? '_blank' : undefined} rel={project.liveUrl ? 'noopener noreferrer' : undefined} class="block h-full" aria-label={project.liveUrl ? `Visit ${project.title}, opens in a new tab` : undefined}>
+    <a data-work={project.liveUrl ? "project_visit" : undefined} href={project.liveUrl} target={project.liveUrl ? '_blank' : undefined} rel={project.liveUrl ? 'noopener noreferrer' : undefined} class="block h-full">
       <div class="relative aspect-[16/10] overflow-hidden bg-white">
         <Image
           src={getProjectImage(project.image)}
@@ -32,7 +32,7 @@ const { project } = Astro.props;
           <p class="tech mt-1 text-[11px] font-semibold leading-4 text-[var(--text-muted)]">Built with {confirmedTech(project).join(', ')}</p>
         )}
       </div>
-    </a>
+    {project.liveUrl && <span class="sr-only"> (opens in a new tab)</span>}</a>
   </article>
 </li>
 

@@ -21,7 +21,7 @@ const initials = (name: string) => name.replace(/\./g, '').split(/\s+/).filter(B
       <a href="/testimonials/" class="text-sm font-bold text-[var(--accent)] underline-offset-4 hover:underline">Read all testimonials <span aria-hidden="true">→</span></a>
     </div>
 
-    <ul class="quotes" role="list" aria-label="Client testimonials">
+    <ul class="quotes" role="list" aria-label="Client testimonials" tabindex="0">
       {picks.map((t) => (
         <li class="quote tilt-card tilt-card--lg" style="--card-color: var(--ac-indigo);">
           <figure class="flex h-full flex-col">

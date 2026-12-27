@@ -2,7 +2,7 @@
 title: "Website Audit Findings Explained: What to Fix First"
 description: "Turn a website audit into a practical action list: understand indexing issues, slow pages, enquiry failures and security signals without treating every warning as an emergency."
 publishDate: 2026-10-01T10:00:00+05:30
-updatedDate: 2026-11-23
+updatedDate: 2026-12-27
 author: "eLan Technology Team"
 category: "web-design"
 tags: ["website audit", "website audit findings", "website improvements", "technical SEO"]
@@ -74,8 +74,24 @@ Ask which pages and journeys were reviewed, which tools and manual checks were u
 
 For each fix, record an owner, acceptance test and completion date. Use equal 28-day reporting periods with landing pages, source/medium, consent limitations, confirmed enquiries and 404 paths. Keep the change log so you can distinguish a real improvement from a deployment or measurement change.
 
+## A real example: what we found on our own website
+
+We audit our own site the same way we audit clients'. This is a shortened version of the findings sheet from our review of elan-tech.net on 14 December 2026, with the status on 27 December. It shows how severity, evidence and a fix fit together. It is our site, not a client's.
+
+| Finding | Area | Severity | Evidence | Fix | Status |
+|---|---|---|---|---|---|
+| A noindex page was listed in the sitemap | SEO | Medium | One blog category page carried noindex but was submitted in the sitemap | Leave noindex pages out of the sitemap | Fixed |
+| 53 of 93 page titles were longer than 65 characters | SEO | Medium | Titles cut off in Google, often losing the keyword or brand | Rewrite to about 55–60 characters, keyword first | 5 left |
+| 26 meta descriptions were longer than 165 characters | SEO | Low | Snippets truncated before the call to action | Trim to 140–158 characters | Fixed |
+| Old WordPress login paths redirected to the homepage | Security | Low | /wp-login.php and /xmlrpc.php returned a 301 instead of 410 Gone | Serve 410 at the server | Fixed |
+| The web app manifest had the wrong file type | Technical | Low | Served as text/plain with nosniff, so browsers could ignore it | Add the correct MIME type | Fixed |
+| No security.txt and no /sitemap.xml path | Technical | Optional | Both returned 404 | Publish security.txt; redirect /sitemap.xml | Fixed |
+| Email authentication still in monitoring mode | Email and DNS | Optional | DMARC set to p=none; no CAA record | Review reports, then step up DMARC; add CAA | Open |
+
+Two things to notice. Most items were quick server or metadata fixes, not a redesign. And the severity follows the effect on visitors and search, not the number of warnings a tool shows.
+
 ## What happens after an eLan Technology review?
 
-Our [website audit](/website-audit/) reviews public pages within a stated scope and provides prioritised next steps. You can use the findings with your existing developer or request a separate implementation quotation. A deeper security, accessibility or account-data investigation is agreed separately.
+Our [paid website audit](/website-audit/) reviews public pages within a stated scope and gives you a findings sheet like the one above, with prioritised next steps. You can use the findings with your existing developer or request a separate implementation quotation. A deeper security, accessibility or account-data investigation is agreed separately.
 
 If you are planning a rebuild, read the [Nagpur website cost guide](/blog/nagpur-business/website-cost-nagpur/) and compare written deliverables rather than page count alone.

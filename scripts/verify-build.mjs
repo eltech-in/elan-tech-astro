@@ -1077,6 +1077,17 @@ check('Medusa.js page shows Healthy Genie and Puritas work and an ERP integratio
   'Medusa.js work we have delivered', 'What the business needed', 'Puritas', 'https://puritas.in/', 'Razorpay and PhonePe payment integrations', 'Your ERP owns inventory', 'none is included by default')
   && ['blog/ecommerce/shopify-vs-medusa-js-2026/index.html', 'blog/ecommerce/medusa-js-implementation-running-costs/index.html'].every((page) => fileContains(page, 'See our Medusa.js development service'))
   && fileContains('portfolio/index.html', '/services/ecommerce/medusa-js-development/#work'));
+// 27 Dec 2026 (owner): UK/EU working terms on the Medusa.js page (IST hours, GBP for the UK, EUR for the rest of
+// Europe, "implementation partner" is our service, not Medusa accreditation); own-site accessibility audit as proof.
+check('Medusa.js page states UK and Europe terms without claiming accreditation', fileContains('services/ecommerce/medusa-js-development/index.html',
+  'id="uk-europe"', 'Working with UK and European clients', 'GBP for UK clients', 'EUR for clients in the rest of Europe', 'Standard Indian business hours', 'not an official Medusa-certified')
+  && fileContains('blog/ecommerce/medusa-js-implementation-running-costs/index.html', '/services/ecommerce/medusa-js-development/#uk-europe'));
+check('ADA page shows the labelled own-site audit; audit guide shows real findings', fileContains('services/ada-compliant-web-design/index.html',
+  'id="own-audit"', 'We audited elan-tech.net', 'This is our website, not a client', '2.5.3 Label in Name', 'not a guarantee of legal compliance')
+  && fileContains('blog/web-design/website-audit-findings-explained/index.html', 'what we found on our own website', 'href="/website-audit/"'));
+check('Link names include their visible text (WCAG 2.5.3)', [': view product"', 'aria-label="Recent work', 'aria-label="Open privacy and cookie choices"'].every((needle) => fileNotContains('index.html', needle))
+  && fileNotContains('portfolio/index.html', ', opens in a new tab"')
+  && fileContains('index.html', 'aria-label="Client testimonials" tabindex="0"'));
 check('ADA page leads with remediation, an illustrative finding and three separate ways to start', fileContains('services/ada-compliant-web-design/index.html',
   'Discuss remediation', 'Illustrative example', 'not taken from a client report', 'Three ways to start', 'It is not a full audit', 'Implementing them is quoted separately', 'delivery is confirmed after scope review')
   && fileNotContains('services/ada-compliant-web-design/index.html', 'Emergency help within 48 hours')
@@ -1287,7 +1298,7 @@ check('Portfolio archive cards name real technologies only', fileContains('portf
 // 27 Nov 2026 (owner): Puritas is shown again on the Medusa.js service page only, beside Healthy Genie.
 check('Service, location and homepage proof features Healthy Genie, not Puritas (except the Medusa.js page)', ['services/ecommerce/index.html', 'index.html', 'web-design-company-dubai-uae/index.html', 'web-design-company-raipur/index.html', 'llms.txt'].every(page =>
   fileNotContains(page, 'Puritas') && fileNotContains(page, 'puritas.in'))
-  && fileContains('services/ecommerce/medusa-js-development/index.html', 'Visit the Healthy Genie website', 'Meal plans and subscriptions')
+  && fileContains('services/ecommerce/medusa-js-development/index.html', 'Explore live implementations', 'href="#work"', 'https://healthygenie.in/', 'Meal plans and subscriptions')
   && fileContains('services/ecommerce/index.html', 'Healthy Genie - meal plans and subscriptions'));
 
 check('UAE page is indexable, linked site-wide and still makes no UAE client claim', fileContains('web-design-company-dubai-uae/index.html',

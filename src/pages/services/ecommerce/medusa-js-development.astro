@@ -7,8 +7,9 @@ import { serviceSchema, faqSchema, breadcrumbSchema } from '../../../utils/schem
 // "medusajs development agency", "implementation partner", "medusajs cost", "medusa vs shopify",
 // "shopify to medusa migration", "medusa js hosting", "medusajs consultancy", UK / Europe / US partners.
 const title = 'Medusa.js Development Agency & Implementation Partner';
+// 27 Dec 2026: description names the UK and Europe, where most of this page's impressions come from.
 const description =
-  'Medusa.js development agency and implementation partner: custom modules, subscriptions, payments, ERP and PIM integrations, Shopify to Medusa migration.';
+  'Medusa.js development agency and implementation partner for the UK, Europe and US: custom modules, ERP integrations, Shopify migration. Quotes in GBP or EUR.';
 
 const breadcrumbs = [
   { name: 'Home', href: '/' },
@@ -24,7 +25,7 @@ const faqs = [
   },
   {
     question: 'Can you be our Medusa.js implementation partner in the UK, Europe or the US?',
-    answer: 'Yes. We work as a remote Medusa.js implementation partner, either directly with the merchant or white-label behind an agency, with NDA available. Our India working day overlaps the UK and European morning and the US evening, and scope, ownership and handover are agreed in writing before work starts.',
+    answer: 'Yes. We work as a remote Medusa.js implementation partner, either directly with the merchant or white-label behind an agency, with NDA available. We work standard Indian business hours (IST), which overlap the UK and European morning, and quote in GBP for UK clients and EUR for the rest of Europe. Scope, ownership and handover are agreed in writing before work starts. Implementation partner describes our service; we are not an official Medusa-certified partner.',
   },
   {
     question: 'How much does a Medusa.js implementation cost?',
@@ -83,6 +84,14 @@ const work = [
     guide: { href: '/blog/ecommerce/building-subscription-ecommerce-medusa-js-india/', label: 'How we approach Medusa.js subscriptions' },
   },
 ];
+const ukEurope = [
+  ['Working hours', 'Standard Indian business hours (IST, UTC+5:30). That overlaps the UK and European morning, so calls and reviews fit the first half of your day.'],
+  ['Quotes and invoices', 'In GBP for UK clients and in EUR for clients in the rest of Europe, for the scope agreed in writing.'],
+  ['Directly or behind your agency', 'We work with merchants directly or white-label for UK and European agencies, under NDA where needed.'],
+  ['Ownership and handover', 'Code ownership, hosting responsibility, documentation and handover are written into the signed proposal before work starts.'],
+  ['What implementation partner means here', 'It describes the service we provide: planning, building and running Medusa.js commerce. We are not an official Medusa-certified or accredited partner.'],
+  ['Proof you can check', 'Healthy Genie (launched) and Puritas are built on Medusa.js. Both are described above, with what each business needed and a link to visit.'],
+];
 const erpSteps = [
   ['Which system updates stock', 'If your ERP owns inventory, Medusa reads stock from it and does not overwrite it. We agree this for every field that both systems hold.'],
   ['How often changes sync', 'Instantly through webhooks, every few minutes, or overnight, depending on how fast stock moves and what the ERP allows.'],
@@ -110,8 +119,8 @@ const schemas = [
     heading="Medusa.js Development Agency and Implementation Partner"
     intro="We design, build and run custom Medusa.js commerce: modules, subscriptions, payments, ERP and PIM integrations, and migrations from Shopify or WooCommerce. Available directly to merchants or white-label for agencies in the UK, Europe, the US and India."
     highlights={['Healthy Genie and Puritas built on Medusa.js', 'Custom modules, workflows and subscriptions', 'Razorpay, PhonePe and shipping modules', 'Shopify and WooCommerce to Medusa migration', 'ERP, PIM and warehouse integrations', 'White-label for agencies, NDA available']}
-    primaryCta={{ label: 'Discuss your Medusa build', href: '/schedule-consultation/' }}
-    secondaryCta={{ label: 'Visit the Healthy Genie website', href: 'https://healthygenie.in/', external: true }}
+    primaryCta={{ label: 'Discuss my Medusa project', href: '/schedule-consultation/' }}
+    secondaryCta={{ label: 'Explore live implementations', href: '#work' }}
     offersTitle="Medusa.js development services"
     offersIntro="Medusa gives us core commerce plus a framework for extending it, so essential business logic does not end up in brittle workarounds."
     offers={[
@@ -140,7 +149,7 @@ const schemas = [
     ]}
     faqTitle="Medusa.js development FAQs"
     faqs={faqs}
-    cta={{ title: 'Plan your Medusa.js project', text: 'Tell us about your products, workflows and systems. We will say honestly whether Medusa, Shopify or another platform fits, and quote the scope in writing.', label: 'Book a consultation' }}
+    cta={{ title: 'Planning a Medusa.js implementation?', text: 'Tell us about your existing platform, catalogue, integrations and business requirements. We will help you evaluate the right approach, say honestly whether Medusa, Shopify or another platform fits, and quote the scope in writing.', label: 'Discuss my Medusa project' }}
   >
     <section slot="lead" id="work" class="scroll-mt-28" aria-labelledby="work-title">
       <h2 id="work-title" class="font-heading text-2xl font-bold text-[var(--text)] sm:text-3xl">Medusa.js work we have delivered</h2>
@@ -214,8 +223,22 @@ const schemas = [
       </div>
       <div class="tilt-card p-5 sm:p-6" style="--card-color: var(--ac-indigo);">
         <h2 class="font-heading text-lg font-bold text-[var(--text)]">A Medusa.js partner for agencies and merchants abroad</h2>
-        <p class="mt-2 text-sm leading-relaxed text-[var(--text-dim)]">We work remotely, directly with merchants or white-label behind an agency, under NDA where needed. The India working day overlaps the UK and European morning and the US evening. Scope, code ownership, hosting responsibility and handover are agreed in writing before work starts.</p>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--text-dim)]">We work remotely, directly with merchants or white-label behind an agency, under NDA where needed. Scope, code ownership, hosting responsibility and handover are agreed in writing before work starts.</p>
       </div>
+    </section>
+
+    <section id="uk-europe" class="tilt-card tilt-card--lg scroll-mt-28 p-6 sm:p-8" style="--card-color: var(--ac-indigo);" aria-labelledby="uk-europe-title">
+      <p class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--ac-indigo)]">United Kingdom and Europe</p>
+      <h2 id="uk-europe-title" class="mt-2 font-heading text-2xl font-bold text-[var(--text)]">Working with UK and European clients</h2>
+      <p class="mt-2 max-w-3xl text-[var(--text-dim)]">How a remote Medusa.js implementation works with our team in Nagpur, India. There is no UK or European office; delivery is remote.</p>
+      <dl class="mt-6 grid gap-5 md:grid-cols-2">
+        {ukEurope.map(([term, detail]) => (
+          <div>
+            <dt class="font-semibold text-[var(--text)]">{term}</dt>
+            <dd class="mt-1.5 text-sm leading-relaxed text-[var(--text-dim)]">{detail}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   </ServicePage>
 </ServiceLayout>

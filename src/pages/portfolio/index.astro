@@ -115,9 +115,9 @@ const archiveMore = archiveProjects.slice(8);
                 <h2 class="font-heading text-2xl font-black text-white sm:text-3xl">{latestLaunch.title}</h2>
                 <p class="mt-1 max-w-2xl text-sm leading-6 text-slate-200">{latestLaunch.description}</p>
               </div>
-              <a data-work="project_visit" href={latestLaunch.liveUrl} target="_blank" rel="noopener noreferrer" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-bold text-slate-950 transition hover:bg-emerald-300" aria-label={`Visit ${latestLaunch.title}, opens in a new tab`}>
+              <a data-work="project_visit" href={latestLaunch.liveUrl} target="_blank" rel="noopener noreferrer" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-bold text-slate-950 transition hover:bg-emerald-300">
                 Visit the {latestLaunch.title} website <span aria-hidden="true">↗</span>
-              </a>
+              <span class="sr-only"> (opens in a new tab)</span></a>
             </div>
           </div>
         </article>
@@ -188,7 +188,7 @@ const archiveMore = archiveProjects.slice(8);
         <div class="pf-grid">
           {recentLaunches.map((project, index) => (
             <article id={workId(project.image)} class:list={['visual-card tilt-card group', index === 0 && 'is-wide']} style="--card-color: var(--ac-teal);">
-              <a data-work="project_visit" href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="block h-full" aria-label={`Visit ${project.title}, opens in a new tab`}>
+              <a data-work="project_visit" href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="block h-full">
                 <div class="relative aspect-video overflow-hidden bg-white">
                   <Image
                     src={getProjectImage(project.image)}
@@ -208,7 +208,7 @@ const archiveMore = archiveProjects.slice(8);
                   {project.note && <p class="mt-2 text-xs font-semibold text-[var(--text-muted)]">{project.note}</p>}
                   <div class="pf-pills">{project.stack?.map(item => <span class="project-pill">{item}</span>)}</div>
                 </div>
-              </a>
+              <span class="sr-only"> (opens in a new tab)</span></a>
             </article>
           ))}
         </div>
@@ -228,7 +228,7 @@ const archiveMore = archiveProjects.slice(8);
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {recentRedesigns.map((project) => (
             <article class="visual-card tilt-card group" style="--card-color: var(--ac-cyan);">
-              <a data-work="project_visit" href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="block h-full" aria-label={`Visit ${project.title}, opens in a new tab`}>
+              <a data-work="project_visit" href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="block h-full">
                 <div class="relative aspect-video overflow-hidden bg-white">
                   <Image
                     src={getProjectImage(project.image)}
@@ -248,7 +248,7 @@ const archiveMore = archiveProjects.slice(8);
                   {project.note && <p class="mt-2 text-xs font-semibold text-[var(--text-muted)]">{project.note}</p>}
                   <div class="pf-pills">{project.stack?.map(item => <span class="project-pill">{item}</span>)}</div>
                 </div>
-              </a>
+              <span class="sr-only"> (opens in a new tab)</span></a>
             </article>
           ))}
         </div>
@@ -306,9 +306,9 @@ const archiveMore = archiveProjects.slice(8);
                 <p class="mt-1 text-sm leading-6 text-[var(--text-dim)]">{project.description}</p>
                 <div class="pf-pills">{project.stack?.map(item => <span class="project-pill">{item}</span>)}</div>
                 <div class="mt-auto flex flex-col gap-1 pt-3">
-                  <a data-work="project_visit" href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-10 items-center gap-2 self-start text-sm font-bold text-[var(--text)] hover:text-[var(--accent)]" aria-label={`Visit ${project.title}, opens in a new tab`}>
+                  <a data-work="project_visit" href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-10 items-center gap-2 self-start text-sm font-bold text-[var(--text)] hover:text-[var(--accent)]">
                     Visit {project.title} <span aria-hidden="true">↗</span>
-                  </a>
+                  <span class="sr-only"> (opens in a new tab)</span></a>
                   <a href={service.href} class="self-start text-sm font-semibold text-[var(--accent)] underline underline-offset-4">{service.label} →</a>
                 </div>
               </div>
@@ -319,7 +319,7 @@ const archiveMore = archiveProjects.slice(8);
         <div class="mt-4 grid gap-4 sm:grid-cols-3">
           {wooCommerceProjects.map(project => (
             <article class="woo-project tilt-card tilt-card--bg group" style="--card-color: #96588a;">
-              <a data-work="project_visit" href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="block h-full" aria-label={`Visit ${project.title}, opens in a new tab`}>
+              <a data-work="project_visit" href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="block h-full">
                 <div class="relative aspect-[16/7] overflow-hidden bg-white">
                   <Image
                     src={getProjectImage(project.image)}
@@ -338,7 +338,7 @@ const archiveMore = archiveProjects.slice(8);
                   <p class="pf-desc">{project.description}</p>
                   <span class="mt-2 inline-flex items-center gap-2 text-sm font-bold text-[#96588a]">Visit the {project.title} store <span aria-hidden="true">↗</span></span>
                 </div>
-              </a>
+              <span class="sr-only"> (opens in a new tab)</span></a>
             </article>
           ))}
         </div>
@@ -383,8 +383,8 @@ const archiveMore = archiveProjects.slice(8);
                 {project.launchUrl && (
                   <a href={project.launchUrl} target="_blank" rel="noopener noreferrer" class="mt-2 block break-words text-xs font-semibold text-[var(--text)] hover:underline">{project.title === 'Healthy Genie' ? 'Visit current website' : 'Production destination'}: {destinationLabel(project.launchUrl)} ↗</a>
                 )}
-                {project.liveUrl ? <a data-work="project_visit" href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex min-h-10 items-center gap-2 text-sm font-bold text-[var(--ac-amber)] hover:underline" aria-label={`Preview ${project.title}, opens in a new tab`}>
-                  View preview <span aria-hidden="true">↗</span>
+                {project.liveUrl ? <a data-work="project_visit" href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex min-h-10 items-center gap-2 text-sm font-bold text-[var(--ac-amber)] hover:underline">
+                  View preview<span class="sr-only"> of {project.title} (opens in a new tab)</span> <span aria-hidden="true">↗</span>
                 </a> : <p class="mt-2 inline-flex min-h-10 items-center text-sm font-semibold text-[var(--text-muted)]">Preview link coming soon</p>}
               </div>
             </li>
@@ -405,7 +405,7 @@ const archiveMore = archiveProjects.slice(8);
         <ul class="pf-grid" role="list">
           {broaderSelectedProjects.map(project => (
             <li id={workId(project.image)}>
-              <a data-work="project_visit" href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="selected-card tilt-card tilt-card--bg group" style="--card-color: var(--ac-indigo);" aria-label={`Visit ${project.title}, opens in a new tab`}>
+              <a data-work="project_visit" href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="selected-card tilt-card tilt-card--bg group" style="--card-color: var(--ac-indigo);">
                 <div class="relative aspect-[16/10] overflow-hidden bg-white">
                   <Image
                     src={getProjectImage(project.image)}
@@ -427,7 +427,7 @@ const archiveMore = archiveProjects.slice(8);
                   <p class="pf-desc">{project.description}</p>
                   {project.location && <p class="mt-1 text-[10px] font-semibold text-[var(--text-muted)]">{project.location}</p>}
                 </div>
-              </a>
+              <span class="sr-only"> (opens in a new tab)</span></a>
             </li>
           ))}
         </ul>
@@ -467,9 +467,9 @@ const archiveMore = archiveProjects.slice(8);
               {legacyProject.stack?.map(item => <span class="rounded-md border border-white/20 bg-white/10 px-2.5 py-1 text-xs font-semibold text-slate-200">{item}</span>)}
             </div>
           </div>
-          <a data-work="project_visit" href={legacyProject.liveUrl} target="_blank" rel="noopener noreferrer" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-cyan-300 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-white" aria-label={`Visit ${legacyProject.title}, opens in a new tab`}>
+          <a data-work="project_visit" href={legacyProject.liveUrl} target="_blank" rel="noopener noreferrer" class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-cyan-300 px-5 py-2.5 text-sm font-bold text-slate-950 transition hover:bg-white">
             Visit long-running project <span aria-hidden="true">↗</span>
-          </a>
+          <span class="sr-only"> (opens in a new tab)</span></a>
         </article>
 
         <details id="portfolio-publication-note" class="note mt-6 rounded-xl border border-[var(--border)] bg-[var(--bg-card)]">

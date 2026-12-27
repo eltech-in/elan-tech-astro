@@ -22,7 +22,7 @@ const colorFor = (href: string) => products.find((p) => href.includes(`/products
         const digibiz = p.href === '/ventures/digibizid/';
         return (
           <li>
-            <a href={p.href} class="prod tilt-card tilt-card--bg group flex h-full items-center gap-3 px-3.5 py-3" style={`--card-color: var(${colorFor(p.href)});`} aria-label={digibiz ? 'Discover DigiBizID: Digital Biz ID' : `${p.label}: view product`}>
+            <a href={p.href} class="prod tilt-card tilt-card--bg group flex h-full items-center gap-3 px-3.5 py-3" style={`--card-color: var(${colorFor(p.href)});`}>
               <span class="min-w-0 flex-1">
                 <span class="block truncate font-heading text-sm font-bold text-[var(--text)] sm:text-[15px]">{p.label}</span>
                 <span class="mt-0.5 hidden truncate text-xs text-[var(--text-dim)] sm:block">{p.blurb}</span>

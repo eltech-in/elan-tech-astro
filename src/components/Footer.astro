@@ -146,7 +146,7 @@ const socialLinks = [
         <h3 class="mb-4 font-heading text-sm font-semibold uppercase tracking-wider text-[var(--text)]">
           Services
         </h3>
-        <ul class="flex flex-col gap-2 text-sm">
+        <ul class="flex flex-col gap-1 text-sm [&_a]:inline-flex [&_a]:min-h-6 [&_a]:items-center">
           {services.map((service) => (
             <li>
               <a
@@ -165,7 +165,7 @@ const socialLinks = [
         <h3 class="mb-4 font-heading text-sm font-semibold uppercase tracking-wider text-[var(--text)]">
           Products
         </h3>
-        <ul class="flex flex-col gap-2 text-sm">
+        <ul class="flex flex-col gap-1 text-sm [&_a]:inline-flex [&_a]:min-h-6 [&_a]:items-center">
           {footerProducts.map((product) => (
             <li>
               <a href={product.href} class="transition-colors duration-150 hover:text-[var(--accent)]">
@@ -182,7 +182,7 @@ const socialLinks = [
         <h3 class="mb-4 font-heading text-sm font-semibold uppercase tracking-wider text-[var(--text)]">
           Company
         </h3>
-        <ul class="flex flex-col gap-2 text-sm">
+        <ul class="flex flex-col gap-1 text-sm [&_a]:inline-flex [&_a]:min-h-6 [&_a]:items-center">
           {companyLinks.map((link) => (
             <li>
               <a
@@ -210,7 +210,7 @@ const socialLinks = [
         <div class="space-y-4">
           <div>
             <h4 class="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">India</h4>
-            <ul class="flex flex-col gap-1.5 text-sm">
+            <ul class="flex flex-col gap-0.5 text-sm [&_a]:inline-flex [&_a]:min-h-6 [&_a]:items-center">
               {indexedCities.map((city) => (
                 <li>
                   <a
@@ -225,7 +225,7 @@ const socialLinks = [
           </div>
           <div>
             <h4 class="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">International</h4>
-            <ul class="flex flex-col gap-1.5 text-sm">
+            <ul class="flex flex-col gap-0.5 text-sm [&_a]:inline-flex [&_a]:min-h-6 [&_a]:items-center">
               {indexedCountries.map((country) => (
                 <li>
                   <a
