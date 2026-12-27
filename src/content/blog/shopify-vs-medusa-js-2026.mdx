@@ -89,6 +89,26 @@ Find the rows that describe your business. If most point the same way, start the
 
 For realistic budgets on the Medusa.js side, including hosting and maintenance, see the [Medusa.js implementation and running costs guide](/blog/ecommerce/medusa-js-implementation-running-costs/).
 
+## Medusa.js vs Shopify Plus
+
+Larger stores often compare Medusa.js with Shopify Plus, Shopify's plan for high-volume and enterprise merchants, rather than with standard Shopify. Both handle large catalogues and high traffic. The difference is still who owns the commerce logic and who runs the platform.
+
+<div class="comparison-table" role="region" aria-label="Medusa.js and Shopify Plus comparison; scroll horizontally on small screens" tabindex="0">
+
+| Question | Shopify Plus | Medusa.js |
+|---|---|---|
+| What you pay for | A monthly Plus plan, apps and any transaction or payment fees | Implementation, hosting (Medusa Cloud or your own cloud) and ongoing engineering |
+| Who runs the platform | Shopify hosts, scales and updates it | Your team or partner runs, monitors and updates it |
+| Custom checkout and business rules | Checkout extensions and Shopify Functions, within Shopify's limits | Any rule you can build into your own modules and workflows |
+| B2B | Built-in B2B features such as company accounts and price lists | Company accounts, quotes and pricing modelled to your rules |
+| Multiple stores and regions | Expansion stores and markets under one Plus plan | Regions, currencies and sales channels in one backend |
+| ERP, warehouse and POS sync | Apps or custom integrations through Shopify's APIs | Integrations run inside your own backend |
+| Leaving later | Export data; the storefront, apps and logic stay on Shopify | You keep the code and data model |
+
+</div>
+
+**Shopify Plus usually wins** when your requirements fit Shopify's model and you would rather pay a platform fee than employ engineers to run commerce infrastructure. **Medusa.js usually wins** when Plus still forces workarounds: subscription rules apps cannot express, ERP-driven inventory, unusual B2B approvals, or a strong need to own the code. For a fair comparison, price both over three years: the Plus plan, apps and fees on one side; the build, hosting and an engineering retainer on the other. Check Shopify's current Plus pricing, because plans change.
+
 ## Custom storefront design
 
 Shopify is sometimes dismissed as “template based,” but a custom Shopify theme can be designed from the ground up. Liquid templates, sections, blocks, metafields, and metaobjects allow a skilled team to create a distinctive storefront that remains editable by merchants.
@@ -236,7 +256,7 @@ See the [selected ecommerce portfolio](/portfolio/) or discuss [custom Shopify d
   <p><a href="/services/ecommerce/medusa-js-development/">See our Medusa.js development service →</a></p>
 </aside>
 
-## Migration: what must be agreed before switching
+## Shopify to Medusa.js migration: what to agree before switching
 
 A move in either direction should begin with a sample import, not a promise to reproduce everything automatically. Inventory products, variants, customers, orders, discounts, subscriptions, tax rules, shipping and integrations. Identify fields or workflows that cannot move directly. Passwords, saved payment methods and subscription billing require provider-specific checks; never assume they transfer.
 

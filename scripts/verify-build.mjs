@@ -1034,7 +1034,7 @@ section('V-b  December editorial calendar (15, 22 and 29 Dec)');
 const crmGuidePath = 'blog/business-automation/uae-website-enquiry-crm-automation/';
 check('22 Dec UAE CRM guide is live in Business Automation, with its calendar date and service links', fileContains(`${crmGuidePath}index.html`, '"datePublished":"2026-12-22', '/web-design-company-dubai-uae/', '/services/custom-crm-erp-solutions/', '/services/integrations/', 'illustrative') && fileNotContains(`${crmGuidePath}index.html`, 'Dubai office in'));
 check('UAE CRM guide is linked from the blog, UAE page and sitemap', ['blog/index.html', 'web-design-company-dubai-uae/index.html', 'sitemap-0.xml'].every(path => fileContains(path, crmGuidePath)));
-check('15 Dec Astro 7 refresh keeps its URL, date and service links', fileContains('blog/technology-trends/what-is-astro-7-business-guide/index.html', '"dateModified":"2026-12-15', '/services/web-development/', '/services/headless-cms-development/', 'Astro 7.5'));
+check('27 Dec Astro 7 refresh keeps its URL, date, service links and version table', fileContains('blog/technology-trends/what-is-astro-7-business-guide/index.html', '"dateModified":"2026-12-27', 'What is new in Astro 7?', '22 June 2026', '/services/web-development/', '/services/headless-cms-development/', 'Astro 7.5'));
 const medusaGuide = 'blog/ecommerce/shopify-vs-medusa-js-2026/index.html';
 const medusaModified = readFileSync(join(DIST, medusaGuide), 'utf8').match(/"dateModified":"([^"]+)"/)?.[1] ?? '';
 check('29 Dec Medusa.js refresh has its decision table and links, and never shows a future update date', fileContains(medusaGuide, 'quick decision table', '/services/ecommerce/medusa-js-development/', '/blog/ecommerce/medusa-js-implementation-running-costs/', 'https://healthygenie.in/') && medusaModified !== '' && new Date(medusaModified).getTime() <= Date.now(), medusaModified);
@@ -1077,6 +1077,9 @@ check('Medusa.js page shows Healthy Genie and Puritas work and an ERP integratio
   'Medusa.js work we have delivered', 'What the business needed', 'Puritas', 'https://puritas.in/', 'Razorpay and PhonePe payment integrations', 'Your ERP owns inventory', 'none is included by default')
   && ['blog/ecommerce/shopify-vs-medusa-js-2026/index.html', 'blog/ecommerce/medusa-js-implementation-running-costs/index.html'].every((page) => fileContains(page, 'See our Medusa.js development service'))
   && fileContains('portfolio/index.html', '/services/ecommerce/medusa-js-development/#work'));
+// 27 Dec 2026: "medusa js vs shopify plus" impressions doubled; the comparison gets its own Shopify Plus section.
+check('Medusa vs Shopify guide answers the Shopify Plus and migration searches', fileContains('blog/ecommerce/shopify-vs-medusa-js-2026/index.html',
+  'id="medusajs-vs-shopify-plus">Medusa.js vs Shopify Plus</h2>', 'Shopify to Medusa.js migration', 'current Plus pricing'));
 // 27 Dec 2026 (owner): Nagpur page slipped from ~30 to ~48 in Google; six live Nagpur projects, buying FAQs and
 // descriptive links from the homepage hero, Pune and Raipur. No package prices on location pages.
 check('Nagpur page shows six live Nagpur projects and buying FAQs; descriptive links point to it', fileContains('web-design-company-nagpur/index.html',
