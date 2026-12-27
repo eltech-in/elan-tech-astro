@@ -36,6 +36,10 @@ const faqs = [
     answer: `An accessibility quick check costs ${usd(AP.quickCheck.USD)}. A full WCAG 2.2 AA audit and remediation plan starts at ${usd(AP.audit.USD)} for up to about 10 page templates and 2 to 3 journeys; it identifies and prioritises the fixes, and implementing them is quoted separately. Larger sites are quoted to scope. Code-level remediation is quoted after the audit and is typically ${usd(AP.remediationFrom.USD)} to ${usd(AP.remediationTo.USD)} for a small website or Shopify store. Prices are also shown in your local currency. These services are offered to US and other international organisations.`,
   },
   {
+    question: 'How do I choose an ADA website remediation company?',
+    answer: 'Ask whether they test manually with a keyboard and screen readers as well as running a scanner, whether they fix the source code rather than installing an overlay, whether they retest and give you a written record, and whether they can show sample findings. Be wary of guarantees of compliance or legal protection. Agree the scope and price in writing before work starts.',
+  },
+  {
     question: 'Is an automated accessibility scan or overlay enough?',
     answer: 'No. Automated tools find only some problems, and an overlay cannot establish WCAG conformance by itself. Manual keyboard testing, screen-reader review and task-based testing find issues with menus, forms, focus order, errors and checkout, and most barriers must be fixed in the content, design and code.',
   },
@@ -115,6 +119,33 @@ const ownAudit = [
   { barrier: 'Footer links were 18 px tall', wcag: '2.5.8 Target Size (AA)', who: 'People tapping on a phone or with limited hand control', fix: 'Every footer link is now a 24 px target, with the same layout', found: '46 links' },
 ];
 const ownAuditPassed = ['A skip link is the first Tab stop', 'Every focused control shows an outline', 'One H1 on every page', 'Page language set', 'No sideways scrolling on a phone'];
+// How we test, quick check vs audit, choosing a provider (27 Dec 2026): answers the "remediation providers /
+// companies / consultants" searches this page appears for at positions 36-88.
+const testMethods = [
+  { method: 'Automated scan', finds: 'Missing labels and alt text, low contrast, invalid ARIA, link names that do not match their visible text', misses: 'Whether alt text is meaningful, whether the focus order makes sense, whether a customer can finish a task' },
+  { method: 'Keyboard testing', finds: 'Keyboard traps, invisible focus, controls that cannot be reached, scrolling areas that ignore the keyboard', misses: 'What a screen reader announces' },
+  { method: 'Screen reader testing (NVDA, VoiceOver)', finds: 'Unclear or missing names, errors and updates that are never announced, confusing reading order', misses: 'Visual problems such as contrast or text that overlaps when zoomed' },
+  { method: 'Zoom, reflow and mobile checks', finds: 'Content lost or overlapping at 200% and 400% zoom, sideways scrolling, tap targets that are too small', misses: 'Problems in the code that do not change how the page looks' },
+  { method: 'Task-based journey testing', finds: 'Whether someone can actually search, choose options, check out, register or send a form from start to finish', misses: 'Pages outside the journeys tested, which is why scope is agreed first' },
+];
+const checkVsAudit = [
+  ['Pages covered', 'The homepage and one key journey', 'Up to about 10 templates and 2 to 3 journeys'],
+  ['Automated WCAG 2.2 AA scan', 'Yes', 'Yes'],
+  ['Keyboard and contrast checks', 'Yes, on that page and journey', 'Yes, on every template and journey in scope'],
+  ['Screen reader testing', 'A spot check', 'Full testing of the journeys in scope'],
+  ['Findings', 'A short PDF of priority findings', 'Every barrier mapped to its WCAG criterion, page and journey, ranked by impact'],
+  ['Remediation plan', 'The fixes to make first', 'A prioritised plan, grouped by shared components'],
+  ['Fixes and retesting', 'Not included', 'Quoted separately after the audit'],
+  ['Documents, PDFs and ACR / VPAT', 'Not included', 'Quoted separately'],
+];
+const providerQuestions = [
+  ['Do you test by hand, or only run a scanner?', 'Both. Automated tools find only part of the problem, so we add keyboard, screen-reader and journey testing.'],
+  ['Do you fix the source code, or install an overlay?', 'We fix templates, components, styles and content at the source. We do not sell overlays.'],
+  ['Can I see what your findings look like?', 'Yes. This page shows our own site’s audit and a worked example of one finding, from barrier to retest.'],
+  ['Will you retest and give me a record?', 'Yes. Retesting records what passed, what remains and any known limitations.'],
+  ['Do you guarantee compliance or protection from lawsuits?', 'No, and be wary of anyone who does. Audits and fixes improve access; legal questions are for your counsel.'],
+  ['Who does the work, and how is the price set?', 'Our own team in Nagpur, India, working remotely. Scope and price are agreed in writing before testing starts.'],
+];
 const options = [
   { service: 'Accessibility quick check', best: 'A limited review: automated scan plus manual checks of the homepage and one journey', from: AP.quickCheck },
   { service: 'WCAG 2.2 AA audit and remediation plan', best: 'Finds and prioritises the fixes for up to about 10 templates and 2 to 3 journeys; fixes quoted separately', from: AP.audit, prefix: 'from' },
@@ -223,6 +254,31 @@ const options = [
       <p class="mt-5 text-xs leading-relaxed text-[var(--text-muted)]">Not covered by this review: a full screen-reader pass with NVDA and VoiceOver, every page of the site, and form error handling. A paid audit covers these for the journeys you choose. An audit and fixes improve access; they are not a guarantee of legal compliance.</p>
     </section>
 
+    <section id="how-we-test" class="scroll-mt-28" aria-labelledby="test-title">
+      <h2 id="test-title" class="font-heading text-2xl font-bold text-[var(--text)] sm:text-3xl">How we test: automated and manual</h2>
+      <p class="mt-2 max-w-3xl text-[var(--text-dim)]">No single method finds every barrier. A scanner is fast but sees only part of the problem, so each audit combines the methods below. On our own site, the scanner found the link-name and contrast problems; the keyboard test confirmed the skip link and focus outlines worked.</p>
+      <div class="mt-6 overflow-x-auto rounded-xl border border-[var(--border)]" role="region" aria-labelledby="test-title" tabindex="0">
+        <table class="w-full min-w-[40rem] text-left text-sm">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-xs uppercase tracking-[0.12em] text-[var(--text-muted)]">
+              <th scope="col" class="p-3 font-bold">Method</th>
+              <th scope="col" class="p-3 font-bold">Finds well</th>
+              <th scope="col" class="p-3 font-bold">Misses</th>
+            </tr>
+          </thead>
+          <tbody>
+            {testMethods.map((m) => (
+              <tr class="border-b border-[var(--border)] align-top last:border-0">
+                <th scope="row" class="p-3 font-semibold text-[var(--text)]">{m.method}</th>
+                <td class="p-3 text-[var(--text-dim)]">{m.finds}</td>
+                <td class="p-3 text-[var(--text-dim)]">{m.misses}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section aria-labelledby="paths-title">
       <h2 id="paths-title" class="font-heading text-2xl font-bold text-[var(--text)] sm:text-3xl">Three ways to start</h2>
       <div class="mt-6 grid gap-5 lg:grid-cols-3">
@@ -244,6 +300,31 @@ const options = [
           <p class="mt-2 text-sm leading-relaxed text-[var(--text-dim)]">Tests up to about 10 templates and 2 to 3 journeys, then identifies and prioritises the fixes. Implementing them is quoted separately; larger sites are quoted to scope.</p>
           <a href="#options-title" class="mt-auto pt-4 text-sm font-semibold text-[var(--text)] underline underline-offset-4">See all prices →</a>
         </div>
+      </div>
+    </section>
+
+    <section id="check-vs-audit" class="scroll-mt-28" aria-labelledby="cmp-title">
+      <h2 id="cmp-title" class="font-heading text-2xl font-bold text-[var(--text)] sm:text-3xl">Quick check or full audit: what each includes</h2>
+      <p class="mt-2 max-w-3xl text-[var(--text-dim)]">The quick check is a first look, not an audit. Use it to decide whether, and how much, to invest; its fee is credited if you go on to the audit.</p>
+      <div class="mt-6 overflow-x-auto rounded-xl border border-[var(--border)]" role="region" aria-labelledby="cmp-title" tabindex="0">
+        <table class="w-full min-w-[36rem] text-left text-sm">
+          <thead>
+            <tr class="border-b border-[var(--border)] text-xs uppercase tracking-[0.12em] text-[var(--text-muted)]">
+              <th scope="col" class="p-3 font-bold"><span class="sr-only">What is included</span></th>
+              <th scope="col" class="p-3 font-bold">Quick check · <LocalPrice prices={AP.quickCheck} /></th>
+              <th scope="col" class="p-3 font-bold">WCAG 2.2 AA audit · from <LocalPrice prices={AP.audit} /></th>
+            </tr>
+          </thead>
+          <tbody>
+            {checkVsAudit.map(([row, quick, audit]) => (
+              <tr class="border-b border-[var(--border)] align-top last:border-0">
+                <th scope="row" class="p-3 font-semibold text-[var(--text)]">{row}</th>
+                <td class="p-3 text-[var(--text-dim)]">{quick}</td>
+                <td class="p-3 text-[var(--text-dim)]">{audit}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </section>
 
@@ -276,6 +357,20 @@ const options = [
         <p class="mt-3 text-sm leading-relaxed text-[var(--text-dim)]"><strong class="block text-[var(--text)]">United States:</strong> the ADA covers state and local governments (Title II) and businesses open to the public (Title III). The DOJ Title II web rule names WCAG 2.1 Level AA for covered public entities; private-sector obligations depend on the circumstances.</p>
         <p class="mt-3 text-sm leading-relaxed text-[var(--text-dim)]"><strong class="block text-[var(--text)]">Canada:</strong> organisations may need to consider the Accessible Canada Act, provincial rules such as Ontario's AODA, contracts and sector requirements. We confirm the applicable standard before testing.</p>
       </div>
+    </section>
+
+    <section id="choosing-a-provider" class="tilt-card tilt-card--lg scroll-mt-28 p-6 sm:p-8" style="--card-color: var(--ac-indigo);" aria-labelledby="provider-title">
+      <p class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--ac-indigo)]">Comparing remediation providers</p>
+      <h2 id="provider-title" class="mt-2 font-heading text-2xl font-bold text-[var(--text)] sm:text-3xl">Six questions to ask any ADA remediation company</h2>
+      <p class="mt-2 max-w-3xl text-sm text-[var(--text-dim)]">Ask these of every provider you speak to, including us. Our answers are below each question.</p>
+      <dl class="mt-6 grid gap-5 md:grid-cols-2">
+        {providerQuestions.map(([q, a]) => (
+          <div>
+            <dt class="font-semibold text-[var(--text)]">{q}</dt>
+            <dd class="mt-1.5 text-sm leading-relaxed text-[var(--text-dim)]">{a}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
 
     <section aria-labelledby="options-title">

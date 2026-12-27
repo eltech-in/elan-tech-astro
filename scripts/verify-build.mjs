@@ -1077,6 +1077,9 @@ check('Medusa.js page shows Healthy Genie and Puritas work and an ERP integratio
   'Medusa.js work we have delivered', 'What the business needed', 'Puritas', 'https://puritas.in/', 'Razorpay and PhonePe payment integrations', 'Your ERP owns inventory', 'none is included by default')
   && ['blog/ecommerce/shopify-vs-medusa-js-2026/index.html', 'blog/ecommerce/medusa-js-implementation-running-costs/index.html'].every((page) => fileContains(page, 'See our Medusa.js development service'))
   && fileContains('portfolio/index.html', '/services/ecommerce/medusa-js-development/#work'));
+// 27 Dec 2026: ADA page answers provider searches: testing methods, quick check vs audit, questions to ask.
+check('ADA page explains testing methods, quick check vs audit and how to choose a provider', fileContains('services/ada-compliant-web-design/index.html',
+  'id="how-we-test"', 'Screen reader testing (NVDA, VoiceOver)', 'id="check-vs-audit"', 'A spot check', 'id="choosing-a-provider"', 'How do I choose an ADA website remediation company?'));
 // 27 Dec 2026: "medusa js vs shopify plus" impressions doubled; the comparison gets its own Shopify Plus section.
 check('Medusa vs Shopify guide answers the Shopify Plus and migration searches', fileContains('blog/ecommerce/shopify-vs-medusa-js-2026/index.html',
   'id="medusajs-vs-shopify-plus">Medusa.js vs Shopify Plus</h2>', 'Shopify to Medusa.js migration', 'current Plus pricing'));
