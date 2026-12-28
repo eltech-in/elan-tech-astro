@@ -57,7 +57,7 @@ const tick = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" vie
         const lead = i === 0;
         return (
           <li class={lead ? 'is-lead' : ''}>
-            <article class="service-card relative flex h-full flex-col overflow-hidden rounded-xl border border-[var(--border)] p-5 sm:p-6" style={`--card-color: var(${product.cssVar}); background: linear-gradient(135deg, color-mix(in srgb, var(${product.cssVar}) 10%, var(--bg-card)) 0%, var(--bg-card) 65%);`}>
+            <article aria-label={product.title} class="service-card relative flex h-full flex-col overflow-hidden rounded-xl border border-[var(--border)] p-5 sm:p-6" style={`--card-color: var(${product.cssVar}); background: linear-gradient(135deg, color-mix(in srgb, var(${product.cssVar}) 10%, var(--bg-card)) 0%, var(--bg-card) 65%);`}>
               <span class="service-card__num pointer-events-none absolute right-4 top-3 select-none font-heading font-black leading-none" aria-hidden="true" style={`color: var(${product.cssVar}); font-size: ${lead ? '6rem' : '3.6rem'};`}>{String(i + 1).padStart(2, '0')}</span>
               <span class:list={['service-card__stripe pointer-events-none absolute rotate-[-20deg] opacity-[0.08]', lead ? '-bottom-12 -left-12 h-64 w-64' : '-bottom-8 -left-8 h-36 w-36']} aria-hidden="true" style={`background: var(${product.cssVar});`}></span>
               <div class="relative flex flex-1 flex-col">
@@ -81,7 +81,7 @@ const tick = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" vie
                   <span class="inline-flex items-center gap-1.5" style={`color: var(${product.cssVar});`}>About the {product.title} <span set:html={arrow} /></span>
                   <a href={demoRequestHref(product.slug)} aria-label={`Request a walkthrough of ${product.title}`} class="text-[var(--text)] underline underline-offset-2 hover:text-[var(--accent)]">Request a walkthrough</a>
                   {hasPublicDemo(product) && (
-                    <a href={product.demoUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open the public demo of ${product.title}, opens in a new tab`} class="text-[var(--text)] underline underline-offset-2 hover:text-[var(--accent)]">Try the live demo ↗</a>
+                    <a href={product.demoUrl} target="_blank" rel="noopener noreferrer" aria-label={`Try the live demo of ${product.title} (opens in a new tab)`} class="text-[var(--text)] underline underline-offset-2 hover:text-[var(--accent)]">Try the live demo ↗</a>
                   )}
                 </div>
               </div>

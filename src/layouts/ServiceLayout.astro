@@ -296,7 +296,7 @@ const privacyProfile = privacyProfiles[currentPath];
     </div>
 
     <div class="mx-auto max-w-7xl px-4 pb-12 pt-4 sm:px-6 lg:px-8 lg:pb-16">
-      <main class="service-bento-flow" data-service={activeTheme.label}>
+      <div class="service-bento-flow" data-service={activeTheme.label}>
         <slot />
         {privacyProfile && (
           <details class="service-privacy tilt-card" style={`--card-color: var(${activeTheme.cssVar});`}>
@@ -330,11 +330,13 @@ const privacyProfile = privacyProfiles[currentPath];
             ))}
           </ul>
         </nav>
-      </main>
+      </div>
     </div>
   </div>
 
-  <div class="border-t border-[var(--border)] bg-[var(--bg-card)]"><BookingAdvance /></div>
+  {currentPath !== '/services/ada-compliant-web-design/white-label-accessibility-services/' && (
+    <div class="border-t border-[var(--border)] bg-[var(--bg-card)]"><BookingAdvance /></div>
+  )}
 
   <LocationsCloud
     intro="We deliver this service for businesses across India and internationally - from our Nagpur HQ to clients in the USA, UAE, Canada, Australia and beyond."

@@ -9,7 +9,7 @@ const { posts, categories, counts, current } = Astro.props;
 const longer = [...posts].sort((a, b) => (b.data.readTime ?? 0) - (a.data.readTime ?? 0)).slice(0, 4);
 const isAccessibility = current === 'accessibility';
 ---
-<aside class="blog-sidebar hidden h-full flex-col gap-5 lg:flex" aria-label="More from the blog">
+<section class="blog-sidebar hidden h-full flex-col gap-5 lg:flex" aria-label="More from the blog">
   <section class="tilt-card p-5" style="--card-color: var(--ac-violet);" aria-labelledby="sb-longer">
     <h2 id="sb-longer" class="font-heading text-base font-bold text-[var(--text)]">Longer Reads</h2>
     <ol class="mt-4 space-y-3.5" role="list">
@@ -49,4 +49,4 @@ const isAccessibility = current === 'accessibility';
     <a href={isAccessibility ? '/services/ada-compliant-web-design/' : '/website-audit/'} class="mt-4 inline-flex min-h-10 items-center rounded-lg bg-[var(--accent)] px-4 py-2 text-sm font-semibold text-white transition hover:brightness-110">{isAccessibility ? 'View Audit & Remediation' : 'Book an Audit'} →</a>
   </section>
   </div>
-</aside>
+</section>

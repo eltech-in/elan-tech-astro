@@ -6,7 +6,7 @@
 // Needs full git history: the deploy workflow checks out with fetch-depth 0. A page whose source
 // can't be found fails the build rather than getting a made-up date.
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 
 const root = process.cwd();
@@ -73,7 +73,8 @@ function dataImports(file) {
   return files;
 }
 
-const fileDate = (file) => newest([lastCommit(file), ...dataImports(file).map(lastCommit)]);
+// Before a new route's first commit, use its actual edit time for local release builds.
+const fileDate = (file) => newest([lastCommit(file) ?? statSync(file).mtime, ...dataImports(file).map(lastCommit)]);
 
 function lastmodFor(path) {
   const parts = path.split('/').filter(Boolean);

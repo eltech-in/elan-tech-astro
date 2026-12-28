@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+import healthy from '../../../assets/portfolio/healthy-genie.avif';
+import puritas from '../../../assets/portfolio/puritas.avif';
 import ServiceLayout from '../../../layouts/ServiceLayout.astro';
 import ServicePage from '../../../components/service/ServicePage.astro';
 import { serviceSchema, faqSchema, breadcrumbSchema } from '../../../utils/schema';
@@ -20,6 +23,14 @@ const breadcrumbs = [
 
 const faqs = [
   {
+    question: 'Can you take over an existing Medusa.js store?',
+    answer: 'Yes. We review the codebase, custom modules, deployment and outstanding issues before proposing a handover. We agree which fixes come first, who approves releases and what dedicated support covers.',
+  },
+  {
+    question: 'Can our agency keep its frontend team and CMS?',
+    answer: 'Yes. We can deliver the Medusa backend white-label under NDA and agree API contracts with your frontend developers. We can connect Contentful, Strapi, Payload CMS or Directus for editorial content while Medusa manages products, pricing and orders.',
+  },
+  {
     question: 'What does a Medusa.js development agency do?',
     answer: 'A Medusa.js agency designs and builds custom commerce on Medusa: the storefront, custom modules and workflows, payment and shipping providers, integrations with ERP, PIM or warehouse systems, data migration, and the hosting and support model after launch. We do all of these, from discovery to ongoing engineering.',
   },
@@ -37,11 +48,11 @@ const faqs = [
   },
   {
     question: 'Medusa.js vs Shopify: when does Medusa make more sense?',
-    answer: 'Shopify is usually better when a hosted platform covers your needs and you want the fastest setup with the least operational responsibility. Medusa makes more sense when custom workflows, B2B or subscription logic, owned code and data, or deep integrations are central to the business, and you have a team or partner to operate the application.',
+    answer: 'Shopify is usually better when a hosted platform covers your needs and you want the fastest setup with the least operational responsibility. Medusa makes more sense when custom workflows, B2B or subscription logic, control over deployment, or deep integrations are central to the business, and you have a team or partner to operate the application.',
   },
   {
     question: 'Can you migrate a Shopify or WooCommerce store to Medusa.js?',
-    answer: 'Yes. Migration covers products, variants, customers, orders, URL redirects and integrations, planned in stages to protect search visibility. We also say plainly when staying on Shopify is the better choice.',
+    answer: 'We map products, variants, customers and order history, then test an import and reconcile counts. Passwords and saved payment methods may not transfer. We check provider restrictions and plan resets or renewed payment authorisation where needed. Before switching, we map old URLs to new pages, test 301 redirects and agree a rollback plan.',
   },
   {
     question: 'Can Medusa.js connect to ERP, PIM or warehouse systems?',
@@ -66,7 +77,7 @@ const faqs = [
 const work = [
   {
     label: 'Medusa.js meal commerce · Launched',
-    name: 'Healthy Genie',
+    name: 'Healthy Genie', id: 'healthy-genie', image: healthy, alt: 'Healthy Genie meal storefront with a selection of prepared meals',
     color: '--svc-medusa',
     needed: 'A meal-commerce website in Pune for meals, snacks and subscription plans, with food preferences and corporate meal enquiries.',
     built: ['Custom storefront design', 'Medusa.js commerce backend with a Next.js storefront', 'Meal plans and subscriptions', 'Customer accounts and cart', 'Corporate and party order enquiries'],
@@ -75,7 +86,7 @@ const work = [
   },
   {
     label: 'Medusa.js subscriptions · Indian payments',
-    name: 'Puritas',
+    name: 'Puritas', id: 'puritas', image: puritas, alt: 'Puritas storefront featuring its natural extracts range',
     color: '--ac-emerald',
     needed: 'Recurring orders paid through Indian payment gateways, with its own shipping workflow.',
     built: ['Custom Medusa.js subscription module', 'Razorpay and PhonePe payment integrations', 'Shipping modules for fulfilment'],
@@ -109,7 +120,7 @@ const schemas = [
   title={title}
   description={description}
   canonical="/services/ecommerce/medusa-js-development/"
-  ogImage="/images/ecommerce-og-2026.png"
+  ogImage="/images/medusa-projects.jpg"
   breadcrumbs={breadcrumbs}
   schema={schemas}
 >
@@ -117,20 +128,20 @@ const schemas = [
     accentVar="--svc-medusa"
     eyebrow="Medusa.js development agency · remote implementation partner"
     heading="Medusa.js Development Agency and Implementation Partner"
-    intro="We design, build and run custom Medusa.js commerce: modules, subscriptions, payments, ERP and PIM integrations, and migrations from Shopify or WooCommerce. Available directly to merchants or white-label for agencies in the UK, Europe, the US and India."
+    intro="When a standard checkout cannot handle trade pricing, repeat orders or warehouse rules, we build those workflows into Medusa.js. We develop new stores, take over existing projects and provide dedicated development support for merchants and agencies."
     highlights={['Healthy Genie and Puritas built on Medusa.js', 'Custom modules, workflows and subscriptions', 'Razorpay, PhonePe and shipping modules', 'Shopify and WooCommerce to Medusa migration', 'ERP, PIM and warehouse integrations', 'White-label for agencies, NDA available']}
     primaryCta={{ label: 'Discuss my Medusa project', href: '/schedule-consultation/' }}
     secondaryCta={{ label: 'Explore live implementations', href: '#work' }}
     offersTitle="Medusa.js development services"
-    offersIntro="Medusa gives us core commerce plus a framework for extending it, so essential business logic does not end up in brittle workarounds."
+    offersIntro="Start with the order your team still handles manually. We trace it from checkout to dispatch and identify which steps need custom development."
     offers={[
       { title: 'Architecture and consulting', text: 'Domain model, modules, workflows, infrastructure, security and a staged delivery plan.' },
       { title: 'Custom storefronts', text: 'Accessible, fast customer experiences connected through the Medusa Store API.' },
       { title: 'Custom modules and workflows', text: 'Business-specific data models, validation, events, automations and recoverable processes.' },
-      { title: 'Payments and subscriptions', text: 'Gateway modules, webhooks, subscription state, retries, refunds and recurring orders.' },
+      { title: 'Payments and subscriptions', text: 'Check payment status before releasing a repeat order to the warehouse and let customers retry failed payments.' },
       { title: 'Fulfilment and shipping', text: 'Serviceability, rates, shipments, carrier connections, tracking and exceptions.' },
-      { title: 'B2B and marketplaces', text: 'Company accounts, buyer permissions, quotes, account pricing, vendors and commissions.' },
-      { title: 'ERP, PIM and WMS integration', text: 'Inventory, product data, CRM, accounting, warehouse and customer-service systems.' },
+      { title: 'B2B and marketplaces', text: 'Let trade buyers request a quote, see account prices and route orders to a manager for approval.' },
+      { title: 'ERP, PIM and WMS integration', text: 'When ERPNext manages stock, sync availability to the store and flag failed updates for reconciliation.' },
       { title: 'Migration', text: 'Products, customers, orders and URL redirects moved from Shopify or WooCommerce in stages.' },
       { title: 'Hosting and ongoing engineering', text: 'Medusa Cloud or your own cloud, monitoring, backups, releases and a support model.' },
     ]}
@@ -141,7 +152,7 @@ const schemas = [
       { title: 'Build and validate', text: 'Incremental delivery with real gateway and fulfilment scenarios and your testing.' },
       { title: 'Launch and operate', text: 'Migration, monitoring, backups, documentation and ongoing engineering.' },
     ]}
-    fit={['Your products, pricing, subscriptions or fulfilment do not fit a standard platform.', 'Custom workflows and integrations are part of your competitive advantage.', 'You want owned code, data, deployment and platform evolution.', 'B2B, marketplace, multi-region or multi-channel logic needs a tailored model.', 'You have a team or partner able to operate a custom application.']}
+    fit={['Your products, pricing, subscriptions or fulfilment do not fit a standard platform.', 'Custom workflows and integrations are part of your competitive advantage.', 'You need control over deployment and a documented handover plan.', 'B2B, marketplace, multi-region or multi-channel logic needs a tailored model.', 'You have a team or partner able to operate a custom application.']}
     guides={[
       { label: 'Comparison', title: 'Shopify vs Medusa.js in 2026', href: '/blog/ecommerce/shopify-vs-medusa-js-2026/' },
       { label: 'Costs', title: 'Medusa.js implementation and running costs: a buyer’s guide', href: '/blog/ecommerce/medusa-js-implementation-running-costs/' },
@@ -151,14 +162,23 @@ const schemas = [
     faqs={faqs}
     cta={{ title: 'Planning a Medusa.js implementation?', text: 'Tell us about your existing platform, catalogue, integrations and business requirements. We will help you evaluate the right approach, say honestly whether Medusa, Shopify or another platform fits, and quote the scope in writing.', label: 'Discuss my Medusa project' }}
   >
+    <div slot="heroMedia" class="service-hero-aside grid gap-3">
+      {work.map(w => (
+        <a href={`#${w.id}`} class="block rounded-xl focus-visible:outline-2">
+          <Image src={w.image} format="avif" widths={[480, 800, 1280]} sizes="(min-width: 768px) 45vw, 94vw" alt="" loading="eager" class="w-full rounded-xl" />
+          <span class="mt-1 block text-sm font-semibold text-[var(--text)]">{w.name}: see what we built →</span>
+        </a>
+      ))}
+    </div>
     <section slot="lead" id="work" class="scroll-mt-28" aria-labelledby="work-title">
       <h2 id="work-title" class="font-heading text-2xl font-bold text-[var(--text)] sm:text-3xl">Medusa.js work we have delivered</h2>
-      <p class="mt-2 max-w-3xl text-[var(--text-dim)]">What each business needed and what we built. No sales uplift or performance score is claimed here. <a href="/portfolio/#featured-work" class="font-semibold text-[var(--text)] underline underline-offset-4">See our featured portfolio work</a>.</p>
+      <p class="mt-2 max-w-3xl text-[var(--text-dim)]">Compare how a meal delivery business handles food preferences with how a supplements store manages recurring payments. <a href="/portfolio/#featured-work" class="font-semibold text-[var(--text)] underline underline-offset-4">See our featured portfolio work</a>.</p>
       <div class="mt-6 grid gap-6 lg:grid-cols-2">
         {work.map((w) => (
-          <article class="tilt-card tilt-card--lg flex flex-col p-6 sm:p-8" style={`--card-color: var(${w.color});`}>
+          <article aria-labelledby={w.id} class="tilt-card tilt-card--lg flex flex-col p-6 sm:p-8" style={`--card-color: var(${w.color});`}>
             <p class="text-xs font-bold uppercase tracking-[0.16em]" style={`color: var(${w.color});`}>{w.label}</p>
-            <h3 class="mt-2 font-heading text-2xl font-bold text-[var(--text)]">{w.name}</h3>
+            <h3 id={w.id} class="scroll-mt-32 mt-2 font-heading text-2xl font-bold text-[var(--text)]">{w.name}</h3>
+            <Image src={w.image} format="avif" widths={[480, 800, 1280]} sizes="(min-width: 768px) 45vw, 94vw" alt={w.alt} loading="lazy" class="mt-4 w-full rounded-xl" />
             <p class="mt-5 text-xs font-bold uppercase tracking-[0.14em] text-[var(--text-muted)]">What the business needed</p>
             <p class="mt-1.5 leading-relaxed text-[var(--text-dim)]">{w.needed}</p>
             <p class="mt-5 text-xs font-bold uppercase tracking-[0.14em] text-[var(--text-muted)]">What we built</p>
@@ -215,7 +235,8 @@ const schemas = [
 
     <section class="grid gap-4 lg:grid-cols-2" aria-label="Cost, hosting and partnership">
       <div class="tilt-card p-5 sm:p-6" style="--card-color: var(--ac-amber);">
-        <h2 class="font-heading text-lg font-bold text-[var(--text)]">What drives Medusa.js cost and hosting</h2>
+        <h2 class="font-heading text-lg font-bold text-[var(--text)]">What affects your Medusa.js quotation?</h2>
+        <p class="mt-3 text-sm leading-relaxed text-[var(--text-dim)]">Every project is quoted individually. We separate build costs from hosting, third-party licences, maintenance and ongoing support. The signed proposal and payment terms determine source-code access, ownership and licensing rights.</p>
         <ul class="mt-3 grid gap-1.5 text-sm text-[var(--text-dim)] sm:grid-cols-2" role="list">
           {['Custom modules and workflows', 'Payment and shipping providers', 'ERP, PIM or WMS integrations', 'Data migration and redirects', 'Storefront design', 'Medusa Cloud or self-hosting', 'Monitoring, backups, updates', 'Support after launch'].map((item) => <li>• {item}</li>)}
         </ul>
@@ -223,7 +244,7 @@ const schemas = [
       </div>
       <div class="tilt-card p-5 sm:p-6" style="--card-color: var(--ac-indigo);">
         <h2 class="font-heading text-lg font-bold text-[var(--text)]">A Medusa.js partner for agencies and merchants abroad</h2>
-        <p class="mt-2 text-sm leading-relaxed text-[var(--text-dim)]">We work remotely, directly with merchants or white-label behind an agency, under NDA where needed. Scope, code ownership, hosting responsibility and handover are agreed in writing before work starts.</p>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--text-dim)]">From Nagpur, India, we support merchants and agencies across the UK, Europe, the US, Canada and the Gulf. Choose white-label delivery under NDA, an existing-project takeover or dedicated development support. We agree meeting times, release responsibilities and support hours before work begins.</p>
       </div>
     </section>
 
@@ -240,5 +261,6 @@ const schemas = [
         ))}
       </dl>
     </section>
+    <p class="max-w-3xl leading-relaxed text-[var(--text-dim)]">In a headless storefront, the frontend controls what customers hear when the cart changes. We can test screen reader updates, keyboard navigation and subscription changes. <a class="font-semibold text-[var(--text)] underline underline-offset-4" href="/services/ada-compliant-web-design/#ecommerce-accessibility">Review storefront accessibility →</a></p>
   </ServicePage>
 </ServiceLayout>

@@ -9,7 +9,7 @@ interface Props { project: (typeof projects)[number]; }
 const { project } = Astro.props;
 ---
 <li>
-  <article class="archive-card tilt-card group h-full" style={`--card-color: ${project.accent};`}>
+  <article aria-label={project.title} class="archive-card tilt-card group h-full" style={`--card-color: ${project.accent};`}>
     <a data-work={project.liveUrl ? "project_visit" : undefined} href={project.liveUrl} target={project.liveUrl ? '_blank' : undefined} rel={project.liveUrl ? 'noopener noreferrer' : undefined} class="block h-full">
       <div class="relative aspect-[16/10] overflow-hidden bg-white">
         <Image

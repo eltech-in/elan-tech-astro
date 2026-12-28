@@ -109,7 +109,7 @@ const { compact = false } = Astro.props;
 
 {compact ? (
   <div class="mx-auto mb-5 mt-10 max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-    <p id="tech-stack-heading" class="text-xs font-bold uppercase tracking-[0.3em] text-[var(--text-muted)]">Built with modern tools and frameworks</p>
+    <h2 id="tech-stack-heading" class="text-xs font-bold uppercase tracking-[0.3em] text-[var(--text-muted)]">Built with modern tools and frameworks</h2>
   </div>
 ) : null}
 <section aria-labelledby="tech-stack-heading" class:list={['relative overflow-hidden bg-[var(--bg)]', compact ? 'pb-2' : 'py-12 md:py-20 border-b border-[var(--border)]']}>
@@ -131,7 +131,7 @@ const { compact = false } = Astro.props;
   <WorkRail label="technologies" reverse>
       {techs.map((tech) => (
         <a data-work="technology_click" href={links[tech.name] ?? "/technologies/"} class="mx-4 md:mx-6 shrink-0 flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] px-5 py-3 opacity-90 hover:opacity-100 hover:border-[var(--accent)]/30 transition-all duration-300">
-          <div class="h-8 w-8 md:h-10 md:w-10 shrink-0" set:html={tech.svg} />
+          <div aria-hidden="true" class="h-8 w-8 md:h-10 md:w-10 shrink-0" set:html={tech.svg} />
           <span class="text-sm md:text-base font-medium text-[var(--text-dim)] whitespace-nowrap">
             {tech.name}
           </span>

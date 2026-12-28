@@ -38,6 +38,12 @@ const TIMELINES = [
 // instead of leaving the visitor on an unrelated step-1 selection.
 const SERVICE_PARAM_MAP: Record<string, string> = {
   'ada-emergency': 'ADA & WCAG Compliance',
+  'shopify-audit': 'Shopify accessibility audit',
+  'shopify-remediation': 'Shopify accessibility remediation',
+  'white-label-audit': 'White-label accessibility audit',
+  'agency-partnership': 'Accessibility agency partnership',
+  'dedicated-accessibility': 'Dedicated accessibility development',
+  'accessibility-monitoring': 'Accessibility monitoring',
 };
 
 const inputClass =
@@ -61,11 +67,12 @@ export default function GetQuoteForm() {
   // Pre-fill from ?service=<key> so links like /get-quote/?service=ada-emergency
   // land the visitor on the right project type instead of an inert query param.
   useEffect(() => {
-    const service = new URLSearchParams(window.location.search).get('service');
-    const mapped = service ? SERVICE_PARAM_MAP[service] : undefined;
+    const service = new URLSearchParams(window.location.hash.slice(1)).get('service')
+      ?? new URLSearchParams(window.location.search).get('service');
+    const mapped = service && Object.hasOwn(SERVICE_PARAM_MAP, service) ? SERVICE_PARAM_MAP[service] : undefined;
     if (mapped) {
       setProjectType(mapped);
-      setUrgent(true);
+      setUrgent(service === 'ada-emergency');
       setStep(2);
     }
   }, []);
@@ -124,7 +131,7 @@ export default function GetQuoteForm() {
         ...contact,
         ...project,
       });
-      redirectToThankYou('get-quote', PROJECT_TYPES.find(s => s === projectType));
+      redirectToThankYou('get-quote', PROJECT_TYPES.find(s => s === projectType) ?? 'ADA & WCAG Compliance');
     } catch {
       setStatus('error');
       setErrorMsg('Something went wrong. Please try again or contact us directly.');
@@ -154,7 +161,7 @@ export default function GetQuoteForm() {
   }
 
   const StepIndicator = () => (
-    <div className="flex items-center justify-center gap-2 mb-6" aria-label={`Step ${step} of 4`}>
+    <div className="flex items-center justify-center gap-2 mb-6" role="group" aria-label={`Step ${step} of 4`}>
       {[1, 2, 3, 4].map((n) => (
         <div key={n} className="flex items-center gap-1">
           <div
@@ -195,6 +202,12 @@ export default function GetQuoteForm() {
           Flagged as Emergency ADA - we triage these first.
         </div>
       )}
+      {step > 1 && !urgent && !PROJECT_TYPES.includes(projectType) && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--border)] p-3 text-sm">
+          <span>Service: {projectType}</span>
+          <button type="button" className="min-h-11 underline" onClick={() => { setProjectType(''); setStep(1); }}>Change service</button>
+        </div>
+      )}
       <StepIndicator />
 
       {step === 1 && (
@@ -205,7 +218,7 @@ export default function GetQuoteForm() {
               <button
                 key={type}
                 type="button"
-                onClick={() => setProjectType(type)}
+                onClick={() => { setUrgent(false); setProjectType(type); }}
                 aria-pressed={projectType === type}
                 className={`rounded-lg border p-3 text-sm font-medium text-center transition-all ${
                   projectType === type

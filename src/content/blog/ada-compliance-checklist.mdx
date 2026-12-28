@@ -99,7 +99,7 @@ faq:
     answer: "Include emails, PDFs, mobile apps, and other digital content when they are part of the evaluated service or applicable obligation. Each format requires appropriate testing in addition to relevant WCAG criteria."
 ---
 
-<aside class="tldr" data-speakable>
+<aside class="tldr" data-speakable aria-label="Quick answer">
   <strong>Quick answer:</strong> This 30-point checklist covers common WCAG Level AA barriers across content, keyboard access, focus, forms, contrast, media, mobile behaviour, testing, and documentation. Use it for a first review, then run manual keyboard, screen-reader, zoom, and task testing before making a conformance claim.
 </aside>
 
@@ -117,10 +117,10 @@ Print this page or use your browser's **Save as PDF** function to keep it offlin
 
 | # | Check | Tool | Time to fix |
 |---|---|---|---|
-| 1 | Every meaningful image has descriptive alt text | axe DevTools, WAVE | 1–2 hr |
+| 1 | Every meaningful image has descriptive alt text | WAVE, IBM Equal Access | 1–2 hr |
 | 2 | Body text contrast is at least 4.5:1 against background | WebAIM Contrast Checker | 30 min |
-| 3 | Every form field has a `<label>` element programmatically tied via `for/id` | View source / axe | 1 hr |
-| 4 | All links and buttons have visible text or `aria-label` (no empty icon-only ones) | axe DevTools | 1 hr |
+| 3 | Every form field has a `<label>` element programmatically tied via `for/id` | View source / IBM Equal Access | 1 hr |
+| 4 | All links and buttons have visible text or `aria-label` (no empty icon-only ones) | WAVE, IBM Equal Access | 1 hr |
 | 5 | `<html lang="en">` (or your primary language) is set on every page | View source | 5 min |
 | 6 | Visible `:focus` outline on every interactive element when keyboarding through the page | Tab through the page | 30 min |
 
@@ -247,8 +247,8 @@ The written scope should name the evaluated surface, testing methods, deliverabl
 
 No automated tool is a complete solution - they catch 30–40% of issues. Combine these with manual keyboard testing and at least one screen reader before you ship.
 
-- **axe DevTools** - browser extension for automated WCAG testing. The de facto standard for engineers.
-- **WAVE** - visual accessibility evaluation tool from WebAIM. Great for non-developers.
+- **WAVE** - free visual accessibility evaluation tool from WebAIM, as a website and browser extension. Great for non-developers.
+- **IBM Equal Access Accessibility Checker** - free, open-source browser extension that checks WCAG and explains each issue. We use it in our own testing.
 - **Lighthouse** - built into Chrome DevTools, includes an accessibility audit.
 - **Pa11y** - command-line tool for accessibility testing in CI/CD pipelines.
 - **WebAIM Contrast Checker** - fastest way to verify text/background contrast ratios.
@@ -271,7 +271,7 @@ If you **have** received a demand letter or complaint, send it to qualified lega
 
 For planned work, our [ADA and WCAG accessibility service](/services/ada-compliant-web-design/) covers audit, remediation, retesting, and documentation.
 
-Questions on scope, current DOJ dates, audit methods, and documentation are also answered in the FAQ on our [ADA and WCAG service page](/services/ada-compliant-web-design/#faq).
+See the [accessibility service FAQs](/services/ada-compliant-web-design/#service-faq-title) and [how we test](/services/ada-compliant-web-design/#how-we-test).
 
 ## Accessibility Pays - Beyond Compliance
 

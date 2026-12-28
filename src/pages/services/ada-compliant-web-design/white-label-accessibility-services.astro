@@ -1,0 +1,58 @@
+---
+import ServiceLayout from '../../../layouts/ServiceLayout.astro';
+import ServicePage from '../../../components/service/ServicePage.astro';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../../../utils/schema';
+const path = '/services/ada-compliant-web-design/white-label-accessibility-services/';
+const heading = 'White-Label Accessibility Services for Agencies';
+const description = 'Outsource WCAG audits, accessibility remediation and retesting under your agency brand. Work under NDA on a pilot project or reserve ongoing development support.';
+const quote = '/get-quote/#service=agency-partnership';
+const breadcrumbs = [{name:'Home',href:'/'},{name:'Services',href:'/services/'},{name:'ADA & WCAG',href:'/services/ada-compliant-web-design/'},{name:'Agency partnerships',href:path}];
+const faqs = [
+  ['Will you contact our client?', 'No direct contact without your authorisation. Your project manager controls communication, approvals and the client handover.'],
+  ['Can we use our own reporting format?', 'Yes. Share a blank template and agree branding and authorship requirements. We retain the scope, test conditions and limitations in the report.'],
+  ['Can you implement another consultant’s audit?', 'Yes. We reproduce the issues, flag findings that no longer apply and estimate fixes by shared component. Your consultant can independently verify our work.'],
+  ['Can you support multiple client websites?', 'Yes. We agree separate access, priorities and reporting for each account. Reserved capacity is subject to availability and is not unlimited coverage.'],
+  ['Who owns the corrections?', 'Source-code access, licences, ownership, documentation and handover depend on the signed proposal and payment terms.'],
+  ['Do you guarantee conformance?', 'No. We report results for the agreed journeys and build, including unresolved limitations. Legal assessments remain with qualified counsel.'],
+].map(([question,answer]) => ({question,answer}));
+const schema = [
+  {...serviceSchema(heading,description,path),areaServed:['United States','United Kingdom','Canada','Australia','Europe'],
+    offers:{'@type':'Offer',name:'Agency pilot',priceSpecification:{'@type':'PriceSpecification',minPrice:500,priceCurrency:'USD'}}},
+  faqSchema(faqs),breadcrumbSchema(breadcrumbs.map(({name,href})=>({name,url:href}))),
+];
+---
+<ServiceLayout title="White-Label Accessibility Services for Digital Agencies" {description} canonical={path} {breadcrumbs} {schema} serviceNumber="10C" serviceLabel="Agency accessibility" accentVar="--ac-indigo" ogImage="/images/agency-accessibility.jpg">
+  <ServicePage accentVar="--ac-indigo" eyebrow="Accessibility support under your brand" heading={heading}
+    intro="Your agency keeps the client relationship. Our team in Nagpur works remotely with your project manager to turn WCAG findings into code changes, retest releases and prepare reports in your format."
+    highlights={['NDA before confidential access','No direct client contact without permission','Agency-branded reports','Project or reserved development capacity']}
+    primaryCta={{label:'Discuss an agency partnership',href:quote}}
+    secondaryCta={{label:'Request partner pricing',href:'#partner-options'}}
+    offersTitle="Where do you need extra capacity?"
+    offers={[
+      {title:'Design and branding',text:'Review colour, navigation and focus states before a component becomes part of every page.'},
+      {title:'Digital and SEO agencies',text:'Add a scoped WCAG assessment with findings your account manager can explain to the client.'},
+      {title:'Accessibility consultants',text:'Hand over an existing report for reproduction, implementation and a change log ready for your independent retest.'},
+      {title:'Ecommerce teams',text:'Repair Shopify themes, WooCommerce forms and Medusa.js storefront journeys. Separate vendor issues from code your team controls.'},
+      {title:'Software teams',text:'Test keyboard navigation, dialog focus and validation in React, Next.js, Astro and custom portals.'},
+      {title:'Ongoing releases',text:'Reserve time for regression testing, developer tickets and retests across agreed sites.'},
+    ]}
+    processTitle="How the agency handover works"
+    process={[{title:'Agree confidentiality',text:'Your team sets branding and client contact rules. We agree the NDA and minimum access.'},{title:'Scope a pilot',text:'Choose a task and define the test environment, evidence, acceptance criteria and price.'},{title:'Deliver changes',text:'We work through your designated lead and submit code or tickets for approval.'},{title:'Retest and hand over',text:'We document the build, results and open issues. Your team manages the client release.'}]}
+    fit={['You need technical delivery behind your brand.','Your internal team needs help with a release.','You want independent verification after fixes.']}
+    faqTitle="Agency partnership questions" faqs={faqs}
+    cta={{title:'Start with one client journey',text:'Share the platform, number of templates and release date. Leave out client names, credentials and confidential reports until we agree a secure handover.',label:'Request confidential agency pricing',href:quote}}>
+    <section slot="lead" id="partner-options" class="tilt-card scroll-mt-32 p-6" style="--card-color:var(--ac-indigo)">
+      <h2 class="font-heading text-2xl font-bold">Pilot projects from US$500</h2>
+      <p class="my-3">Choose a limited task, such as reproducing a navigation issue and preparing developer tickets. We agree the exact deliverable before work begins. This is not a full-site audit.</p>
+      <ul class="space-y-3 font-semibold underline underline-offset-4">
+        <li><a href="/get-quote/#service=white-label-audit">Request a white-label audit quote</a></li>
+        <li><a href="/get-quote/#service=agency-partnership">Discuss a pilot or monthly partnership</a></li>
+        <li><a href="/get-quote/#service=dedicated-accessibility">Check dedicated developer availability</a></li>
+      </ul>
+    </section>
+    <section><h2 class="font-heading text-xl font-bold">Inside an agency-ready report</h2>
+      <p class="my-3">Illustrative ticket: a keyboard user opens a product filter and loses focus behind the panel. Record the URL, build, WCAG criterion, user impact and reproduction steps. Specify the expected focus order and attach approved screenshots. After the repair, record the retest result and any remaining app limitations.</p>
+      <p>See <a class="underline" href="/services/ada-compliant-web-design/#own-audit">our own accessibility improvements</a>, <a class="underline" href="/services/ada-compliant-web-design/shopify-accessibility-remediation/">Shopify remediation scope</a> and <a class="underline" href="/nda-confidentiality-policy/">confidentiality policy</a>.</p>
+    </section>
+  </ServicePage>
+</ServiceLayout>

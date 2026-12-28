@@ -92,13 +92,14 @@ const archiveMore = archiveProjects.slice(8);
           </div>
         </div>
 
-        <article class="hero-project group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-slate-950 shadow-xl shadow-black/10">
+        <article aria-label={`Latest launch: ${latestLaunch.title}`} class="hero-project group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-slate-950 shadow-xl shadow-black/10">
           <div class="aspect-video overflow-hidden">
             <Image
               src={getProjectImage(latestLaunch.image)}
               alt={isLogo(latestLaunch) ? `${latestLaunch.title} brand mark` : `Homepage preview of ${latestLaunch.title}`}
-              widths={[640, 960, 1280]}
-              sizes="(max-width: 1023px) 100vw, 56vw"
+              widths={[400, 640, 720, 800, 960, 1280]}
+              sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) calc(100vw - 48px), (max-width: 1279px) calc(55vw - 53px), 650px"
+              fetchpriority="high"
               format="avif"
               loading="eager"
               decoding="async"
@@ -147,7 +148,7 @@ const archiveMore = archiveProjects.slice(8);
         </header>
         <div class="grid gap-5 lg:grid-cols-3">
           {featured.map(({ project, color, image, delivered, service }) => (
-            <article class="tilt-card flex flex-col overflow-hidden" style={`--card-color: var(${color});`}>
+            <article aria-label={project.title} class="tilt-card flex flex-col overflow-hidden" style={`--card-color: var(${color});`}>
               <div class="relative aspect-[16/10] overflow-hidden border-b border-[var(--border)] bg-white">
                 <Image
                   src={getProjectImage(image)}
@@ -187,7 +188,7 @@ const archiveMore = archiveProjects.slice(8);
         </header>
         <div class="pf-grid">
           {recentLaunches.map((project, index) => (
-            <article id={workId(project.image)} class:list={['visual-card tilt-card group', index === 0 && 'is-wide']} style="--card-color: var(--ac-teal);">
+            <article id={workId(project.image)} aria-label={project.title} class:list={['visual-card tilt-card group', index === 0 && 'is-wide']} style="--card-color: var(--ac-teal);">
               <a data-work="project_visit" href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="block h-full">
                 <div class="relative aspect-video overflow-hidden bg-white">
                   <Image
@@ -227,7 +228,7 @@ const archiveMore = archiveProjects.slice(8);
         </header>
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {recentRedesigns.map((project) => (
-            <article class="visual-card tilt-card group" style="--card-color: var(--ac-cyan);">
+            <article aria-label={project.title} class="visual-card tilt-card group" style="--card-color: var(--ac-cyan);">
               <a data-work="project_visit" href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="block h-full">
                 <div class="relative aspect-video overflow-hidden bg-white">
                   <Image
@@ -266,7 +267,7 @@ const archiveMore = archiveProjects.slice(8);
           <a href="/services/ecommerce/" class="pf-count hover:border-[var(--ac-pink)]">Explore eCommerce services →</a>
         </header>
 
-        <div class="mb-4 grid gap-3 sm:grid-cols-3" aria-label="eCommerce technology experience">
+        <div class="mb-4 grid gap-3 sm:grid-cols-3" role="group" aria-label="eCommerce technology experience">
           <a href="/services/ecommerce/#shopify" class="platform-card platform-shopify">
             <span class="platform-name">Shopify</span>
             <span class="platform-detail">Custom themes and storefront UX</span>
@@ -286,7 +287,7 @@ const archiveMore = archiveProjects.slice(8);
 
         <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {commerceFeatures.map(({ project, platform, color, service }) => (
-            <article class="commerce-feature tilt-card tilt-card--bg group flex flex-col overflow-hidden" style={`--card-color: ${color};`}>
+            <article aria-label={project.title} class="commerce-feature tilt-card tilt-card--bg group flex flex-col overflow-hidden" style={`--card-color: ${color};`}>
               <div class="relative aspect-[16/10] overflow-hidden border-b border-[var(--border)] bg-white">
                 <Image
                   src={getProjectImage(project.image)}
@@ -318,7 +319,7 @@ const archiveMore = archiveProjects.slice(8);
 
         <div class="mt-4 grid gap-4 sm:grid-cols-3">
           {wooCommerceProjects.map(project => (
-            <article class="woo-project tilt-card tilt-card--bg group" style="--card-color: #96588a;">
+            <article aria-label={project.title} class="woo-project tilt-card tilt-card--bg group" style="--card-color: #96588a;">
               <a data-work="project_visit" href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="block h-full">
                 <div class="relative aspect-[16/7] overflow-hidden bg-white">
                   <Image
@@ -458,7 +459,7 @@ const archiveMore = archiveProjects.slice(8);
           </details>
         )}
 
-        <article id="long-running-work" class="mt-10 scroll-mt-28 flex flex-col gap-4 rounded-xl border border-[var(--border)] bg-slate-950 p-6 text-white sm:p-8 lg:flex-row lg:items-center lg:justify-between" aria-labelledby="legacy-title">
+        <article id="long-running-work" class="mt-10 scroll-mt-28 flex flex-col gap-4 rounded-xl border border-[var(--border)] bg-[#020617] p-6 text-white sm:p-8 lg:flex-row lg:items-center lg:justify-between" aria-labelledby="legacy-title">
           <div class="max-w-3xl">
             <p class="section-kicker text-cyan-300">Built to remain useful</p>
             <h2 id="legacy-title" class="mt-2 font-heading text-2xl font-black sm:text-3xl">{legacyProject.title}</h2>

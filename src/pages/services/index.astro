@@ -130,7 +130,7 @@ const reasons = [
           const num = String(i + 1).padStart(2, '0');
           return (
             <li class:list={[large ? 'is-large' : 'is-small']}>
-              <article class:list={['service-card group relative flex h-full flex-col overflow-hidden rounded-xl border border-[var(--border)] transition hover:-translate-y-1 hover:shadow-xl', large ? 'p-6 md:p-8' : 'p-5']} style={`background: linear-gradient(135deg, color-mix(in srgb, var(${s.cssVar}) 10%, var(--bg-card)) 0%, var(--bg-card) 65%); --card-color: var(${s.cssVar});`}>
+              <article aria-label={s.title} class:list={['service-card group relative flex h-full flex-col overflow-hidden rounded-xl border border-[var(--border)] transition hover:-translate-y-1 hover:shadow-xl', large ? 'p-6 md:p-8' : 'p-5']} style={`background: linear-gradient(135deg, color-mix(in srgb, var(${s.cssVar}) 10%, var(--bg-card)) 0%, var(--bg-card) 65%); --card-color: var(${s.cssVar});`}>
                 <span aria-hidden="true" class="service-card__num pointer-events-none absolute right-4 top-3 select-none font-heading font-black leading-none" style={`color: var(${s.cssVar}); font-size: ${large ? '6rem' : '3.4rem'};`}>{num}</span>
                 <span aria-hidden="true" class:list={['service-card__stripe pointer-events-none absolute rotate-[-20deg] opacity-[0.08]', large ? '-bottom-12 -left-12 h-64 w-64' : '-bottom-8 -left-8 h-32 w-32']} style={`background: var(${s.cssVar});`}></span>
                 <span class="relative flex h-11 w-11 items-center justify-center rounded-md" style={`background: color-mix(in srgb, var(${s.cssVar}) 16%, transparent); color: var(${s.cssVar});`} aria-hidden="true" set:html={s.icon} />

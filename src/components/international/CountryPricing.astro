@@ -14,6 +14,15 @@ interface Props {
 const { country } = Astro.props;
 const currency = currencyForCountry(country.slug);
 const showAccessibility = currency !== 'INR';
+const localSupport: Record<string, [string, string, string]> = {
+  usa: ['Have an ADA audit report? We can reproduce issues and coordinate fixes with your agency.', 'white-label-accessibility', 'White-label remediation for US agencies'],
+  canada: ['Need findings for procurement? Compare a sample review with a WCAG audit and prioritised report.', 'check-vs-audit', 'Compare Canadian audit options'],
+  australia: ['For Australian stores, we can test product choices, keyboard checkout and payment errors with your team.', 'ecommerce-accessibility', 'Explore ecommerce accessibility testing'],
+  'new-zealand': ['For New Zealand membership portals, we can check sign-in, renewals and form errors against agreed WCAG criteria.', 'how-we-test', 'See how we test member journeys'],
+  'dubai-uae': ['For UAE stores, we can scope English and Arabic checkout testing, including right-to-left navigation and errors, with an Arabic reviewer.', 'ecommerce-accessibility', 'Explore accessible checkout development'],
+  japan: ['For Japanese and English sites, we can scope heading structure and keyboard testing against agreed WCAG or JIS criteria.', 'accessible-web-development', 'Plan accessible frontend development'],
+};
+const support = localSupport[country.slug];
 const place = country.name === 'United States' ? 'the United States' : country.name === 'United Kingdom' ? 'the United Kingdom' : country.name;
 ---
 <section id="pricing" class="scroll-mt-28 border-t border-[var(--border)] py-14 md:py-16" aria-labelledby="country-pricing-title">
@@ -23,6 +32,10 @@ const place = country.name === 'United States' ? 'the United States' : country.n
       <h2 id="country-pricing-title" class="mt-2 font-heading text-2xl font-bold text-[var(--text)] sm:text-3xl">Every project is quoted to its scope</h2>
       <p class="mt-3 leading-relaxed text-[var(--text-dim)]">After a short discovery we send a written scope and quotation in {currency}, with deliverables, milestones and costs broken down. Taxes and gateway charges, where they apply, are stated on the invoice.</p>
       <a href="/get-quote/" class="mt-5 inline-flex min-h-11 items-center rounded-lg bg-[var(--accent)] px-5 py-2.5 font-semibold text-white transition hover:brightness-110">Request a quote</a>
+      {support && <p class="mt-5 text-sm leading-relaxed text-[var(--text-dim)]">{support[0]} <a class="font-semibold text-[var(--text)] underline underline-offset-4" href={`/services/ada-compliant-web-design/#${support[1]}`}>{support[2]} →</a></p>}
+      {['usa','canada','australia'].includes(country.slug) && (
+        <p class="mt-3 text-sm"><a class="font-semibold text-[var(--text)] underline underline-offset-4" href="/services/ada-compliant-web-design/shopify-accessibility-remediation/">Shopify accessibility →</a> · <a class="font-semibold text-[var(--text)] underline underline-offset-4" href="/services/ada-compliant-web-design/white-label-accessibility-services/">Agency partnerships →</a></p>
+      )}
     </div>
     <ul class:list={['grid gap-3', showAccessibility && 'sm:grid-cols-2']} role="list">
       <li class="tilt-card p-5" style="--card-color: var(--ac-teal);">
@@ -35,7 +48,7 @@ const place = country.name === 'United States' ? 'the United States' : country.n
         <li class="tilt-card p-5" style="--card-color: var(--ac-blue);">
           <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--text-muted)]">Accessibility quick check</p>
           <p class="mt-1 font-heading text-3xl font-bold text-[var(--text)]"><AuditPrice kind="accessibility" currency={currency} from={false} /></p>
-          <p class="mt-1 text-sm text-[var(--text-dim)]">ADA / WCAG scan and manual checks. Full audit from <LocalPrice prices={ACCESSIBILITY_PRICES.audit} currency={currency} class="font-semibold text-[var(--text)]" />.</p>
+          <p class="mt-1 text-sm text-[var(--text-dim)]">{support ? 'Homepage and one journey.' : 'ADA / WCAG scan and manual checks.'} Full audit from <LocalPrice prices={ACCESSIBILITY_PRICES.audit} currency={currency} class="font-semibold text-[var(--text)]" />.</p>
           <a href="/services/ada-compliant-web-design/#options-title" class="mt-3 inline-block text-sm font-semibold text-[var(--accent)] underline underline-offset-2">See accessibility prices</a>
         </li>
       )}

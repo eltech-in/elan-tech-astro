@@ -29,7 +29,7 @@ const buying = {
         </div>
         {city === 'nagpur' && <a class="mt-4 inline-block text-sm underline" href="/blog/nagpur-business/website-cost-nagpur/">What affects a Nagpur website quotation?</a>}
       </div>
-      <aside class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-6">
+      <aside aria-label="Client recommendation" class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-6">
         <p class="text-xs font-bold uppercase tracking-widest text-[var(--accent)]">Approved client recommendation</p>
         <blockquote class="mt-4 leading-relaxed">“{review.quote}”</blockquote>
         <p class="mt-4 text-sm font-semibold">{review.author} · {review.role}, {review.company}</p>
@@ -38,8 +38,8 @@ const buying = {
       </aside>
     </div>
     <div class="mt-8 grid gap-6 border-t border-[var(--border)] pt-7 lg:grid-cols-2">
-      <article><h3 class="font-heading text-xl font-bold">{buying.title}</h3><ol class="mt-4 list-decimal space-y-3 pl-5 text-sm leading-7 text-[var(--text-dim)]">{buying.items.map(item => <li>{item}</li>)}</ol><p class="mt-4 text-sm leading-7 text-[var(--text-dim)]">Standard website plans and their page/revision limits are listed on our <a href="/pricing/" class="font-semibold underline">pricing page</a>. Portals, ecommerce and integrations require a separate scoped proposal. Content readiness and approval times affect the delivery schedule.</p></article>
-      <article><h3 class="font-heading text-xl font-bold">See the work before choosing the scope</h3><div class="mt-4 space-y-4">{buying.proof.map(project => <div class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4"><a href={project.href} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center font-semibold text-[var(--accent)]">{project.name} ↗</a><p class="text-sm leading-7 text-[var(--text-dim)]">{project.text}</p></div>)}</div><p class="mt-4 text-xs leading-6 text-[var(--text-muted)]">Public project examples demonstrate experience, not independently measured commercial outcomes. No ranking or enquiry-volume guarantee is implied.</p></article>
+      <article aria-label={buying.title}><h3 class="font-heading text-xl font-bold">{buying.title}</h3><ol class="mt-4 list-decimal space-y-3 pl-5 text-sm leading-7 text-[var(--text-dim)]">{buying.items.map(item => <li>{item}</li>)}</ol><p class="mt-4 text-sm leading-7 text-[var(--text-dim)]">Standard website plans and their page/revision limits are listed on our <a href="/pricing/" class="font-semibold underline">pricing page</a>. Portals, ecommerce and integrations require a separate scoped proposal. Content readiness and approval times affect the delivery schedule.</p></article>
+      <article aria-label="See the work before choosing the scope"><h3 class="font-heading text-xl font-bold">See the work before choosing the scope</h3><div class="mt-4 space-y-4">{buying.proof.map(project => <div class="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4"><a href={project.href} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center font-semibold text-[var(--accent)]">{project.name} ↗</a><p class="text-sm leading-7 text-[var(--text-dim)]">{project.text}</p></div>)}</div><p class="mt-4 text-xs leading-6 text-[var(--text-muted)]">Public project examples demonstrate experience, not independently measured commercial outcomes. No ranking or enquiry-volume guarantee is implied.</p></article>
     </div>
     <div class="mt-8 grid gap-4 border-t border-[var(--border)] pt-6 md:grid-cols-3">
       <div><h3 class="font-semibold">What is included?</h3><p class="mt-2 text-sm text-[var(--text-dim)]">The accepted proposal lists pages, revisions, features, content responsibilities, launch checks and support. Custom integrations are not assumed to be included in a brochure-site price.</p></div>

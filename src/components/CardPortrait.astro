@@ -1,0 +1,18 @@
+---
+import { Image as Portrait } from 'astro:assets';
+---
+<div class="h-full w-full" data-card-portrait-new>
+  <noscript><Portrait src="/images/nishant-barde.avif" alt="Nishant Barde, Digital Growth Consultant" width={500} height={500} class="h-full w-full object-cover" loading="eager" /></noscript>
+  <script is:inline>
+    (function (container) {
+      const image = new Image(500, 500);
+      image.className = 'h-full w-full object-cover';
+      image.alt = 'Nishant Barde, Digital Growth Consultant';
+      image.decoding = 'async';
+      image.setAttribute('fetchpriority', 'high');
+      image.src = ['studio', 'midnight', 'aurora', 'bento'].includes(document.documentElement.dataset.cardDesign)
+        ? '/images/nishant-pp01.avif' : '/images/nishant-barde.avif';
+      container.appendChild(image);
+    })(document.currentScript.parentElement);
+  </script>
+</div>

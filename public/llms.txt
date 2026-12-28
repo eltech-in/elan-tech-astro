@@ -46,6 +46,8 @@ Do not substitute employee, developer, vendor or unrelated third-party phone num
 - [Medusa.js development](https://elan-tech.net/services/ecommerce/medusa-js-development/)
 - [Zoho Commerce implementation and customisation](https://elan-tech.net/services/ecommerce/#zoho-commerce)
 - [Accessibility and WCAG services](https://elan-tech.net/services/ada-compliant-web-design/)
+- [Shopify accessibility remediation](https://elan-tech.net/services/ada-compliant-web-design/shopify-accessibility-remediation/): storefront testing, theme fixes and retesting
+- [White-label accessibility services](https://elan-tech.net/services/ada-compliant-web-design/white-label-accessibility-services/): agency audits and development under NDA
 - [SEO](https://elan-tech.net/services/seo/)
 - [Digital marketing](https://elan-tech.net/services/digital-marketing/)
 - [Mobile application development](https://elan-tech.net/services/mobile-app-development/)

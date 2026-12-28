@@ -426,7 +426,7 @@ const ogImageChecks = [
   ['Homepage', 'index.html', '/images/og/home.png'],
   ['Services hub', 'services/index.html', '/images/og/services.png'],
   ['Web development service', 'services/web-development/index.html', '/images/og/services.png'],
-  ['Accessibility service', 'services/ada-compliant-web-design/index.html', '/images/og/accessibility.png'],
+  ['Accessibility service', 'services/ada-compliant-web-design/index.html', '/images/accessibility-remediation.jpg'],
   ['eCommerce service', 'services/ecommerce/index.html', '/images/ecommerce-og-2026.png'],
   ['Pricing', 'pricing/index.html', '/images/og/pricing.png'],
   ['Contact', 'contact/index.html', '/images/og/contact.png'],
@@ -1079,7 +1079,7 @@ check('Medusa.js page shows Healthy Genie and Puritas work and an ERP integratio
   && fileContains('portfolio/index.html', '/services/ecommerce/medusa-js-development/#work'));
 // 27 Dec 2026: ADA page answers provider searches: testing methods, quick check vs audit, questions to ask.
 check('ADA page explains testing methods, quick check vs audit and how to choose a provider', fileContains('services/ada-compliant-web-design/index.html',
-  'id="how-we-test"', 'Screen reader testing (NVDA, VoiceOver)', 'id="check-vs-audit"', 'A spot check', 'id="choosing-a-provider"', 'How do I choose an ADA website remediation company?'));
+  'id="how-we-test"', 'Screen reader testing on agreed journeys', 'Automated checks with IBM Equal Access, WAVE and Lighthouse', 'White-label accessibility services for agencies', 'id="check-vs-audit"', 'A spot check', 'id="choosing-a-provider"', 'How do I choose an ADA website remediation company?'));
 // 27 Dec 2026: "medusa js vs shopify plus" impressions doubled; the comparison gets its own Shopify Plus section.
 check('Medusa vs Shopify guide answers the Shopify Plus and migration searches', fileContains('blog/ecommerce/shopify-vs-medusa-js-2026/index.html',
   'id="medusajs-vs-shopify-plus">Medusa.js vs Shopify Plus</h2>', 'Shopify to Medusa.js migration', 'current Plus pricing'));
@@ -1110,13 +1110,16 @@ check('ADA page shows the labelled own-site audit; audit guide shows real findin
     .map((file) => file.slice(DIST.length));
   check('Blog tables scroll inside a labelled box on phones', bareTables.length === 0, bareTables.join(', '));
 }
+check('No axe DevTools mentions; free testing tools named', generatedHtmlFiles(DIST).every((file) => !/axe DevTools|axe-core/i.test(readFileSync(file, 'utf8')))
+  && fileContains('services/ada-compliant-web-design/index.html', 'IBM Equal Access Accessibility Checker', 'WAVE'));
+check('Homepage strips move with a Pause control (WCAG 2.2.2)', fileContains('index.html', 'data-rail-toggle', 'moving strips', 'data-reverse', 'data-duration="80"'));
 check('EAA guide covers e-commerce requirements, burden, penalties, ADA comparison and checklist', fileContains('blog/accessibility/european-accessibility-act-eaa-compliance-guide/index.html',
   'What the EAA Requires of a Website or Online Store', 'The Disproportionate Burden Exception', 'Penalties and Enforcement', 'EUR 100,000', 'EAA vs ADA: How They Compare', 'EAA Compliance Checklist for an Online Store', 'href="/blog/accessibility/ada-wcag-compliance-us-canada-2026/"', '2026-12-27'));
 check('Link names include their visible text (WCAG 2.5.3)', [': view product"', 'aria-label="Recent work', 'aria-label="Open privacy and cookie choices"'].every((needle) => fileNotContains('index.html', needle))
   && fileNotContains('portfolio/index.html', ', opens in a new tab"')
   && fileContains('index.html', 'aria-label="Client testimonials" tabindex="0"'));
 check('ADA page leads with remediation, an illustrative finding and three separate ways to start', fileContains('services/ada-compliant-web-design/index.html',
-  'Discuss remediation', 'Illustrative example', 'not taken from a client report', 'Three ways to start', 'It is not a full audit', 'Implementing them is quoted separately', 'delivery is confirmed after scope review')
+  'Discuss remediation', 'Illustrative example', 'not taken from a client report', 'What accessibility support do you need?', 'Existing audit report', 'Compare audit options', 'It is not a full audit', 'Implementing them is quoted separately', 'delivery is confirmed after scope review')
   && fileNotContains('services/ada-compliant-web-design/index.html', 'Emergency help within 48 hours')
   && fileContains('website-audit/index.html', 'fixing them is quoted separately') && fileNotContains('website-audit/index.html', 'every template and journey')
   && fileContains('services/ada-compliant-web-design/emergency-remediation/index.html', 'target response within 48 hours'));
@@ -1137,7 +1140,8 @@ check('Service pages carry their distinct-job sections', [
   ['services/payload-directus-development/index.html', 'Payload CMS or Directus?'],
 ].every(([page, ...text]) => fileContains(page, ...text)));
 check('Emergency page makes no unconditional timeline or unverified client claim', fileContains('services/ada-compliant-web-design/emergency-remediation/index.html',
-  'Emergency ADA Remediation for Shopify &amp; Ecommerce Deadlines', 'Request a rush assessment', 'confirmed after review')
+  'Emergency ADA Website Remediation Services', 'Request a rush assessment', 'confirmed after review',
+  'Submitting this enquiry is free', '50% of the rapid audit fee', 'US$5,000', 'within 30 days', 'US$3,500 to US$10,000')
   && fileNotContains('services/ada-compliant-web-design/emergency-remediation/index.html', 'in 30 Days')
   && fileNotContains('services/ada-compliant-web-design/emergency-remediation/index.html', 'UK, and Australian clients')
   && fileNotContains('services/ada-compliant-web-design/emergency-remediation/index.html', 'Almost always, yes'));

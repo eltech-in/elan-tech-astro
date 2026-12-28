@@ -53,7 +53,7 @@ const schemas = [breadcrumbSchema([{name:'Home',url:'/'},{name:'Website Audit',u
           <li class="flex items-center gap-1.5"><span class="text-[var(--accent)]" set:html={tick} />24+ years, 500+ clients</li>
         </ul>
       </div>
-      <aside class="service-card relative overflow-hidden rounded-xl border border-[var(--border)] p-7" style="background: linear-gradient(135deg, color-mix(in srgb, var(--ac-teal) 10%, var(--bg-card)) 0%, var(--bg-card) 65%);">
+      <div class="service-card relative overflow-hidden rounded-xl border border-[var(--border)] p-7" style="background: linear-gradient(135deg, color-mix(in srgb, var(--ac-teal) 10%, var(--bg-card)) 0%, var(--bg-card) 65%);">
         <span aria-hidden="true" class="service-card__stripe pointer-events-none absolute -bottom-10 -left-10 h-44 w-44 rotate-[-20deg] opacity-[0.08]" style="background: var(--ac-teal);"></span>
         <p class="relative text-[10px] font-bold uppercase tracking-[0.2em]" style="color: var(--ac-teal);">What you receive</p>
         <ul class="relative mt-4 space-y-3 text-[var(--text)]" role="list">
@@ -66,7 +66,7 @@ const schemas = [breadcrumbSchema([{name:'Home',url:'/'},{name:'Website Audit',u
           <p><span class="block text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">Fee</span><span class="mt-1 block font-heading text-2xl font-bold text-[var(--text)]"><AuditPrice kind="website" /></span><span class="text-[var(--text-dim)]">per domain, paid before the review starts</span></p>
           <p><span class="block text-xs font-bold uppercase tracking-widest text-[var(--text-muted)]">Timing</span><span class="mt-1 block font-heading text-2xl font-bold text-[var(--text)]">2 days</span><span class="text-[var(--text-dim)]">target, in business days after scope/access confirmation. Complex or unreachable sites may need a revised schedule.</span></p>
         </div>
-      </aside>
+      </div>
     </div>
   </section>
 
@@ -76,7 +76,7 @@ const schemas = [breadcrumbSchema([{name:'Home',url:'/'},{name:'Website Audit',u
       <p class="text-xs font-bold uppercase tracking-widest text-[var(--accent)]">A focused review, not an unlimited audit</p>
       <h2 class="mt-3 font-heading text-3xl font-bold text-[var(--text)]">Four areas that affect a business website</h2>
       <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{checks.map((check, index) => (
-        <article class="service-card group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border)] p-6 transition hover:-translate-y-1 hover:shadow-xl" style={`background: linear-gradient(135deg, color-mix(in srgb, var(${check.color}) 10%, var(--bg-card)) 0%, var(--bg-card) 65%); --card-color: var(${check.color});`}>
+        <article aria-label={check.title} class="service-card group relative flex flex-col overflow-hidden rounded-xl border border-[var(--border)] p-6 transition hover:-translate-y-1 hover:shadow-xl" style={`background: linear-gradient(135deg, color-mix(in srgb, var(${check.color}) 10%, var(--bg-card)) 0%, var(--bg-card) 65%); --card-color: var(${check.color});`}>
           <span aria-hidden="true" class="service-card__num pointer-events-none absolute right-4 top-3 select-none font-heading font-black leading-none" style={`color: var(${check.color}); font-size: 3.6rem;`}>0{index + 1}</span>
           <span aria-hidden="true" class="service-card__stripe pointer-events-none absolute -bottom-8 -left-8 h-36 w-36 rotate-[-20deg] opacity-[0.08]" style={`background: var(${check.color});`}></span>
           <span class="relative flex h-11 w-11 items-center justify-center rounded-md" style={`background: color-mix(in srgb, var(${check.color}) 16%, transparent); color: var(${check.color});`} aria-hidden="true" set:html={check.icon} />
@@ -97,7 +97,7 @@ const schemas = [breadcrumbSchema([{name:'Home',url:'/'},{name:'Website Audit',u
       <p class="mt-3 max-w-3xl leading-7 text-[var(--text-dim)]">Your report will reflect the pages actually reviewed. These examples show the format, not a promised number of findings or a prediction of results.</p>
       <div class="mt-7 grid gap-4 md:grid-cols-3">
         {samples.map((item) => (
-          <article class:list={['finding rounded-xl border border-[var(--border)] bg-[var(--bg)] p-5', `finding-${item.tone}`]}>
+          <article aria-label={`${item.level} finding: ${item.area}`} class:list={['finding rounded-xl border border-[var(--border)] bg-[var(--bg)] p-5', `finding-${item.tone}`]}>
             <p class="flex items-center gap-2 text-xs"><span class="sev">{item.level}</span><span class="font-semibold uppercase tracking-wider text-[var(--text-muted)]">{item.area}</span></p>
             <h3 class="mt-3 font-semibold leading-6 text-[var(--text)]">{item.observation}</h3>
             <p class="mt-3 text-sm leading-6 text-[var(--text-dim)]"><strong class="text-[var(--text)]">Why it matters:</strong> {item.impact}</p>
@@ -138,7 +138,7 @@ const schemas = [breadcrumbSchema([{name:'Home',url:'/'},{name:'Website Audit',u
   <!-- Accessibility quick check (US and international only): summary first, checkout on request -->
   <section id="paid-wcag-audit" class="scroll-mt-20 border-t border-[var(--border)] bg-[var(--bg-card)] py-14 md:py-20" aria-labelledby="ada-heading">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <article class="tilt-card tilt-card--lg tilt-card--bg p-7 md:p-10" style="--card-color: var(--ac-blue);">
+      <article aria-labelledby="ada-heading" class="tilt-card tilt-card--lg tilt-card--bg p-7 md:p-10" style="--card-color: var(--ac-blue);">
         <div class="grid gap-8 md:grid-cols-[1.2fr_0.8fr] md:items-start">
           <div>
             <span class="text-[10px] font-bold uppercase tracking-[0.2em]" style="color: var(--ac-blue);">ADA / WCAG · US and international websites</span>

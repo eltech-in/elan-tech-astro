@@ -97,7 +97,7 @@ const guarantees = [
         Every business is different. Our packages are starting points - all projects receive a custom quote based on your specific requirements, timeline, and goals.
       </p>
       <!-- Currency bento pills -->
-      <div class="flex flex-wrap gap-2 mt-10 justify-center" aria-label="Currencies we quote in">
+      <div class="flex flex-wrap gap-2 mt-10 justify-center" role="group" aria-label="Currencies we quote in">
         {currencies.map((c) => (
           <span class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[var(--border)] bg-[var(--bg-card)] text-sm font-semibold text-[var(--text-dim)]">
             <span class="text-[var(--accent)]">{c.symbol}</span> {c.label}
@@ -136,6 +136,7 @@ const guarantees = [
                 </div>
               )}
               <article
+                aria-label={`${tier.name} plan`}
                 class="relative overflow-hidden rounded-xl border h-full flex flex-col p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                 style={`border-color: ${tier.highlighted ? `var(${cssVar})` : 'var(--border)'}; background: linear-gradient(135deg, color-mix(in srgb, var(${cssVar}) 10%, var(--bg-card)) 0%, var(--bg-card) 65%);`}
               >
@@ -270,7 +271,7 @@ const guarantees = [
           Feature Comparison
         </h2>
       </div>
-      <div class="overflow-x-auto rounded-xl border border-[var(--border)]" role="region" aria-labelledby="comparison-heading" tabindex="0">
+      <div class="overflow-x-auto rounded-xl border border-[var(--border)]" role="group" aria-labelledby="comparison-heading" tabindex="0">
         <table class="w-full text-sm">
           <thead>
             <tr class="border-b border-[var(--border)]">

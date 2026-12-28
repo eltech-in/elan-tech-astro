@@ -11,6 +11,9 @@ const SITE_URL = 'https://elan-tech.net';
 // FAQs follow the remediation searches in Search Console (27 Nov 2026): "website accessibility
 // remediation", "ADA remediation", "WCAG remediation services", "ecommerce WCAG remediation".
 const faqs = [
+  { question: 'Can you fix issues from another accessibility auditor’s report?', answer: 'Yes. We check that each issue still occurs, group related findings by component and agree which fixes and retests to include. You can keep your original auditor for independent verification.' },
+  { question: 'Do you offer white-label accessibility remediation?', answer: 'Yes. Agencies can engage us under NDA for audits, code fixes, dedicated development support and release testing. We agree who communicates with the client and how findings are delivered.' },
+  { question: 'Will we need to rebuild our website?', answer: 'Often a change to one shared menu, form or product template fixes a barrier across many pages. We recommend a rebuild only after comparing repair costs and the limits of your platform.' },
   {
     question: 'What is website accessibility remediation?',
     answer: 'Website accessibility remediation is the work of fixing the barriers that stop people with disabilities from using a website. It normally starts with an audit, then updates the design, content and source code, tests the important tasks again and records what was fixed and what remains.',
@@ -33,7 +36,7 @@ const faqs = [
   },
   {
     question: 'How much does an ADA website audit and remediation cost?',
-    answer: `An accessibility quick check costs ${usd(AP.quickCheck.USD)}. A full WCAG 2.2 AA audit and remediation plan starts at ${usd(AP.audit.USD)} for up to about 10 page templates and 2 to 3 journeys; it identifies and prioritises the fixes, and implementing them is quoted separately. Larger sites are quoted to scope. Code-level remediation is quoted after the audit and is typically ${usd(AP.remediationFrom.USD)} to ${usd(AP.remediationTo.USD)} for a small website or Shopify store. Prices are also shown in your local currency. These services are offered to US and other international organisations.`,
+    answer: `An accessibility quick check costs ${usd(AP.quickCheck.USD)}. A full WCAG 2.2 AA audit and remediation plan starts at ${usd(AP.audit.USD)} for up to about 10 page templates and 2 to 3 journeys; it identifies and prioritises the fixes, and implementing them is quoted separately. Larger sites are quoted to scope. Code-level remediation is quoted after the audit and is typically ${usd(AP.remediationFrom.USD)} to ${usd(AP.remediationTo.USD)} for a small website. Shopify and ecommerce remediation typically costs US$3,500 to US$10,000. Prices are also shown in your local currency. These services are offered to US and other international organisations.`,
   },
   {
     question: 'How do I choose an ADA website remediation company?',
@@ -87,7 +90,7 @@ const serviceSchemaObj = {
   serviceType: ['Website Accessibility Remediation', 'ADA Website Remediation', 'WCAG Remediation', 'WCAG Accessibility Audit', 'Accessible Web Development'],
   offers: [
     { '@type': 'Offer', price: String(AP.quickCheck.USD), priceCurrency: 'USD', description: 'Accessibility quick check (one domain)' },
-    { '@type': 'Offer', price: String(AP.audit.USD), priceCurrency: 'USD', description: 'WCAG 2.2 AA audit and remediation plan for up to about 10 templates and 2 to 3 journeys; implementation quoted separately' },
+    { '@type': 'Offer', priceSpecification: { '@type': 'PriceSpecification', minPrice: AP.audit.USD, priceCurrency: 'USD' }, priceCurrency: 'USD', description: 'WCAG 2.2 AA audit and remediation plan for up to about 10 templates and 2 to 3 journeys; implementation quoted separately' },
   ],
 };
 
@@ -106,9 +109,9 @@ const standards = [
 // Illustrative finding (owner, 27 Nov 2026): shows the format of a finding; clearly labelled, not a client report.
 const example = [
   ['The barrier', 'Using only a keyboard, a customer opens the cart drawer but cannot close it, and focus stays on the page behind it.', 'WCAG 2.1.1, 2.4.3, 4.1.2'],
-  ['How we reproduced it', 'Tested with the keyboard alone, then with NVDA and Chrome and VoiceOver and Safari. The close control has no name and Escape does nothing.', ''],
+  ['How we reproduced it', 'Open the cart using Enter, press Tab and try Escape. The close control has no name and Escape does nothing.', ''],
   ['The fix', 'The close control becomes a real button named “Close cart”. Escape closes the drawer, focus moves into it on open and returns to the cart button on close.', ''],
-  ['The retest', 'Opening, closing and returning focus pass with the keyboard and both screen readers. The finding is marked resolved with the date and build tested.', ''],
+  ['The retest', 'Verify opening, closing and focus return with the keyboard. Check the announced button name and record the result and build.', ''],
 ];
 // Own-site audit (owner, 27 Dec 2026): real findings from our review of elan-tech.net, used as proof because
 // no client accessibility work is approved for publication yet. Keep it labelled as our own website.
@@ -118,19 +121,18 @@ const ownAudit = [
   { barrier: 'Small green text on a pale green background', wcag: '1.4.3 Contrast (AA)', who: 'Readers with low vision', fix: 'Darker green: contrast raised from 4.46:1 to 5.53:1 (4.5:1 needed)', found: '7 labels' },
   { barrier: 'Footer links were 18 px tall', wcag: '2.5.8 Target Size (AA)', who: 'People tapping on a phone or with limited hand control', fix: 'Every footer link is now a 24 px target, with the same layout', found: '46 links' },
 ];
-const ownAuditPassed = ['A skip link is the first Tab stop', 'Every focused control shows an outline', 'One H1 on every page', 'Page language set', 'No sideways scrolling on a phone'];
 // How we test, quick check vs audit, choosing a provider (27 Dec 2026): answers the "remediation providers /
 // companies / consultants" searches this page appears for at positions 36-88.
 const testMethods = [
-  { method: 'Automated scan', finds: 'Missing labels and alt text, low contrast, invalid ARIA, link names that do not match their visible text', misses: 'Whether alt text is meaningful, whether the focus order makes sense, whether a customer can finish a task' },
+  { method: 'Automated checks with IBM Equal Access, WAVE and Lighthouse', finds: 'Missing labels and alt text, low contrast, invalid ARIA, link names that do not match their visible text', misses: 'Whether alt text is meaningful, whether the focus order makes sense, whether a customer can finish a task' },
   { method: 'Keyboard testing', finds: 'Keyboard traps, invisible focus, controls that cannot be reached, scrolling areas that ignore the keyboard', misses: 'What a screen reader announces' },
-  { method: 'Screen reader testing (NVDA, VoiceOver)', finds: 'Unclear or missing names, errors and updates that are never announced, confusing reading order', misses: 'Visual problems such as contrast or text that overlaps when zoomed' },
+  { method: 'Screen reader testing on agreed journeys', finds: 'Unclear or missing names, errors and updates that are never announced, confusing reading order', misses: 'Visual problems such as contrast or text that overlaps when zoomed' },
   { method: 'Zoom, reflow and mobile checks', finds: 'Content lost or overlapping at 200% and 400% zoom, sideways scrolling, tap targets that are too small', misses: 'Problems in the code that do not change how the page looks' },
   { method: 'Task-based journey testing', finds: 'Whether someone can actually search, choose options, check out, register or send a form from start to finish', misses: 'Pages outside the journeys tested, which is why scope is agreed first' },
 ];
 const checkVsAudit = [
   ['Pages covered', 'The homepage and one key journey', 'Up to about 10 templates and 2 to 3 journeys'],
-  ['Automated WCAG 2.2 AA scan', 'Yes', 'Yes'],
+  ['Automated accessibility checks', 'Yes', 'Yes'],
   ['Keyboard and contrast checks', 'Yes, on that page and journey', 'Yes, on every template and journey in scope'],
   ['Screen reader testing', 'A spot check', 'Full testing of the journeys in scope'],
   ['Findings', 'A short PDF of priority findings', 'Every barrier mapped to its WCAG criterion, page and journey, ranked by impact'],
@@ -149,10 +151,10 @@ const providerQuestions = [
 const options = [
   { service: 'Accessibility quick check', best: 'A limited review: automated scan plus manual checks of the homepage and one journey', from: AP.quickCheck },
   { service: 'WCAG 2.2 AA audit and remediation plan', best: 'Finds and prioritises the fixes for up to about 10 templates and 2 to 3 journeys; fixes quoted separately', from: AP.audit, prefix: 'from' },
-  { service: 'Code-level remediation', best: 'Fixing an existing website or store, quoted after the audit', from: AP.remediationFrom, to: AP.remediationTo, prefix: 'typically' },
+  { service: 'Code-level remediation', best: 'Typical small website. We confirm the cost after reviewing the issues and code access', from: AP.remediationFrom, to: AP.remediationTo, prefix: 'typically' },
   { service: 'Accessible redesign or rebuild', best: 'Replacing an outdated experience', from: AP.redesignFrom, to: AP.redesignTo },
   { service: 'ACR / VPAT', best: 'Procurement and client reviews, after an audit', from: AP.acr, prefix: 'from' },
-  { service: 'Monitoring and retesting', best: 'Preventing regressions after launch', from: AP.monitoring, suffix: 'a month', alt: AP.retest },
+  { service: 'Monitoring and retesting', best: 'Scheduled checks or a quarterly retest of agreed journeys. New fixes quoted separately', from: AP.monitoring, suffix: 'a month', alt: AP.retest },
 ];
 
 ---
@@ -160,6 +162,7 @@ const options = [
 <ServiceLayout
   title="ADA Website Remediation Services & WCAG Audits"
   description="ADA and WCAG remediation for US and Canadian businesses: audits, code fixes, checkout testing, retests. Target response within 48 hours for urgent requests."
+  ogImage="/images/accessibility-remediation.jpg"
   canonical="/services/ada-compliant-web-design/"
   schema={schemas}
   breadcrumbs={breadcrumbs}
@@ -168,10 +171,10 @@ const options = [
     accentVar="--ac-blue"
     eyebrow="ADA and WCAG remediation services"
     heading="Website Accessibility Remediation for ADA & WCAG"
-    intro="We find the barriers that stop people using your website, fix them in the code and content, and retest the journeys that matter. You get clear findings, priorities and a record of the work. Urgent requests get a target response within 48 hours."
+    intro="Can a customer choose a product, correct a checkout error or submit an enquiry without a mouse? We test these tasks, fix barriers in your code and content, and retest the agreed journeys. Start with a WCAG audit or bring an existing report."
     highlights={['Manual and automated WCAG testing', 'Source-code fixes, not overlays', 'Shopify and ecommerce checkout testing', 'Retesting and a written record', 'US and Canada (ADA, AODA, ACA)', 'Designing and building websites since 2002']}
-    primaryCta={{ label: 'Discuss remediation', href: '/schedule-consultation/' }}
-    secondaryCta={{ label: 'Urgent? Target response in 48 hours', href: '/services/ada-compliant-web-design/emergency-remediation/#rush-assessment' }}
+    primaryCta={{ label: 'Discuss a remediation quote', href: '/schedule-consultation/' }}
+    secondaryCta={{ label: 'Compare audit options', href: '#check-vs-audit' }}
     offersTitle="What our remediation service includes"
     offersIntro="The scope is agreed before testing starts, around the pages, features and customer tasks that matter to you."
     offers={[
@@ -203,7 +206,53 @@ const options = [
     faqs={faqs}
     cta={{ title: 'Talk to us about remediation', text: 'Tell us the website, the deadline and the journeys that matter. We confirm the scope and price in writing before testing or fixes start.', label: 'Discuss remediation', href: '/schedule-consultation/' }}
   >
-    <section class="tilt-card tilt-card--lg p-6 sm:p-8" style="--card-color: var(--ac-blue);" aria-labelledby="example-title">
+    <section slot="lead" aria-labelledby="paths-title">
+      <h2 id="paths-title" class="font-heading text-2xl font-bold text-[var(--text)] sm:text-3xl">What accessibility support do you need?</h2>
+      <div class="mt-6 grid gap-5 lg:grid-cols-3">
+        <div class="tilt-card flex flex-col p-6" style="--card-color: var(--ac-blue);">
+          <p id="existing-audit-report" class="scroll-mt-32 text-xs font-bold uppercase tracking-[0.14em] text-[var(--ac-blue)]">Existing audit report</p>
+          <h3 class="mt-2 font-heading text-lg font-bold text-[var(--text)]">Discuss remediation</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--text-dim)]">Already have a report from another auditor? We reproduce the issues, identify shared fixes and quote the implementation and retest in writing.</p>
+          <a href="/schedule-consultation/" class="mt-auto inline-flex min-h-11 w-fit items-center rounded-lg bg-[var(--accent)] px-5 py-2.5 text-sm font-bold text-white transition hover:brightness-110">Discuss remediation</a>
+        </div>
+        <div class="tilt-card flex flex-col p-6" style="--card-color: var(--ac-teal);">
+          <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--ac-teal)]">Quick check · <LocalPrice prices={AP.quickCheck} /></p>
+          <h3 class="mt-2 font-heading text-lg font-bold text-[var(--text)]">A limited first look</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--text-dim)]">An automated scan plus manual checks of the homepage and one journey. It is not a full audit. The fee is credited toward the audit.</p>
+          <a href="/website-audit/#paid-wcag-audit" class="mt-auto pt-4 text-sm font-semibold text-[var(--text)] underline underline-offset-4">Book the quick check →</a>
+        </div>
+        <div class="tilt-card flex flex-col p-6" style="--card-color: var(--ac-indigo);">
+          <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--ac-indigo)]">Audit and remediation plan · from <LocalPrice prices={AP.audit} /></p>
+          <h3 class="mt-2 font-heading text-lg font-bold text-[var(--text)]">A scoped WCAG 2.2 AA audit</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--text-dim)]">Tests up to about 10 templates and 2 to 3 journeys, then identifies and prioritises the fixes. Implementing them is quoted separately; larger sites are quoted to scope.</p>
+          <a href="#check-vs-audit" class="mt-auto pt-4 text-sm font-semibold text-[var(--text)] underline underline-offset-4">Compare scope and prices →</a>
+        </div>
+        {[
+          ['Urgent deadline', 'Received an accessibility complaint? Our target is to respond within 48 hours. We confirm delivery timing after review.', 'Request priority assessment', '/services/ada-compliant-web-design/emergency-remediation/#rush-assessment'],
+          ['Accessible web development', 'Plan keyboard navigation, colour contrast and form errors before rebuilding shared templates.', 'Review rebuild costs', '#options-title', 'accessible-web-development'],
+          ['Ongoing support', 'Check agreed journeys after releases or arrange a quarterly retest of earlier findings.', 'Compare monitoring options', '#options-title', 'accessibility-monitoring'],
+        ].map(([title, text, label, href, id]) => (
+          <div id={id} class="tilt-card scroll-mt-32 flex flex-col p-6" style="--card-color: var(--ac-blue);">
+            <h3 class="font-heading text-lg font-bold text-[var(--text)]">{title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-[var(--text-dim)]">{text}</p>
+            <a href={href} class="mt-auto pt-4 text-sm font-semibold text-[var(--text)] underline underline-offset-4">{label} →</a>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <div slot="heroMedia" class="service-hero-aside">
+      <p class="text-xs font-bold uppercase tracking-widest text-[var(--ac-blue)]">Illustrative checkout fix</p>
+      <div class="my-4 rounded-xl border border-[var(--border)] bg-[var(--bg)] p-5">
+        <p class="font-bold">Delivery address</p>
+        <p class="mt-4 text-sm">Postcode</p>
+        <p class="my-2 rounded-lg border-2 border-[var(--ac-blue)] p-3 font-mono">SW1A</p>
+        <p class="text-sm font-semibold text-[var(--text)]">Error: Enter the full postcode, for example SW1A 1AA.</p>
+      </div>
+      <p class="text-sm leading-relaxed text-[var(--text-dim)]">Instead of a red outline alone, give a specific correction and connect it to the field so a screen reader can announce it.</p>
+      <a class="mt-4 inline-block font-semibold underline underline-offset-4" href="#own-audit">See fixes on our own website →</a>
+    </div>
+        <section class="tilt-card tilt-card--lg p-6 sm:p-8" style="--card-color: var(--ac-blue);" aria-labelledby="example-title">
       <p class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--ac-blue)]">Illustrative example · how a finding is fixed and verified</p>
       <h2 id="example-title" class="mt-2 font-heading text-2xl font-bold text-[var(--text)] sm:text-3xl">A keyboard user cannot close the cart drawer</h2>
       <p class="mt-2 max-w-3xl text-sm text-[var(--text-muted)]">This shows the format of our findings. It is an illustrative example, not taken from a client report.</p>
@@ -222,8 +271,8 @@ const options = [
     <section id="own-audit" class="tilt-card tilt-card--lg scroll-mt-28 p-6 sm:p-8" style="--card-color: var(--ac-teal);" aria-labelledby="own-audit-title">
       <p class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--ac-teal)]">Real findings · our own website · 27 December 2026</p>
       <h2 id="own-audit-title" class="mt-2 font-heading text-2xl font-bold text-[var(--text)] sm:text-3xl">We audited elan-tech.net. Here is what we found and fixed.</h2>
-      <p class="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--text-dim)]">Before asking you to trust our audits, we ran one on our own site: 12 key pages, at desktop and iPhone sizes, in Safari’s engine (WebKit), using the axe-core WCAG 2.2 A and AA rules, then a keyboard walk-through and a tap-target measurement. Every finding below was fixed and the same tests were run again with no failures. This is our website, not a client’s.</p>
-      <div class="mt-6 overflow-x-auto rounded-xl border border-[var(--border)]" role="region" aria-labelledby="own-audit-title" tabindex="0">
+      <p class="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--text-dim)]">This is our website, not a client project. These examples come from a review of 12 pages. The counts refer to that review, not a site-wide certification.</p>
+      <div class="mt-6 overflow-x-auto rounded-xl border border-[var(--border)]" role="group" aria-labelledby="own-audit-title" tabindex="0">
         <table class="w-full min-w-[44rem] text-left text-sm">
           <thead>
             <tr class="border-b border-[var(--border)] text-xs uppercase tracking-[0.12em] text-[var(--text-muted)]">
@@ -247,17 +296,17 @@ const options = [
           </tbody>
         </table>
       </div>
-      <p class="mt-5 text-sm font-semibold text-[var(--text)]">Already passing</p>
-      <ul class="mt-2 flex flex-wrap gap-2" role="list">
-        {ownAuditPassed.map((item) => <li class="rounded-md border border-[var(--border)] px-2.5 py-1 text-xs font-semibold text-[var(--text-dim)]">✓ {item}</li>)}
-      </ul>
-      <p class="mt-5 text-xs leading-relaxed text-[var(--text-muted)]">Not covered by this review: a full screen-reader pass with NVDA and VoiceOver, every page of the site, and form error handling. A paid audit covers these for the journeys you choose. An audit and fixes improve access; they are not a guarantee of legal compliance.</p>
+      <h3 class="mt-6 font-heading text-lg font-bold">What we changed on the homepage</h3>
+      <p class="mt-2 text-sm leading-relaxed text-[var(--text-dim)]">Each of our 23 technology links has a visible name. We marked the matching icons as decorative so screen readers can use the text alone. We also made the strip title a heading and kept the hero text at full opacity as it moves into place.</p>
+      <p class="mt-3 text-sm leading-relaxed text-[var(--text-dim)]">In keyboard checks at 390 and 1440 pixels wide, pressing Escape closed the privacy dialog and returned focus to Privacy Choices. The button now sits in a named Privacy controls region.</p>
+      <p class="mt-5 text-sm leading-relaxed text-[var(--text-dim)]">Try it on our <a href="/" class="underline">homepage</a>: the client logos, technologies and projects keep moving, but one Pause button stops all three and is remembered (WCAG 2.2.2). They also pause on hover, touch or keyboard focus, and stay still for visitors who prefer reduced motion. Each item can be reached with Tab, and the hidden loop copy is skipped by screen readers.</p>
+      <p class="mt-4 text-sm text-[var(--text-dim)]">The review did not cover all pages, form errors or a full screen reader test. These findings are not a guarantee of legal compliance.</p>
     </section>
 
     <section id="how-we-test" class="scroll-mt-28" aria-labelledby="test-title">
       <h2 id="test-title" class="font-heading text-2xl font-bold text-[var(--text)] sm:text-3xl">How we test: automated and manual</h2>
-      <p class="mt-2 max-w-3xl text-[var(--text-dim)]">No single method finds every barrier. A scanner is fast but sees only part of the problem, so each audit combines the methods below. On our own site, the scanner found the link-name and contrast problems; the keyboard test confirmed the skip link and focus outlines worked.</p>
-      <div class="mt-6 overflow-x-auto rounded-xl border border-[var(--border)]" role="region" aria-labelledby="test-title" tabindex="0">
+      <p class="mt-2 max-w-3xl text-[var(--text-dim)]">Our automated checks use free tools anyone can run: IBM Equal Access Accessibility Checker, WAVE and Lighthouse. NVDA screen reader testing on Windows is available by agreement. No single method finds every barrier. A scanner is fast but sees only part of the problem, so each audit combines the methods below. On our own site, the scanner found the link-name and contrast problems; the keyboard test confirmed the skip link and focus outlines worked.</p>
+      <div class="mt-6 overflow-x-auto rounded-xl border border-[var(--border)]" role="group" aria-labelledby="test-title" tabindex="0">
         <table class="w-full min-w-[40rem] text-left text-sm">
           <thead>
             <tr class="border-b border-[var(--border)] text-xs uppercase tracking-[0.12em] text-[var(--text-muted)]">
@@ -279,34 +328,10 @@ const options = [
       </div>
     </section>
 
-    <section aria-labelledby="paths-title">
-      <h2 id="paths-title" class="font-heading text-2xl font-bold text-[var(--text)] sm:text-3xl">Three ways to start</h2>
-      <div class="mt-6 grid gap-5 lg:grid-cols-3">
-        <div class="tilt-card flex flex-col p-6" style="--card-color: var(--ac-blue);">
-          <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--ac-blue)]">Most clients start here</p>
-          <h3 class="mt-2 font-heading text-lg font-bold text-[var(--text)]">Discuss remediation</h3>
-          <p class="mt-2 text-sm leading-relaxed text-[var(--text-dim)]">You know the site has barriers, or you have a letter or a deadline. We look at the site and agree the scope, priorities and price of the fixes in writing.</p>
-          <a href="/schedule-consultation/" class="mt-auto inline-flex min-h-11 w-fit items-center rounded-lg bg-[var(--accent)] px-5 py-2.5 text-sm font-bold text-white transition hover:brightness-110">Discuss remediation</a>
-        </div>
-        <div class="tilt-card flex flex-col p-6" style="--card-color: var(--ac-teal);">
-          <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--ac-teal)]">Quick check · <LocalPrice prices={AP.quickCheck} /></p>
-          <h3 class="mt-2 font-heading text-lg font-bold text-[var(--text)]">A limited first look</h3>
-          <p class="mt-2 text-sm leading-relaxed text-[var(--text-dim)]">An automated scan plus manual checks of the homepage and one journey. It is not a full audit. The fee is credited toward the audit.</p>
-          <a href="/website-audit/#paid-wcag-audit" class="mt-auto pt-4 text-sm font-semibold text-[var(--text)] underline underline-offset-4">Book the quick check →</a>
-        </div>
-        <div class="tilt-card flex flex-col p-6" style="--card-color: var(--ac-indigo);">
-          <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--ac-indigo)]">Audit and remediation plan · from <LocalPrice prices={AP.audit} /></p>
-          <h3 class="mt-2 font-heading text-lg font-bold text-[var(--text)]">A scoped WCAG 2.2 AA audit</h3>
-          <p class="mt-2 text-sm leading-relaxed text-[var(--text-dim)]">Tests up to about 10 templates and 2 to 3 journeys, then identifies and prioritises the fixes. Implementing them is quoted separately; larger sites are quoted to scope.</p>
-          <a href="#options-title" class="mt-auto pt-4 text-sm font-semibold text-[var(--text)] underline underline-offset-4">See all prices →</a>
-        </div>
-      </div>
-    </section>
-
     <section id="check-vs-audit" class="scroll-mt-28" aria-labelledby="cmp-title">
       <h2 id="cmp-title" class="font-heading text-2xl font-bold text-[var(--text)] sm:text-3xl">Quick check or full audit: what each includes</h2>
       <p class="mt-2 max-w-3xl text-[var(--text-dim)]">The quick check is a first look, not an audit. Use it to decide whether, and how much, to invest; its fee is credited if you go on to the audit.</p>
-      <div class="mt-6 overflow-x-auto rounded-xl border border-[var(--border)]" role="region" aria-labelledby="cmp-title" tabindex="0">
+      <div class="mt-6 overflow-x-auto rounded-xl border border-[var(--border)]" role="group" aria-labelledby="cmp-title" tabindex="0">
         <table class="w-full min-w-[36rem] text-left text-sm">
           <thead>
             <tr class="border-b border-[var(--border)] text-xs uppercase tracking-[0.12em] text-[var(--text-muted)]">
@@ -343,14 +368,14 @@ const options = [
       </div>
     </section>
 
-    <section class="grid gap-4 lg:grid-cols-2" aria-labelledby="ecom-title">
+    <section id="ecommerce-accessibility" class="scroll-mt-32 grid gap-4 lg:grid-cols-2" aria-labelledby="ecom-title">
       <div class="tilt-card p-6 sm:p-8" style="--card-color: var(--ac-cyan);">
         <h2 id="ecom-title" class="font-heading text-xl font-bold text-[var(--text)]">Ecommerce accessibility that covers the whole sale</h2>
-        <p class="mt-2 text-sm leading-relaxed text-[var(--text-dim)]">An accessible product page is not enough if a customer cannot choose an option, apply a coupon, understand an error or pay. We test the connected journey on Shopify, WooCommerce, Medusa.js and custom stores, including the third-party services they rely on.</p>
+        <p class="mt-2 text-sm leading-relaxed text-[var(--text-dim)]">An accessible product page is not enough if a customer cannot choose an option, apply a coupon, understand an error or pay. We check Shopify theme controls, WooCommerce plugin forms and <a class="underline" href="/services/ecommerce/medusa-js-development/">Medusa.js storefronts</a>, including cart focus and payment errors. For Zoho Commerce and hosted checkouts, we separate changes your team controls from issues that need the platform provider.</p>
         <ul class="mt-4 grid gap-x-4 gap-y-2 text-sm text-[var(--text)] sm:grid-cols-2" role="list">
           {['Navigation and search', 'Product media and options', 'Cart and checkout', 'Forms and errors', 'Accounts and subscriptions', 'Payments and shipping'].map((item) => <li>✓ {item}</li>)}
         </ul>
-        <a href="/services/ecommerce/" class="mt-3 inline-block text-sm font-semibold text-[var(--ac-cyan)] underline underline-offset-4">Our ecommerce development services →</a>
+        <a href="/services/ecommerce/" class="mt-3 inline-block text-sm font-semibold text-[var(--ac-cyan)] underline underline-offset-4">Our ecommerce development services →</a> <p class="mt-3 text-sm"><a class="font-semibold text-[var(--text)] underline underline-offset-4" href="/services/ada-compliant-web-design/shopify-accessibility-remediation/">Shopify accessibility repairs and pricing →</a></p>
       </div>
       <div class="tilt-card p-6 sm:p-8" style="--card-color: var(--ac-indigo);">
         <h2 class="font-heading text-xl font-bold text-[var(--text)]">ADA and WCAG for the United States and Canada</h2>
@@ -359,6 +384,11 @@ const options = [
       </div>
     </section>
 
+    <section class="tilt-card p-6 sm:p-8" style="--card-color: var(--ac-teal);">
+      <h2 id="white-label-accessibility" class="scroll-mt-32 font-heading text-2xl font-bold">White-label accessibility services for agencies</h2>
+      <p class="my-4 leading-relaxed text-[var(--text-dim)]">Keep your client relationship and bring us in under NDA. We can turn an existing audit into developer tickets, repair components in your codebase or provide dedicated development support. For each release, agree which journeys to retest and who signs off the changes.</p>
+      <a href="/services/ada-compliant-web-design/white-label-accessibility-services/" class="font-semibold underline underline-offset-4">Explore white-label services →</a>
+    </section>
     <section id="choosing-a-provider" class="tilt-card tilt-card--lg scroll-mt-28 p-6 sm:p-8" style="--card-color: var(--ac-indigo);" aria-labelledby="provider-title">
       <p class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--ac-indigo)]">Comparing remediation providers</p>
       <h2 id="provider-title" class="mt-2 font-heading text-2xl font-bold text-[var(--text)] sm:text-3xl">Six questions to ask any ADA remediation company</h2>
@@ -374,9 +404,10 @@ const options = [
     </section>
 
     <section aria-labelledby="options-title">
-      <h2 id="options-title" class="font-heading text-2xl font-bold text-[var(--text)] sm:text-3xl">Service options and starting costs</h2>
-      <p class="mt-2 text-[var(--text-dim)]">For US and other international organisations, shown in your currency. Pricing follows the website's unique page types, journeys, documents and integrations, and you receive a written scope before work begins. The quick check fee is credited toward the full audit.</p>
-      <div class="tilt-card mt-5 overflow-x-auto" style="--card-color: var(--ac-blue);">
+      <h2 id="options-title" class="scroll-mt-32 font-heading text-2xl font-bold text-[var(--text)] sm:text-3xl">Service options and starting costs</h2>
+      <p class="mt-2 text-[var(--text-dim)]">For US and other international organisations, shown in your currency. Pricing follows the website's unique page types, journeys, documents and integrations, and you receive a written scope before work begins. The quick check fee is credited toward the full audit. Shopify and ecommerce remediation typically costs US$3,500 to US$10,000.</p>
+      <div class="tilt-card mt-5" style="--card-color: var(--ac-blue);">
+        <div role="group" aria-labelledby="options-title" tabindex="0" class="relative overflow-x-auto">
         <table class="w-full min-w-[40rem] text-left text-sm">
           <thead><tr class="border-b border-[var(--border)] text-xs uppercase tracking-wider text-[var(--text-muted)]"><th scope="col" class="px-5 py-3 font-semibold">Service</th><th scope="col" class="px-5 py-3 font-semibold">Best for</th><th scope="col" class="px-5 py-3 font-semibold">Price</th></tr></thead>
           <tbody>
@@ -392,6 +423,7 @@ const options = [
             ))}
           </tbody>
         </table>
+        </div>
       </div>
     </section>
 

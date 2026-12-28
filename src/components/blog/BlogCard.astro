@@ -15,7 +15,7 @@ const href = `/blog/${post.data.category}/${post.id}/`;
 const date = new Date(post.data.publishDate);
 const desc = post.data.description.length > 125 ? post.data.description.slice(0, 124) + '…' : post.data.description;
 ---
-<article class="blog-card tilt-card tilt-card--hover group flex h-full flex-col" style={`--card-color: ${blogCategoryColor(post.data.category)};`}>
+<article aria-label={post.data.title} class="blog-card tilt-card tilt-card--hover group flex h-full flex-col" style={`--card-color: ${blogCategoryColor(post.data.category)};`}>
   {post.data.featuredImage?.src && (
     <a href={href} aria-hidden="true" tabindex="-1" class="block aspect-[16/9] overflow-hidden">
       <Image

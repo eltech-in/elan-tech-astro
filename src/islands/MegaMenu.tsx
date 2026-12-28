@@ -203,7 +203,7 @@ export default function MegaMenu({ currentPath, products = [] }: MegaMenuProps) 
             type="button"
             aria-haspopup="true"
             aria-expanded={activeMenu === 'services'}
-            aria-controls="desktop-mega-menu"
+            aria-controls={activeMenu === 'services' ? 'desktop-mega-menu' : undefined}
             aria-label="Show services menu"
             onClick={() => toggleMenu('services')}
             className="flex min-h-9 min-w-8 items-center justify-center rounded-md text-[var(--text-dim)] transition-colors hover:bg-[var(--bg)] hover:text-[var(--text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
@@ -224,7 +224,7 @@ export default function MegaMenu({ currentPath, products = [] }: MegaMenuProps) 
             type="button"
             aria-haspopup="true"
             aria-expanded={activeMenu === 'products'}
-            aria-controls="desktop-mega-menu"
+            aria-controls={activeMenu === 'products' ? 'desktop-mega-menu' : undefined}
             aria-label="Show products menu"
             onClick={() => toggleMenu('products')}
             className="flex min-h-9 min-w-8 items-center justify-center rounded-md text-[var(--text-dim)] transition-colors hover:bg-[var(--bg)] hover:text-[var(--text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"

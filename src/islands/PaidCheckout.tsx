@@ -157,7 +157,7 @@ export default function PaidCheckout({ product, currency: pinned, needsUrl = fal
       </label>
       <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" value={form._honey} onChange={set('_honey')} />
 
-      <fieldset className="mt-5">
+      <fieldset className="mt-5" aria-label={`Pay in: ${product.replace(/-/g, ' ')}`}>
         <legend className="text-sm font-semibold text-[var(--text)]">Pay in</legend>
         <div className="mt-2 flex flex-wrap gap-2">
           {options.map((c) => (

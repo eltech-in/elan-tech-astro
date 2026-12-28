@@ -302,6 +302,29 @@ const markdownHref = /^\/404\/?$/.test(pagePath) ? null : `${pagePath}index.md`;
         });
       })();
     </script>
+    <script>
+      // Scrollable boxes (wide tables, card rows) take keyboard focus only while they actually
+      // scroll, so keyboard users can scroll them (WCAG 2.1.1) without extra tab stops when they
+      // fit (IBM Equal Access: tabbable elements need a widget role unless they scroll).
+      const scrollBoxes = Array.from(document.querySelectorAll<HTMLElement>('[tabindex="0"]')).filter((el) =>
+        !el.matches('a, button, input, select, textarea, summary, [role="button"], [role="link"], [role="tab"], [role="slider"], [role="listbox"], [role="menuitem"], [role="dialog"]')
+        && /auto|scroll/.test(getComputedStyle(el).overflowX));
+      const fitScrollBox = (el: HTMLElement) => {
+        if (el.scrollWidth > el.clientWidth + 1) el.setAttribute('tabindex', '0');
+        else if (document.activeElement !== el) el.removeAttribute('tabindex');
+      };
+      const scrollBoxObserver = new ResizeObserver((entries) => entries.forEach((entry) => fitScrollBox(entry.target as HTMLElement)));
+      scrollBoxes.forEach((el) => { fitScrollBox(el); scrollBoxObserver.observe(el); });
+
+      // Cards marked up as <article> take their own heading as their name, so a list of cards
+      // reads as distinct items (IBM Equal Access: articles need unique labels).
+      document.querySelectorAll<HTMLElement>('article:not([aria-label]):not([aria-labelledby])').forEach((card, index) => {
+        const heading = card.querySelector<HTMLElement>('h1, h2, h3, h4, h5, h6');
+        if (!heading) return;
+        if (!heading.id) heading.id = `card-title-${index + 1}`;
+        card.setAttribute('aria-labelledby', heading.id);
+      });
+    </script>
     <Fragment set:html="<!--/email_off-->" />
   </body>
 </html>
