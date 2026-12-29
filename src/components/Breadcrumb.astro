@@ -1,8 +1,10 @@
 ---
 interface Props {
   items: Array<{ name: string; href: string }>;
+  /** Accessible name of the navigation (the Arabic page passes its own). */
+  label?: string;
 }
-const { items } = Astro.props;
+const { items, label = 'Breadcrumb' } = Astro.props;
 
 // Ensure Home is always the first item
 const crumbs =
@@ -10,7 +12,7 @@ const crumbs =
     ? items
     : [{ name: 'Home', href: '/' }, ...items];
 ---
-<nav aria-label="Breadcrumb" class="w-full">
+<nav aria-label={label} class="w-full">
   <ol class="flex flex-wrap items-center gap-1 text-sm text-[var(--text-muted)]">
     {crumbs.map((item, index) => {
       const isLast = index === crumbs.length - 1;

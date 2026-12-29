@@ -2,6 +2,8 @@
 import ServiceLayout from '../../../layouts/ServiceLayout.astro';
 import ServicePage from '../../../components/service/ServicePage.astro';
 import { breadcrumbSchema, faqSchema, serviceSchema } from '../../../utils/schema';
+import LocalPrice from '../../../components/LocalPrice.astro';
+import { ACCESSIBILITY_PRICES as AP, formatPrice } from '../../../data/auditPricing';
 
 const path = '/services/ada-compliant-web-design/shopify-accessibility-remediation/';
 const heading = 'Shopify Accessibility Remediation Services';
@@ -31,7 +33,7 @@ const schema = [
     intro="Can a shopper choose a size, change the quantity and pay without a mouse? We trace barriers through your store, repair the code you control and retest the purchase on the updated theme."
     highlights={['Liquid theme and app review','Keyboard and screen reader testing','Existing reports welcome','Documented retesting']}
     primaryCta={{label:'Request a Shopify accessibility quote',href:quote}}
-    secondaryCta={{label:'Book a US$99 Quick Check',href:'/website-audit/#paid-wcag-audit'}}
+    secondaryCta={{label:`Book a ${formatPrice(AP.quickCheck.USD, 'USD')} Quick Check`,href:'/website-audit/#paid-wcag-audit'}}
     offersTitle="Where can a purchase break down?"
     offers={[
       {title:'Finding a product',text:'Navigate menus, narrow a collection with filters and check whether the updated result count is announced.'},
@@ -60,13 +62,13 @@ const schema = [
     <section class="tilt-card p-6" style="--card-color:var(--ac-emerald)">
       <h2 class="font-heading text-2xl font-bold">Shopify audit and repair pricing</h2>
       <ul class="my-4 space-y-3">
-        <li><strong>US$99 Quick Check:</strong> homepage and one journey, 2 to 3 business days. Credited towards a full audit.</li>
-        <li><a class="font-bold underline" href="/get-quote/#service=shopify-audit">WCAG audit from US$1,500:</a> scoped findings and action plan, 5 to 10 business days. Fixes are separate.</li>
-        <li><strong>Targeted fixes from US$750:</strong> agreed issues only, 3 to 7 business days.</li>
-        <li><strong>Typical store remediation: US$3,500 to US$10,000</strong> over 3 to 6 weeks. Complex and Plus stores require a custom quote.</li>
-        <li><a class="underline" href="/get-quote/#service=accessibility-monitoring">Monitoring at US$199/month or quarterly retesting at US$499</a>.</li>
+        <li><strong><LocalPrice prices={AP.quickCheck} /> Quick Check:</strong> homepage and one journey, 2 to 3 business days. Credited towards a full audit.</li>
+        <li><a class="font-bold underline" href="/get-quote/#service=shopify-audit">WCAG audit from <LocalPrice prices={AP.audit} />:</a> scoped findings and action plan, 5 to 10 business days. Fixes are separate.</li>
+        <li><strong>Targeted fixes from <LocalPrice prices={AP.targetedFixes} />:</strong> agreed issues only, 3 to 7 business days.</li>
+        <li><strong>Typical store remediation: <LocalPrice prices={AP.ecomRemediationFrom} /> to <LocalPrice prices={AP.ecomRemediationTo} /></strong> over 3 to 6 weeks. Complex and Plus stores require a custom quote.</li>
+        <li><a class="underline" href="/get-quote/#service=accessibility-monitoring">Monitoring at <LocalPrice prices={AP.monitoring} />/month or quarterly retesting at <LocalPrice prices={AP.retest} /></a>.</li>
       </ul>
-      <p>Estimates start after approval, access and agreed payment. For a rapid audit, approve remediation of US$5,000 or more within 30 days of receiving the report for a 50% audit fee credit. Existing signed terms remain unchanged.</p>
+      <p>Estimates start after approval, access and agreed payment. For a rapid audit, approve remediation of <LocalPrice prices={AP.creditThreshold} /> or more within 30 days of receiving the report for a 50% audit fee credit. Existing signed terms remain unchanged.</p>
     </section>
     <section><h2 class="font-heading text-xl font-bold">Development work and accessibility evidence</h2>
       <p class="mt-3"><a class="underline" href="https://rangresha.com/">Rangresha</a> illustrates our Shopify development work, not an accessibility assessment. For verified examples, see <a class="underline" href="/services/ada-compliant-web-design/#own-audit">what we fixed on our own site</a>.</p>

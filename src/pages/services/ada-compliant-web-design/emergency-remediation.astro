@@ -1,6 +1,7 @@
 ---
 import ServiceLayout from '../../../layouts/ServiceLayout.astro';
-import { ACCESSIBILITY_PRICES as AP } from '../../../data/auditPricing';
+import { ACCESSIBILITY_PRICES as AP, formatPrice } from '../../../data/auditPricing';
+import LocalPrice from '../../../components/LocalPrice.astro';
 import ServicePage from '../../../components/service/ServicePage.astro';
 import RushAssessmentForm from '../../../islands/RushAssessmentForm';
 import { breadcrumbSchema, faqSchema } from '../../../utils/schema';
@@ -24,12 +25,13 @@ const breadcrumbs = [
   { name: 'Emergency Remediation', href: PAGE_URL },
 ];
 
-const credit = 'For new engagements, we credit the US$99 Quick Check towards the full audit. Approve a remediation project of US$5,000 or more within 30 days of receiving the rapid audit report and we credit 50% of the rapid audit fee towards that project. Existing signed terms remain unchanged.';
+const usd = (prices: { USD: number }) => formatPrice(prices.USD, 'USD');
+const credit = `For new engagements, we credit the ${usd(AP.quickCheck)} Quick Check towards the full audit. Approve a remediation project of ${usd(AP.creditThreshold)} or more within 30 days of receiving the rapid audit report and we credit 50% of the rapid audit fee towards that project. Existing signed terms remain unchanged.`;
 const faqs = [
   ['Is the priority enquiry free?', 'Yes. We review your request and confirm availability. Submitting the form does not buy an audit or require a booking advance.'],
   ['Can you help after an ADA demand letter?', 'We can investigate reported technical barriers and document fixes. Your attorney should handle correspondence and legal deadlines. We cannot guarantee a legal outcome.'],
   ['Will work start within 48 hours?', 'We aim to respond within 48 hours. We confirm the start date after checking availability and technical scope. This is not a completion promise.'],
-  ['What is the difference between a US$99 check and a rapid audit?', 'The check samples the homepage and one journey. A rapid audit starts at US$1,500 and includes findings mapped to WCAG and a prioritised plan for agreed templates and journeys. Fixes are separate.'],
+  [`What is the difference between a ${usd(AP.quickCheck)} check and a rapid audit?`, `The check samples the homepage and one journey. A rapid audit starts at ${usd(AP.audit)} and includes findings mapped to WCAG and a prioritised plan for agreed templates and journeys. Fixes are separate.`],
   ['How do fee credits work?', credit],
   ['Can you use another auditor’s report?', 'Yes. We reproduce the issues before quoting and can work directly with your developer. We arrange a secure handover separately.'],
   ['Can you repair a Shopify theme without replacing it?', 'Often we can correct shared components. We identify checkout or app changes that only the platform provider can make.'],
@@ -38,10 +40,10 @@ const faqs = [
 ].map(([question, answer]) => ({ question, answer }));
 
 const packages = [
-  { name: 'Accessibility Quick Check', price: AP.quickCheck.USD, text: 'Homepage and one journey. A short list of priorities, not a full audit.', time: '2 to 3 business days', label: 'Book a Quick Check', href: '/website-audit/#paid-wcag-audit' },
-  { name: 'Rapid WCAG audit', price: AP.audit.USD, from: true, text: 'Manual and automated assessment with an action plan. Implementation is separate.', time: '5 to 10 business days', label: 'Request an audit', href: '#rush-assessment' },
-  { name: 'Targeted fixes', price: 750, from: true, text: 'A defined set of code corrections, not a full website review or rebuild.', time: '3 to 7 business days', label: 'Discuss fixes', href: '#rush-assessment' },
-  { name: 'Monitoring', price: AP.monitoring.USD, monthly: true, text: 'Scheduled checks on agreed journeys. New development is separate.', time: 'Schedule agreed in writing', label: 'Discuss monitoring', href: '/schedule-consultation/' },
+  { name: 'Accessibility Quick Check', price: AP.quickCheck.USD, prices: AP.quickCheck, text: 'Homepage and one journey. A short list of priorities, not a full audit.', time: '2 to 3 business days', label: 'Book a Quick Check', href: '/website-audit/#paid-wcag-audit' },
+  { name: 'Rapid WCAG audit', price: AP.audit.USD, prices: AP.audit, from: true, text: 'Manual and automated assessment with an action plan. Implementation is separate.', time: '5 to 10 business days', label: 'Request an audit', href: '#rush-assessment' },
+  { name: 'Targeted fixes', price: AP.targetedFixes.USD, prices: AP.targetedFixes, from: true, text: 'A defined set of code corrections, not a full website review or rebuild.', time: '3 to 7 business days', label: 'Discuss fixes', href: '#rush-assessment' },
+  { name: 'Monitoring', price: AP.monitoring.USD, prices: AP.monitoring, monthly: true, text: 'Scheduled checks on agreed journeys. New development is separate.', time: 'Schedule agreed in writing', label: 'Discuss monitoring', href: '/schedule-consultation/' },
 ];
 const steps = [
   {title: 'Confirm the deadline', text: 'Discuss any legal correspondence with counsel. Share only the public URL and target date here.'},
@@ -129,20 +131,20 @@ const schemas = [serviceSchemaObj, faqSchema(faqs), breadcrumbSchema(schemaBread
 
     <section id="pricing-title" class="scroll-mt-32" aria-labelledby="price-heading">
       <h2 id="price-heading" class="font-heading text-2xl font-bold sm:text-3xl">Emergency pricing and estimated delivery</h2>
-      <p class="mt-3 text-[var(--text-dim)]">Prices below are in US dollars. Estimates start after scope approval, access and agreed payment. Complexity, third-party restrictions and availability affect dates.</p>
+      <p class="mt-3 text-[var(--text-dim)]">Prices are shown in your currency. Estimates start after scope approval, access and agreed payment. Complexity, third-party restrictions and availability affect dates.</p>
       <ul class="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4" role="list">
         {packages.map(pkg => (
           <li class="tilt-card flex flex-col gap-3 p-5" style="--card-color: var(--svc-emergency);">
             <h3 class="font-heading text-lg font-bold">{pkg.name}</h3>
-            <p class="text-xl font-bold">{pkg.from && 'From '}US${pkg.price.toLocaleString('en-US')}{pkg.monthly && '/month'}</p>
+            <p class="text-xl font-bold">{pkg.from && 'From '}<LocalPrice prices={pkg.prices} />{pkg.monthly && '/month'}</p>
             <p class="text-sm text-[var(--text-dim)]">{pkg.text}</p>
             <p class="text-sm font-semibold">{pkg.time}</p>
             <a href={pkg.href} class="mt-auto pt-3 font-semibold underline underline-offset-4">{pkg.label} →</a>
           </li>
         ))}
       </ul>
-      <p class="mt-5 leading-relaxed">Typical website remediation: US$2,500 to US$8,000 (2 to 4 weeks). Shopify and ecommerce: US$3,500 to US$10,000 (3 to 6 weeks). Complex portals require a separate quote. Allow 2 to 5 business days after fixes for retesting.</p>
-      <p class="mt-3 text-sm text-[var(--text-dim)]">Quarterly retest: US$499. ACR / VPAT documentation after assessment: from US$750. {credit}</p>
+      <p class="mt-5 leading-relaxed">Typical website remediation: <LocalPrice prices={AP.remediationFrom} /> to <LocalPrice prices={AP.remediationTo} /> (2 to 4 weeks). Shopify and ecommerce: <LocalPrice prices={AP.ecomRemediationFrom} /> to <LocalPrice prices={AP.ecomRemediationTo} /> (3 to 6 weeks). Complex portals require a separate quote. Allow 2 to 5 business days after fixes for retesting.</p>
+      <p class="mt-3 text-sm text-[var(--text-dim)]">Quarterly retest: <LocalPrice prices={AP.retest} />. ACR / VPAT documentation after assessment: from <LocalPrice prices={AP.acr} />. For new engagements, we credit the <LocalPrice prices={AP.quickCheck} /> Quick Check towards the full audit. Approve a remediation project of <LocalPrice prices={AP.creditThreshold} /> or more within 30 days of receiving the rapid audit report and we credit 50% of the rapid audit fee towards that project. Existing signed terms remain unchanged.</p>
     </section>
     <section class="grid gap-4 md:grid-cols-2">
       <div class="tilt-card p-6" style="--card-color: var(--ac-blue);">

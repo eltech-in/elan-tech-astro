@@ -21,15 +21,23 @@ interface Props {
   schema?: object | object[];
   geo?: { region: string; placename: string; lat: number; lng: number };
   standalone?: boolean;
+  /** Page language and direction (the Arabic UAE page is ar / rtl). */
+  lang?: string;
+  dir?: 'ltr' | 'rtl';
+  /** Language versions of this page, for hreflang links. */
+  alternates?: { hreflang: string; href: string }[];
 }
 
-const { title, description, canonical, ogImage, ogType, noindex, schema, geo, standalone = false } = Astro.props;
+const { title, description, canonical, ogImage, ogType, noindex, schema, geo, standalone = false, lang = 'en', dir, alternates } = Astro.props;
 // Markdown copy of this page for AI agents, written by scripts/build-markdown.mjs (not for the 404 page).
 const pagePath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+// The header, footer and other site-wide parts are English on every page; a page in another
+// language marks them lang="en" and sets its own language and direction on <main> only.
+const chromeLang = lang === 'en' ? undefined : 'en';
 const markdownHref = /^\/404\/?$/.test(pagePath) ? null : `${pagePath}index.md`;
 ---
 <!DOCTYPE html>
-<html lang="en" class="light">
+<html lang={lang} class="light">
   <head>
     {import.meta.env.PUBLIC_ELAN_GTM_LEADS === 'true' && <meta name="elan-gtm-leads" content="enabled" />}
     <script is:inline>
@@ -53,6 +61,8 @@ const markdownHref = /^\/404\/?$/.test(pagePath) ? null : `${pagePath}index.md`;
       noindex={noindex}
       schema={schema}
       geo={geo}
+      lang={lang}
+      alternates={alternates}
     />
     {markdownHref && <link rel="alternate" type="text/markdown" href={markdownHref} />}
     <!-- Google Site Verification -->
@@ -262,16 +272,28 @@ const markdownHref = /^\/404\/?$/.test(pagePath) ? null : `${pagePath}index.md`;
     {/* Cloudflare: leave email addresses alone (15 Dec 2026). Its Email Obfuscation setting turned every
         mailto link into /cdn-cgi/l/email-protection, which fails without JavaScript and for crawlers. */}
     <Fragment set:html="<!--email_off-->" />
-    {!standalone && <nav aria-label="Skip navigation"><SkipLink /></nav>}
-    {!standalone && <Header />}
-    <main id="main-content" tabindex="-1">
+    {!standalone && <nav aria-label="Skip navigation" lang={chromeLang}><SkipLink /></nav>}
+    {!standalone && (chromeLang ? <div class="contents" lang={chromeLang}><Header /></div> : <Header />)}
+    <main id="main-content" tabindex="-1" lang={lang === 'en' ? undefined : lang} dir={dir}>
       <slot />
     </main>
-    {!standalone && <Footer />}
-    {!standalone && <WhatsAppFloat />}
-    {!standalone && <StickyContactBar />}
-    {!standalone && <VentureSlideIn />}
-    <ConsentManager standalone={standalone} />
+    {chromeLang ? (
+      <div class="contents" lang={chromeLang}>
+        {!standalone && <Footer />}
+        {!standalone && <WhatsAppFloat />}
+        {!standalone && <StickyContactBar />}
+        {!standalone && <VentureSlideIn />}
+        <ConsentManager standalone={standalone} />
+      </div>
+    ) : (
+      <>
+        {!standalone && <Footer />}
+        {!standalone && <WhatsAppFloat />}
+        {!standalone && <StickyContactBar />}
+        {!standalone && <VentureSlideIn />}
+        <ConsentManager standalone={standalone} />
+      </>
+    )}
     <AgentTools />
     {!standalone && <div class="h-20 lg:hidden" aria-hidden="true"></div>}
     <script is:inline define:vars={{ PRICE_SYMBOLS }}>

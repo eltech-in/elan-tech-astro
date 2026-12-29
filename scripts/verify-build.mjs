@@ -998,8 +998,8 @@ await (async () => {
   check('Accessibility services are priced for international markets only (no INR)', noInr);
 })();
 check('India country page does not offer accessibility services; other country pages do', fileNotContains('web-design-company-india/index.html', 'Accessibility quick check')
-  && fileContains('web-design-company-usa/index.html', 'Accessibility quick check', 'US$1,500'));
-check('ADA page shows the accessibility price ladder', fileContains('services/ada-compliant-web-design/index.html', 'Accessibility quick check', 'WCAG 2.2 AA audit and remediation plan', 'US$1,500', 'US$2,500', 'US$8,000', 'ACR / VPAT', 'US$750', 'US$199'));
+  && fileContains('web-design-company-usa/index.html', 'Accessibility quick check', 'US$990'));
+check('ADA page shows the accessibility price ladder', fileContains('services/ada-compliant-web-design/index.html', 'Accessibility quick check', 'WCAG 2.2 AA audit and remediation plan', 'US$990', 'US$1,490', 'US$4,990', 'ACR / VPAT', 'US$490', 'US$129'));
 check('Country pages show audit prices in their own currency', fileContains('web-design-company-dubai-uae/index.html', 'AED 79', 'AED 369')
   && fileContains('web-design-company-canada/index.html', 'C$25', 'C$139')
   && fileContains('web-design-company-usa/index.html', 'US$22', 'US$99')
@@ -1141,7 +1141,7 @@ check('Service pages carry their distinct-job sections', [
 ].every(([page, ...text]) => fileContains(page, ...text)));
 check('Emergency page makes no unconditional timeline or unverified client claim', fileContains('services/ada-compliant-web-design/emergency-remediation/index.html',
   'Emergency ADA Website Remediation Services', 'Request a rush assessment', 'confirmed after review',
-  'Submitting this enquiry is free', '50% of the rapid audit fee', 'US$5,000', 'within 30 days', 'US$3,500 to US$10,000')
+  'Submitting this enquiry is free', '50% of the rapid audit fee', 'US$3,000', 'within 30 days', 'US$1,990', 'US$5,990', 'US$399')
   && fileNotContains('services/ada-compliant-web-design/emergency-remediation/index.html', 'in 30 Days')
   && fileNotContains('services/ada-compliant-web-design/emergency-remediation/index.html', 'UK, and Australian clients')
   && fileNotContains('services/ada-compliant-web-design/emergency-remediation/index.html', 'Almost always, yes'));
@@ -1335,6 +1335,14 @@ check('Service, location and homepage proof features Healthy Genie, not Puritas 
 check('UAE page is indexable, linked site-wide and still makes no UAE client claim', fileContains('web-design-company-dubai-uae/index.html',
   '<meta name="robots" content="index,follow">', 'not UAE client claims', 'Products that fit UAE sectors', 'https://wa.me/918788834630', 'href="/technologies/"', 'href="/products/real-estate-portal/"')
   && ['index.html', 'about/index.html'].every(page => fileContains(page, 'href="/web-design-company-dubai-uae/"')));
+check('Arabic UAE page is right to left, linked both ways with hreflang, and keeps the honesty rules',
+  fileContains('ar/web-design-company-dubai-uae/index.html', '<html lang="ar"', 'lang="ar" dir="rtl"', '<div class="contents" lang="en">',
+    '<meta name="robots" content="index,follow">', 'content="ar_AE"',
+    'hreflang="ar" href="https://elan-tech.net/ar/web-design-company-dubai-uae/"', 'hreflang="x-default" href="https://elan-tech.net/web-design-company-dubai-uae/"',
+    'مختص مؤهل في اللغة العربية', 'لا ادعاءات بعملاء في الإمارات', 'نعمل ونتواصل باللغة الإنجليزية', 'AED 79', 'AED 369')
+  && fileContains('web-design-company-dubai-uae/index.html', 'hreflang="ar" href="https://elan-tech.net/ar/web-design-company-dubai-uae/"', 'href="/ar/web-design-company-dubai-uae/"')
+  && fileContains('sitemap-0.xml', 'https://elan-tech.net/ar/web-design-company-dubai-uae/')
+  && fileNotContains('index.html', 'hreflang='));
 
 // The Dubai and BNI presentations are independent files, not website pages.
 // Deploys mirror dist/ to the server with --delete, so server-only files must live in public/.

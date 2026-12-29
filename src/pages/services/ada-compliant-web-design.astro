@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     question: 'How much does an ADA website audit and remediation cost?',
-    answer: `An accessibility quick check costs ${usd(AP.quickCheck.USD)}. A full WCAG 2.2 AA audit and remediation plan starts at ${usd(AP.audit.USD)} for up to about 10 page templates and 2 to 3 journeys; it identifies and prioritises the fixes, and implementing them is quoted separately. Larger sites are quoted to scope. Code-level remediation is quoted after the audit and is typically ${usd(AP.remediationFrom.USD)} to ${usd(AP.remediationTo.USD)} for a small website. Shopify and ecommerce remediation typically costs US$3,500 to US$10,000. Prices are also shown in your local currency. These services are offered to US and other international organisations.`,
+    answer: `An accessibility quick check costs ${usd(AP.quickCheck.USD)}. A full WCAG 2.2 AA audit and remediation plan starts at ${usd(AP.audit.USD)} for up to about 10 page templates and 2 to 3 journeys; it identifies and prioritises the fixes, and implementing them is quoted separately. Larger sites are quoted to scope. Code-level remediation is quoted after the audit and is typically ${usd(AP.remediationFrom.USD)} to ${usd(AP.remediationTo.USD)} for a small website. Shopify and ecommerce remediation typically costs ${usd(AP.ecomRemediationFrom.USD)} to ${usd(AP.ecomRemediationTo.USD)}. Prices are also shown in your local currency. These services are offered to US and other international organisations.`,
   },
   {
     question: 'How do I choose an ADA website remediation company?',
@@ -405,7 +405,7 @@ const options = [
 
     <section aria-labelledby="options-title">
       <h2 id="options-title" class="scroll-mt-32 font-heading text-2xl font-bold text-[var(--text)] sm:text-3xl">Service options and starting costs</h2>
-      <p class="mt-2 text-[var(--text-dim)]">For US and other international organisations, shown in your currency. Pricing follows the website's unique page types, journeys, documents and integrations, and you receive a written scope before work begins. The quick check fee is credited toward the full audit. Shopify and ecommerce remediation typically costs US$3,500 to US$10,000.</p>
+      <p class="mt-2 text-[var(--text-dim)]">For US and other international organisations, shown in your currency. Pricing follows the website's unique page types, journeys, documents and integrations, and you receive a written scope before work begins. The quick check fee is credited toward the full audit. Shopify and ecommerce remediation typically costs <LocalPrice prices={AP.ecomRemediationFrom} /> to <LocalPrice prices={AP.ecomRemediationTo} />.</p>
       <div class="tilt-card mt-5" style="--card-color: var(--ac-blue);">
         <div role="group" aria-labelledby="options-title" tabindex="0" class="relative overflow-x-auto">
         <table class="w-full min-w-[40rem] text-left text-sm">

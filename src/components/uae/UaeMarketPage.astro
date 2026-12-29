@@ -1,0 +1,590 @@
+---
+// UAE market page, in English or Arabic. A self-contained design (dark "night sky" hero, product
+// screens in perspective, stacked product cards) that still keeps the page's honesty rules:
+// no UAE client, office or deployment is claimed, Arabic needs a qualified specialist,
+// and integrations are validated before they are promised. Words live in src/data/uaeMarketCopy.ts;
+// copy that verify-build.mjs checks is marked "(checked)" there. Product screens are designed
+// mock-ups with sample data. The Arabic page (dir="rtl") links to the English one for the payment
+// form and the full privacy notice, which are English only.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AuditPrice from '../AuditPrice.astro';
+import LocalPrice from '../LocalPrice.astro';
+import Breadcrumb from '../Breadcrumb.astro';
+import ServicesCloud from '../ServicesCloud.astro';
+import InternationalFAQ from '../international/InternationalFAQ.astro';
+import CountryPricing from '../international/CountryPricing.astro';
+import InternationalPrivacyNotice from '../international/InternationalPrivacyNotice.astro';
+import JurisdictionCompliance from '../international/JurisdictionCompliance.astro';
+import MarketArtwork from '../international/MarketArtwork.astro';
+import { Image } from 'astro:assets';
+import { getCountryBySlug } from '../../data/countries';
+import { isIndexedLocationSlug } from '../../data/indexPolicy';
+import { products } from '../../data/products';
+import { ACCESSIBILITY_PRICES } from '../../data/auditPricing';
+import { UAE_COPY, UAE_PATHS, UAE_AR_EXTRA, type UaeLocale } from '../../data/uaeMarketCopy';
+import { serviceSchema, faqSchema, breadcrumbSchema } from '../../utils/schema';
+
+import shotInsurance from '../../assets/uae/insurance.png';
+import shotRealEstate from '../../assets/uae/real-estate.png';
+import shotResort from '../../assets/uae/resort.png';
+import shotConference from '../../assets/uae/conference.png';
+import shotSociety from '../../assets/uae/society.png';
+import shotPms from '../../assets/uae/pms.png';
+import shotCms from '../../assets/uae/central-cms.png';
+import siteHealthyGenie from '../../assets/uae/site-healthygenie.png';
+import siteRangresha from '../../assets/uae/site-rangresha.png';
+
+interface Props { locale: UaeLocale }
+const { locale } = Astro.props;
+const t = UAE_COPY[locale];
+const isAr = locale === 'ar';
+
+const country = getCountryBySlug('dubai-uae')!;
+const pageUrl = UAE_PATHS[locale];
+const faqs = isAr ? UAE_AR_EXTRA.faq : country.faq;
+const schema = [
+  serviceSchema(t.schemaName, t.schemaDescription, `https://elan-tech.net${pageUrl}`, t.areaName, 'Country'),
+  breadcrumbSchema(t.breadcrumbs.map((b) => ({ name: b.name, url: b.href }))),
+  ...(faqs.length > 0 ? [faqSchema(faqs)] : []),
+];
+const alternates = [
+  { hreflang: 'en', href: `https://elan-tech.net${UAE_PATHS.en}` },
+  { hreflang: 'ar', href: `https://elan-tech.net${UAE_PATHS.ar}` },
+  { hreflang: 'x-default', href: `https://elan-tech.net${UAE_PATHS.en}` },
+];
+
+const whatsapp = 'https://wa.me/918788834630';
+const platforms = ['Shopify', 'Medusa.js', 'Zoho Commerce', 'Payload CMS', 'Directus', 'ERPNext', 'Next.js', 'Astro', 'Node.js', 'NestJS', 'PostgreSQL', 'MySQL'];
+
+// Which UAE buyers each product suits. Links and stacks come from products.ts; words from the copy file.
+const productVisuals: Record<string, { shot: ImageMetadata; tint: string }> = {
+  'insurance-agency-management-portal': { shot: shotInsurance, tint: '16 185 129' },
+  'real-estate-portal': { shot: shotRealEstate, tint: '0 180 140' },
+  'resort-management-system': { shot: shotResort, tint: '245 158 11' },
+  'medical-conference-portal': { shot: shotConference, tint: '99 102 241' },
+  'ima-society-portal': { shot: shotSociety, tint: '236 72 153' },
+  'project-management-system': { shot: shotPms, tint: '96 165 250' },
+  'elan-central-cms': { shot: shotCms, tint: '6 182 212' },
+};
+const productCards = Object.entries(productVisuals)
+  .map(([slug, visual]) => {
+    const product = products.find((item) => item.slug === slug);
+    const fit = t.sectorFit[slug];
+    if (!product || !fit) return null;
+    const stack = [...new Set((product.stack ?? []).flatMap((group) => group.items))].slice(0, 6);
+    return { ...visual, sector: fit.sector, fit: fit.fit, title: fit.title ?? product.title, href: `/products/${product.slug}/`, stack };
+  })
+  .filter((card): card is NonNullable<typeof card> => card !== null);
+const projectShots = [siteHealthyGenie, siteRangresha];
+
+const ICONS: Record<string, string> = {
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  coins: '<ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M9 15v2c0 1.7 2.7 3 6 3s6-1.3 6-3v-5c0-1.7-2.7-3-6-3"/>',
+  lang: '<path d="M4 5h8M8 3v2M5.5 5c.8 3 3 5.5 6 7M10.5 5c-.8 3-3 5.5-6 7"/><path d="M13 21l4-9 4 9M14.5 18h5"/>',
+  lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+};
+const ar = UAE_AR_EXTRA;
+---
+
+<BaseLayout
+  title={t.title}
+  description={t.description}
+  canonical={`https://elan-tech.net${pageUrl}`}
+  ogImage="/images/og/uae.jpg"
+  schema={schema}
+  noindex={!isIndexedLocationSlug(country.slug)}
+  lang={t.lang}
+  dir={t.dir}
+  alternates={alternates}
+>
+  <div class:list={['uae', isAr && 'is-ar']}>
+    <!-- ───────────── Hero ───────────── -->
+    <section class="sky hero" aria-labelledby="uae-title">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="beam" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="crumbs"><Breadcrumb items={t.breadcrumbs} label={isAr ? t.breadcrumbLabel : undefined} /></div>
+        <p class="pill" data-reveal>
+          <span aria-hidden="true">{country.flag}</span> {t.pill}
+        </p>
+        <h1 id="uae-title" class="display" data-reveal>
+          {t.h1[0]}<span class="grad">{t.h1[1]}</span>
+        </h1>
+        <p class="lead" data-reveal>{t.introduction}</p>
+        <div class="ctas" data-reveal>
+          <a href="/get-quote/" class="btn-glow">{t.ctaScope} <span aria-hidden="true">{t.arrow}</span></a>
+          <a href="/schedule-consultation/" class="btn-ghost">{t.ctaCall}</a>
+        </div>
+        {t.englishNote && <p class="note" data-reveal>{t.englishNote}</p>}
+        <p class="switch" data-reveal><a href={t.switchLink.href} hreflang={t.switchLink.lang} lang={t.switchLink.lang} dir={t.switchLink.lang === 'ar' ? 'rtl' : 'ltr'}>{t.switchLink.label}</a><span class="sr-only"> ({t.switchLink.text})</span></p>
+        <ul class="trust" role="list" data-reveal>
+          {t.trust.map(([value, label]) => <li><b dir={isAr ? 'ltr' : undefined}>{value}</b> {label}</li>)}
+        </ul>
+      </div>
+
+      <div class="stage" aria-hidden="true">
+        <div class="screen-main">
+          <Image src={shotInsurance} alt="" widths={[800, 1280, 2080]} sizes="(min-width: 1100px) 1040px, 94vw" loading="eager" fetchpriority="high" />
+        </div>
+        <div class="float f1"><Image src={shotRealEstate} alt="" widths={[480, 800]} sizes="360px" /></div>
+        {isAr
+          ? <div class="tag t1"><i></i><span class="ar">العربية</span> <span lang="en" dir="ltr">English</span></div>
+          : <div class="tag t1"><i></i>English <span class="ar" lang="ar" dir="rtl">العربية</span></div>}
+        <div class="tag t2"><i></i>{t.tagCurrency}</div>
+        <div class="tag t3" dir="ltr"><i></i>Shopify · Medusa.js · Zoho Commerce</div>
+      </div>
+      <p class="sample-note">{t.sampleNote}</p>
+    </section>
+
+    <!-- ───────────── Platforms ───────────── -->
+    <section class="strip" aria-label={t.platformsLabel}>
+      <p>{t.platformsLabel}</p>
+      <div class="marquee" dir="ltr"><ul role="list">{[...platforms, ...platforms].map((p, i) => <li aria-hidden={i >= platforms.length ? 'true' : undefined}>{p}</li>)}</ul></div>
+    </section>
+
+    <!-- ───────────── Capabilities ───────────── -->
+    <section class="band" aria-labelledby="uae-implementation">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>{t.capEyebrow}</p>
+        <h2 id="uae-implementation" class="h2" data-reveal>{t.capTitle}</h2>
+        <p class="sub" data-reveal>{t.capSub}</p>
+        <div class="bento">
+          {t.capabilities.map((c) => (
+            <article class={`card ${c.span}`} data-reveal>
+              <div class="card-copy">
+                <h3>{c.title}</h3>
+                <p>{c.text}</p>
+                <a href={c.href} class="more">{t.capMore} <span aria-hidden="true">{t.arrow}</span></a>
+              </div>
+              <div class="card-art"><MarketArtwork variant={c.image} /></div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Products ───────────── -->
+    <section class="band alt" aria-labelledby="uae-products">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>{t.prodEyebrow}</p>
+        <h2 id="uae-products" class="h2" data-reveal>{t.prodTitle}</h2>
+        <p class="sub" data-reveal>{t.prodSub}</p>
+        <ul class="stack" role="list">
+          {productCards.map((card, i) => (
+            <li class="pcard" style={`--tint:${card.tint};--i:${i}`}>
+              <div class="pcard-copy">
+                <p class="pcard-n">{String(i + 1).padStart(2, '0')} · {card.sector}</p>
+                <h3>{card.title}</h3>
+                <p class="pcard-fit">{card.fit}</p>
+                {card.stack.length > 0 && (
+                  <ul class="chips" role="list" aria-label={t.prodStackLabel(card.title)}>
+                    {card.stack.map((item) => <li>{item}</li>)}
+                  </ul>
+                )}
+                <a href={card.href} class="more">{t.prodSee(card.title)} <span aria-hidden="true">{t.arrow}</span></a>
+              </div>
+              <div class="pcard-shot">
+                <Image src={card.shot} alt={t.prodShotAlt(card.title)} widths={[640, 1040, 1600]} sizes="(min-width: 1024px) 640px, 92vw" />
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ───────────── How we work ───────────── -->
+    <section class="band" aria-labelledby="uae-working">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>{t.workEyebrow}</p>
+        <h2 id="uae-working" class="h2" data-reveal>{t.workTitle}</h2>
+        <ul class="facts" role="list">
+          {t.workingFacts.map((fact) => (
+            <li class="fact" data-reveal>
+              <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" set:html={ICONS[fact.icon]} /></span>
+              <h3>{fact.title}</h3>
+              <p>{fact.text}</p>
+              {fact.href && <a href={fact.href} class="more">{fact.linkLabel} <span aria-hidden="true">{t.arrow}</span></a>}
+            </li>
+          ))}
+        </ul>
+
+        <ol class="steps" role="list" data-reveal>
+          {t.steps.map(([name, text], i) => (
+            <li><span class="dot">{i + 1}</span><b>{name}</b><span>{text}</span></li>
+          ))}
+        </ol>
+
+        <div class="principles">
+          {t.principles.map((p) => (
+            <article data-reveal><h3>{p.title}</h3><p>{p.text}</p></article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ───────────── Relevant work ───────────── -->
+    <section class="band alt" aria-labelledby="uae-work">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>{t.relEyebrow}</p>
+        <h2 id="uae-work" class="h2" data-reveal>{t.relTitle}</h2>
+        <p class="sub" data-reveal>{t.relSub}</p>
+        <div class="work">
+          {t.relProjects.map((project, i) => (
+            <a href={project.href} target="_blank" rel="noopener noreferrer" class="wcard" data-reveal>
+              <div class="wshot"><Image src={projectShots[i]} alt={project.alt} widths={[640, 1040, 1440]} sizes="(min-width: 1024px) 560px, 92vw" /></div>
+              <p class="wmeta"><b>{project.name}</b> · {project.meta} <span aria-hidden="true">↗</span><span class="sr-only">{t.newTab}</span></p>
+            </a>
+          ))}
+        </div>
+        <div class="links" data-reveal>
+          {t.relLinks.map((link) => <a href={link.href} class="more">{link.label} <span aria-hidden="true">{t.arrow}</span></a>)}
+        </div>
+      </div>
+    </section>
+
+    {isAr ? (
+      <>
+        <!-- ───────────── Pricing (Arabic) ───────────── -->
+        <section id="pricing" class="scroll-mt-28 border-t border-[var(--border)] py-14 md:py-16" aria-labelledby="country-pricing-title">
+          <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[1fr_1fr] lg:items-center lg:px-8">
+            <div>
+              <p class="text-xs font-bold uppercase text-[var(--accent)]">{ar.pricing.eyebrow}</p>
+              <h2 id="country-pricing-title" class="mt-2 font-heading text-2xl font-bold text-[var(--text)] sm:text-3xl">{ar.pricing.title}</h2>
+              <p class="mt-3 leading-relaxed text-[var(--text-dim)]">{ar.pricing.text}</p>
+              <a href="/get-quote/" class="mt-5 inline-flex min-h-11 items-center rounded-lg bg-[var(--accent)] px-5 py-2.5 font-semibold text-white transition hover:brightness-110">{ar.pricing.quote}</a>
+              <p class="mt-5 text-sm leading-relaxed text-[var(--text-dim)]">{ar.pricing.support} <a class="font-semibold text-[var(--text)] underline underline-offset-4" href="/services/ada-compliant-web-design/#ecommerce-accessibility">{ar.pricing.supportLink} {t.arrow}</a></p>
+              <p class="mt-3 text-sm leading-relaxed text-[var(--text-dim)]">{ar.pricing.booking} <a class="font-semibold text-[var(--text)] underline underline-offset-4" href={`${UAE_PATHS.en}#book-online`} hreflang="en">{ar.pricing.bookingLink} {t.arrow}</a></p>
+            </div>
+            <ul class="grid gap-3 sm:grid-cols-2" role="list">
+              <li class="tilt-card p-5" style="--card-color: var(--ac-teal);">
+                <p class="text-xs font-bold text-[var(--text-muted)]">{ar.pricing.auditTitle}</p>
+                <p class="mt-1 font-heading text-3xl font-bold text-[var(--text)]" dir="ltr"><AuditPrice kind="website" currency="AED" /></p>
+                <p class="mt-1 text-sm text-[var(--text-dim)]">{ar.pricing.auditText}</p>
+                <a href="/website-audit/" class="mt-3 inline-block text-sm font-semibold text-[var(--accent)] underline underline-offset-2">{ar.pricing.auditCta}</a>
+              </li>
+              <li class="tilt-card p-5" style="--card-color: var(--ac-blue);">
+                <p class="text-xs font-bold text-[var(--text-muted)]">{ar.pricing.a11yTitle}</p>
+                <p class="mt-1 font-heading text-3xl font-bold text-[var(--text)]" dir="ltr"><AuditPrice kind="accessibility" currency="AED" from={false} /></p>
+                <p class="mt-1 text-sm text-[var(--text-dim)]">{ar.pricing.a11yText} <LocalPrice prices={ACCESSIBILITY_PRICES.audit} currency="AED" class="font-semibold text-[var(--text)]" />.</p>
+                <a href="/services/ada-compliant-web-design/#options-title" class="mt-3 inline-block text-sm font-semibold text-[var(--accent)] underline underline-offset-2">{ar.pricing.a11yCta}</a>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ───────────── FAQ (Arabic) ───────────── -->
+        <section class="py-16 md:py-20">
+          <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="mx-auto max-w-3xl">
+              <div class="mb-10 text-center">
+                <h2 class="mb-4 font-heading text-2xl font-bold text-[var(--text)] sm:text-3xl">{ar.faqTitle}</h2>
+                <p class="text-[var(--text-dim)]">{ar.faqSub}</p>
+              </div>
+              <div class="divide-y divide-[var(--border)]">
+                {ar.faq.map((item) => (
+                  <details class="faq group py-4">
+                    <summary class="flex cursor-pointer list-none items-center justify-between py-1 font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]">
+                      <span>{item.question}</span>
+                      <svg class="ms-4 h-5 w-5 shrink-0 text-[var(--text-muted)] transition-transform duration-200 group-open:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                    </summary>
+                    <p class="mt-3 pe-8 leading-relaxed text-[var(--text-dim)]">{item.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      </>
+    ) : (
+      <>
+        <CountryPricing country={country} />
+        <InternationalFAQ country={country} />
+      </>
+    )}
+
+    <!-- ───────────── For legal, privacy and procurement teams ───────────── -->
+    <section class="band legal" aria-labelledby="uae-legal">
+      <div class="wrap">
+        <details>
+          <summary>
+            <span>
+              <span class="eyebrow">{t.legalEyebrow}</span>
+              <span id="uae-legal" class="legal-title">{t.legalTitle}</span>
+            </span>
+            <span class="plus" aria-hidden="true"></span>
+          </summary>
+          <div class="legal-body">
+            {isAr ? (
+              <p class="legal-ar">{ar.legal} <a href={`${UAE_PATHS.en}#uae-legal`} hreflang="en" class="more">{ar.legalLink} <span aria-hidden="true">{t.arrow}</span></a></p>
+            ) : (
+              <>
+                <InternationalPrivacyNotice country={country} />
+                <JurisdictionCompliance country={country} />
+              </>
+            )}
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ───────────── Final call to action ───────────── -->
+    <section class="sky finale" aria-labelledby="uae-cta">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="spot" aria-hidden="true"></div>
+      <div class="wrap center">
+        <p class="eyebrow light" data-reveal>{t.finaleEyebrow}</p>
+        <h2 id="uae-cta" class="h2 light big" data-reveal>{t.finaleTitle}</h2>
+        <p class="sub light center" data-reveal>{t.finaleSub}</p>
+        <div class="ctas center" data-reveal>
+          <a href="/get-quote/" class="btn-glow">{t.ctaScope} <span aria-hidden="true">{t.arrow}</span></a>
+          <a href={whatsapp} target="_blank" rel="noopener noreferrer" data-analytics-placement={isAr ? 'uae-ar-final' : 'uae-final'} class="btn-ghost">{t.whatsapp}<span class="sr-only">{t.newTab}</span></a>
+          <a href="/schedule-consultation/" class="btn-ghost">{t.ctaCall}</a>
+        </div>
+        <p class="tiny light" data-reveal>{t.tinyAudit} <AuditPrice kind="website" currency="AED" class="font-semibold text-white" /> · {t.tinyAccessibility} {t.tinyFrom && `${t.tinyFrom} `}<AuditPrice kind="accessibility" currency="AED" from={!isAr} class="font-semibold text-white" /></p>
+        <p class="tiny light" data-reveal>{t.tinyLinks.map((link, i) => <>{i > 0 && ' · '}<a href={link.href}>{link.label}</a></>)}</p>
+      </div>
+    </section>
+
+    {!isAr && <ServicesCloud location={country.name} />}
+  </div>
+
+  <script is:inline>
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || !('IntersectionObserver' in window)) return;
+      document.documentElement.classList.add('uae-reveal');
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      document.querySelectorAll('.uae [data-reveal]').forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .uae {
+    --ink: #eef0ff;
+    --ink-dim: rgba(226, 230, 255, 0.72);
+    --indigo: #6366f1;
+    --violet: #8b5cf6;
+    --sky: #05061a;
+    --u-accent: #4f46e5;
+    --u-card: var(--bg-card);
+  }
+  :global(html.dark) .uae { --u-accent: #a5b4fc; }
+  .wrap { max-width: 76rem; margin: 0 auto; padding: 0 1rem; position: relative; }
+  @media (min-width: 640px) { .wrap { padding: 0 1.5rem; } }
+  @media (min-width: 1024px) { .wrap { padding: 0 2rem; } }
+  .center { text-align: center; margin-left: auto; margin-right: auto; }
+
+  /* ── night-sky sections ── */
+  .sky { position: relative; isolation: isolate; overflow: hidden; background: radial-gradient(120% 80% at 50% 0%, #15184a 0%, #0a0b2a 38%, var(--sky) 72%); color: var(--ink); }
+  .stars { position: absolute; inset: 0; z-index: -1; opacity: 0.9;
+    background-image:
+      radial-gradient(1.4px 1.4px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 28% 62%, #fff 50%, transparent 51%),
+      radial-gradient(1.2px 1.2px at 46% 12%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 64% 44%, #fff 50%, transparent 51%),
+      radial-gradient(1.6px 1.6px at 78% 22%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 88% 70%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 8% 82%, #fff 50%, transparent 51%), radial-gradient(1.3px 1.3px at 56% 88%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 36% 36%, rgba(255,255,255,.7) 50%, transparent 51%), radial-gradient(1px 1px at 94% 40%, rgba(255,255,255,.7) 50%, transparent 51%);
+    background-size: 520px 520px; animation: twinkle 7s ease-in-out infinite alternate; }
+  @keyframes twinkle { from { opacity: 0.55; } to { opacity: 1; } }
+  .beam { position: absolute; z-index: -1; left: -18%; top: -30%; width: 75%; height: 140%; transform: rotate(-32deg); transform-origin: top left;
+    background: linear-gradient(90deg, transparent 0%, rgba(129, 140, 248, 0.08) 30%, rgba(165, 180, 252, 0.55) 48%, rgba(129, 140, 248, 0.1) 62%, transparent 80%);
+    filter: blur(18px); animation: beam 9s ease-in-out infinite alternate; }
+  @keyframes beam { from { opacity: 0.65; transform: rotate(-32deg) translateX(0); } to { opacity: 1; transform: rotate(-30deg) translateX(3%); } }
+  .spot { position: absolute; z-index: -1; left: 50%; bottom: -10%; width: 70rem; height: 46rem; transform: translateX(-50%);
+    background: radial-gradient(50% 60% at 50% 100%, rgba(129, 140, 248, 0.55), rgba(99, 102, 241, 0.15) 45%, transparent 72%); }
+
+  .hero { padding: 1.5rem 0 0; }
+  .crumbs { margin-bottom: 2.5rem; opacity: 0.85; }
+  .crumbs :global(a), .crumbs :global(span), .crumbs :global(li) { color: rgba(226, 230, 255, 0.75) !important; }
+  .pill { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; padding: 0.45rem 1rem; border-radius: var(--radius-md); font-size: 0.85rem; font-weight: 600;
+    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(165, 180, 252, 0.3); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1); }
+  .pill-trip { color: #c7d2fe; }
+  .display { margin-top: 1.4rem; max-width: 56rem; font-family: var(--font-heading, inherit); font-weight: 700; font-size: clamp(2.4rem, 5.6vw, 4.6rem); line-height: 1.04; letter-spacing: -0.035em; }
+  .grad { background: linear-gradient(92deg, #c7d2fe 0%, #a5b4fc 35%, #c4b5fd 65%, #f0abfc 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { margin-top: 1.4rem; max-width: 42rem; font-size: 1.15rem; line-height: 1.65; color: var(--ink-dim); }
+  .ctas { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+  .ctas.center { justify-content: center; }
+  .btn-glow { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 3.1rem; padding: 0 1.6rem; border-radius: var(--radius-lg); font-weight: 700; color: #fff;
+    background: linear-gradient(180deg, #7c7ff7, #5b5bea); border: 1px solid rgba(199, 210, 254, 0.6);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.18), 0 10px 40px -6px rgba(99, 102, 241, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.45); transition: transform 0.2s, box-shadow 0.2s; }
+  .btn-glow:hover { transform: translateY(-1px); box-shadow: 0 0 0 5px rgba(99, 102, 241, 0.25), 0 14px 50px -6px rgba(129, 140, 248, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.5); }
+  .btn-ghost { display: inline-flex; align-items: center; min-height: 3.1rem; padding: 0 1.5rem; border-radius: var(--radius-lg); font-weight: 600; color: var(--ink);
+    background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(199, 210, 254, 0.28); transition: background 0.2s; }
+  .btn-ghost:hover { background: rgba(255, 255, 255, 0.11); }
+  .btn-glow:focus-visible, .btn-ghost:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .trust { display: flex; flex-wrap: wrap; gap: 0.5rem 1.8rem; margin-top: 2.2rem; font-size: 0.92rem; color: var(--ink-dim); }
+  .trust b { color: var(--ink); font-family: var(--font-heading, inherit); font-size: 1.05rem; margin-inline-end: 0.25rem; }
+
+  .stage { position: relative; max-width: 66rem; margin: 3.5rem auto 0; padding: 0 1rem; perspective: 2200px; }
+  .screen-main { position: relative; border-radius: var(--radius-lg); overflow: hidden; transform: rotateX(16deg) scale(0.97); transform-origin: 50% 0;
+    box-shadow: 0 0 0 1px rgba(199, 210, 254, 0.25), 0 40px 120px -20px rgba(99, 102, 241, 0.65), 0 30px 60px -30px rgba(0, 0, 0, 0.8);
+    -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 100%); mask-image: linear-gradient(180deg, #000 62%, transparent 100%); }
+  .screen-main :global(img) { display: block; width: 100%; height: auto; }
+  @supports (animation-timeline: view()) {
+    .screen-main { animation: flatten linear both; animation-timeline: view(); animation-range: entry 10% cover 45%; }
+    @keyframes flatten { from { transform: rotateX(22deg) scale(0.94); } to { transform: rotateX(0deg) scale(1); } }
+  }
+  .float { position: absolute; width: 34%; max-width: 22rem; right: -1%; top: 12%; border-radius: var(--radius-lg); overflow: hidden; transform: rotate(4deg);
+    box-shadow: 0 0 0 1px rgba(199, 210, 254, 0.3), 0 30px 70px -15px rgba(0, 0, 0, 0.7), 0 0 60px -10px rgba(139, 92, 246, 0.6); animation: bob 7s ease-in-out infinite; }
+  .float :global(img) { display: block; width: 100%; height: auto; }
+  @keyframes bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -10px; } }
+  .tag { position: absolute; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.9rem; border-radius: var(--radius-lg); font-size: 0.82rem; font-weight: 600; color: var(--ink);
+    background: rgba(17, 19, 58, 0.78); border: 1px solid rgba(165, 180, 252, 0.35); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6); animation: bob 8s ease-in-out infinite; }
+  .tag i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #a5b4fc; box-shadow: 0 0 10px #818cf8; }
+  .tag .ar { font-weight: 700; color: #c7d2fe; }
+  .t1 { left: -1%; top: 18%; animation-delay: -2s; }
+  .t2 { left: 6%; top: 52%; animation-delay: -4s; }
+  .t3 { right: 4%; top: 64%; animation-delay: -1s; }
+  .sample-note { text-align: center; font-size: 0.72rem; color: rgba(226, 230, 255, 0.5); padding: 0.4rem 0 1.5rem; margin-top: -3rem; position: relative; }
+  @media (max-width: 767px) { .float, .t3 { display: none; } .t1 { top: -1.2rem; left: 4%; } .t2 { top: auto; bottom: 22%; left: 4%; } .stage { margin-top: 2.5rem; } }
+
+  /* ── platform strip ── */
+  .strip { background: var(--sky); color: var(--ink-dim); padding: 1.6rem 0 2rem; border-top: 1px solid rgba(165, 180, 252, 0.12); text-align: center; }
+  .strip > p { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(226, 230, 255, 0.55); }
+  .marquee { overflow: hidden; margin-top: 1rem; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .marquee ul { display: flex; width: max-content; gap: 3rem; animation: slide 38s linear infinite; }
+  .marquee li { font-family: var(--font-heading, inherit); font-size: 1.25rem; font-weight: 700; color: rgba(238, 240, 255, 0.82); white-space: nowrap; letter-spacing: -0.01em; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* ── light/dark content bands ── */
+  .band { padding: 5.5rem 0; background: var(--bg); }
+  .band.alt { background: var(--bg-card); }
+  .eyebrow { display: block; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--u-accent); }
+  .eyebrow.light { color: #a5b4fc; }
+  .h2 { margin-top: 0.8rem; max-width: 48rem; font-family: var(--font-heading, inherit); font-weight: 700; font-size: clamp(1.9rem, 3.6vw, 3rem); line-height: 1.08; letter-spacing: -0.03em; color: var(--text); }
+  .h2.light { color: var(--ink); }
+  .h2.big { font-size: clamp(2.2rem, 5vw, 4rem); margin-left: auto; margin-right: auto; }
+  .sub { margin-top: 1.1rem; max-width: 44rem; font-size: 1.06rem; line-height: 1.7; color: var(--text-dim); }
+  .sub.light { color: var(--ink-dim); }
+  .more { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; font-weight: 700; color: var(--u-accent); }
+  .more:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .bento { display: grid; gap: 1.1rem; margin-top: 3rem; }
+  @media (min-width: 1024px) { .bento { grid-template-columns: repeat(12, 1fr); } }
+  .card { display: flex; flex-direction: column; border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--border); background: var(--u-card);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 60px -40px rgba(30, 27, 75, 0.45); transition: transform 0.3s, box-shadow 0.3s; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 30px 70px -40px rgba(79, 70, 229, 0.55); }
+  .band.alt .card { background: var(--bg); }
+  .card-copy { padding: 1.8rem 1.8rem 0.6rem; }
+  .card h3 { font-family: var(--font-heading, inherit); font-size: 1.35rem; font-weight: 700; color: var(--text); letter-spacing: -0.015em; }
+  .card p { margin-top: 0.7rem; font-size: 0.95rem; line-height: 1.7; color: var(--text-dim); }
+  .card-art { margin: 0.6rem 1.2rem 1.2rem; border-radius: var(--radius-lg); overflow: hidden; margin-top: auto; }
+  .card-art :global(img) { display: block; width: 100%; height: auto; }
+  .bilingual { background: linear-gradient(160deg, #1b1d4d, #0d0e2c); padding: 1.1rem; color: #e0e7ff; }
+  .bl-bar { display: inline-flex; gap: 0.25rem; padding: 0.25rem; border-radius: 999px; background: rgba(255, 255, 255, 0.08); font-size: 0.8rem; font-weight: 700; }
+  .bl-bar span { padding: 0.3rem 0.8rem; border-radius: 999px; }
+  .bl-bar .on { background: #6366f1; color: #fff; }
+  .bl-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; margin-top: 1rem; }
+  .bl-col { display: grid; gap: 0.5rem; padding: 0.9rem; border-radius: var(--radius-xl); background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(165, 180, 252, 0.2); }
+  .bl-col i { display: block; height: 0.5rem; border-radius: 99px; background: rgba(199, 210, 254, 0.45); }
+  .bl-col i:first-child { height: 0.8rem; background: #a5b4fc; }
+  .bl-col b { display: block; width: 45%; height: 1.4rem; border-radius: 99px; background: linear-gradient(90deg, #6366f1, #8b5cf6); margin-top: 0.3rem; }
+  .bl-col.rtl { justify-items: end; }
+  .bl-cap { margin-top: 0.9rem; font-size: 0.78rem; color: rgba(224, 231, 255, 0.7) !important; }
+
+ padding: 0.8rem 1rem; font-size: 0.85rem; color: var(--ink-dim); background: #0b0c2a; }
+
+  /* ── stacked product cards ── */
+  .stack { display: grid; gap: 1.4rem; margin-top: 3rem; }
+  .pcard { position: sticky; top: calc(5.5rem + var(--i) * 0.9rem); display: grid; gap: 1.6rem; align-items: center; padding: 1.8rem; border-radius: var(--radius-xl);
+    border: 1px solid var(--border); background: linear-gradient(135deg, rgb(var(--tint) / 0.16), rgb(var(--tint) / 0.03) 55%), var(--bg);
+    box-shadow: 0 -10px 40px -20px rgba(0, 0, 0, 0.25), 0 30px 60px -45px rgb(var(--tint) / 0.7); }
+  @media (min-width: 1024px) { .pcard { grid-template-columns: 0.85fr 1.15fr; padding: 2.4rem; min-height: 26rem; } }
+  @media (max-width: 1023px) { .pcard { position: relative; top: 0; } }
+  .pcard-n { font-size: 0.75rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+  .pcard h3 { margin-top: 0.7rem; font-family: var(--font-heading, inherit); font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 700; letter-spacing: -0.025em; color: var(--text); }
+  .pcard-fit { margin-top: 0.8rem; line-height: 1.7; color: var(--text-dim); }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.1rem; }
+  .chips li { padding: 0.3rem 0.75rem; border-radius: var(--radius-md); font-size: 0.75rem; font-weight: 700; color: var(--text); background: rgb(var(--tint) / 0.12); border: 1px solid rgb(var(--tint) / 0.3); }
+  .pcard .more { margin-top: 0.8rem; }
+  .pcard-shot { border-radius: var(--radius-lg); overflow: hidden; box-shadow: 0 0 0 1px rgb(var(--tint) / 0.25), 0 25px 60px -25px rgba(0, 0, 0, 0.45); }
+  .pcard-shot :global(img) { display: block; width: 100%; height: auto; }
+
+  /* ── how we work ── */
+  .facts { display: grid; gap: 1rem; margin-top: 3rem; }
+  @media (min-width: 640px) { .facts { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .facts { grid-template-columns: repeat(4, 1fr); } }
+  .fact { display: flex; flex-direction: column; padding: 1.6rem; border-radius: var(--radius-xl); border: 1px solid var(--border); background: var(--bg-card); }
+  .ico { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: var(--radius-lg); color: #fff; background: linear-gradient(135deg, #818cf8, #6d28d9); box-shadow: 0 10px 25px -10px rgba(99, 102, 241, 0.9); }
+  .ico svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .fact h3 { margin-top: 1.1rem; font-family: var(--font-heading, inherit); font-size: 1.1rem; font-weight: 700; color: var(--text); }
+  .fact p { margin-top: 0.55rem; flex: 1; font-size: 0.9rem; line-height: 1.65; color: var(--text-dim); }
+  .steps { display: grid; gap: 1rem; margin-top: 2.5rem; padding: 1.6rem; border-radius: var(--radius-xl); border: 1px solid var(--border); background: var(--bg-card); counter-reset: s; }
+  @media (min-width: 900px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+  .steps li { display: grid; gap: 0.35rem; position: relative; }
+  .steps .dot { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; font-weight: 800; font-size: 0.85rem; color: #fff; background: linear-gradient(135deg, #818cf8, #6d28d9); }
+  .steps b { margin-top: 0.4rem; font-family: var(--font-heading, inherit); color: var(--text); }
+  .steps li > span:last-child { font-size: 0.88rem; line-height: 1.55; color: var(--text-dim); }
+  .principles { display: grid; gap: 1rem; margin-top: 2.5rem; }
+  @media (min-width: 900px) { .principles { grid-template-columns: repeat(2, 1fr); } }
+  .principles article { padding: 1.4rem 1.6rem; border-inline-start: 3px solid #818cf8; background: linear-gradient(90deg, rgba(99, 102, 241, 0.07), transparent 70%); border-start-end-radius: var(--radius-2xl); border-end-end-radius: var(--radius-2xl); }
+  .principles h3 { font-family: var(--font-heading, inherit); font-size: 1.05rem; font-weight: 700; color: var(--text); }
+  .principles p { margin-top: 0.55rem; font-size: 0.9rem; line-height: 1.7; color: var(--text-dim); }
+
+  /* ── relevant work ── */
+  .work { display: grid; gap: 1.4rem; margin-top: 3rem; }
+  @media (min-width: 900px) { .work { grid-template-columns: 1fr 1fr; } }
+  .wcard { display: block; border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--border); background: var(--bg); transition: transform 0.3s, box-shadow 0.3s; }
+  .wcard:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -35px rgba(79, 70, 229, 0.6); }
+  .wcard:focus-visible { outline: 2px solid var(--u-accent); outline-offset: 3px; }
+  .wshot { aspect-ratio: 16 / 10; overflow: hidden; }
+  .wshot :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 0.6s; }
+  .wcard:hover .wshot :global(img) { transform: scale(1.03); }
+  .wmeta { padding: 1rem 1.3rem; font-size: 0.92rem; color: var(--text-dim); }
+  .wmeta b { color: var(--text); font-family: var(--font-heading, inherit); }
+  .links { display: flex; flex-wrap: wrap; gap: 0.4rem 2rem; margin-top: 1.6rem; }
+
+  /* ── legal details ── */
+  .legal { padding: 3rem 0; }
+  details { border: 1px solid var(--border); border-radius: var(--radius-xl); background: var(--bg-card); }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.4rem 1.6rem; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary:focus-visible { outline: 2px solid var(--u-accent); outline-offset: 2px; border-radius: var(--radius-lg); }
+  .legal-title { display: block; margin-top: 0.4rem; font-family: var(--font-heading, inherit); font-size: 1.25rem; font-weight: 700; color: var(--text); }
+  .plus { position: relative; flex: none; width: 2.2rem; height: 2.2rem; border-radius: 50%; border: 1px solid var(--border); }
+  .plus::before, .plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 0.9rem; height: 2px; background: var(--text); transform: translate(-50%, -50%); transition: transform 0.25s; }
+  .plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+  details[open] .plus::after { transform: translate(-50%, -50%) rotate(0deg); }
+  .legal-body { border-top: 1px solid var(--border); }
+
+  /* ── finale ── */
+  .finale { padding: 7rem 0 8rem; }
+  .finale .sub { margin-left: auto; margin-right: auto; }
+  .tiny { margin-top: 2rem; font-size: 0.85rem; color: var(--ink-dim); }
+  .tiny a { color: #c7d2fe; text-decoration: underline; text-underline-offset: 3px; }
+
+  /* ── reveal on scroll (only when JavaScript runs and motion is allowed) ── */
+  :global(html.uae-reveal) .uae [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity 0.8s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  :global(html.uae-reveal) .uae [data-reveal].is-in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stars, .beam, .float, .tag, .marquee ul, .screen-main { animation: none !important; }
+    .marquee ul { flex-wrap: wrap; justify-content: center; width: auto; gap: 1rem 2rem; }
+    .marquee li[aria-hidden='true'] { display: none; }
+  }
+
+  /* ── language switch and the Arabic page (dir="rtl") ── */
+  .note { margin-top: 1rem; max-width: 42rem; font-size: 0.9rem; color: var(--ink-dim); }
+  .switch { margin-top: 1rem; font-size: 0.92rem; }
+  .switch a { color: #c7d2fe; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .switch a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .legal-ar { padding: 1.4rem 1.6rem; line-height: 1.8; color: var(--text-dim); }
+  /* Arabic letters join, so no letter spacing; system Arabic fonts; roomier line height. */
+  .is-ar { font-family: 'Segoe UI', 'SF Arabic', 'Geeza Pro', 'Noto Sans Arabic', Tahoma, var(--font-body, sans-serif); --font-heading: 'Segoe UI', 'SF Arabic', 'Geeza Pro', 'Noto Sans Arabic', Tahoma, sans-serif; }
+  .is-ar, .is-ar :global(*) { letter-spacing: normal !important; }
+  .is-ar .display { line-height: 1.3; }
+  .is-ar .h2, .is-ar .pcard h3 { line-height: 1.35; }
+  .is-ar .lead, .is-ar .sub { line-height: 1.9; }
+  .is-ar .principles article { background: linear-gradient(270deg, rgba(99, 102, 241, 0.07), transparent 70%); }
+  .is-ar .beam { left: auto; right: -18%; transform: rotate(32deg); transform-origin: top right; animation-name: beam-rtl; }
+  @keyframes beam-rtl { from { opacity: 0.65; transform: rotate(32deg) translateX(0); } to { opacity: 1; transform: rotate(30deg) translateX(-3%); } }
+  .is-ar .float { right: auto; left: -1%; transform: rotate(-4deg); }
+  .is-ar .t1 { left: auto; right: -1%; }
+  .is-ar .t2 { left: auto; right: 6%; }
+  .is-ar .t3 { right: auto; left: 4%; }
+  @media (max-width: 767px) { .is-ar .t1, .is-ar .t2 { left: auto; right: 4%; } }
+  .is-ar .faq svg { margin-inline-start: 1rem; }
+</style>

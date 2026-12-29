@@ -4,6 +4,8 @@ import ServicePage from '../../components/service/ServicePage.astro';
 import ServiceExplainer from '../../components/service/ServiceExplainer.astro';
 import { services } from '../../data/services';
 import { serviceSchema, faqSchema, breadcrumbSchema } from '../../utils/schema';
+import LocalPrice from '../../components/LocalPrice.astro';
+import { ACCESSIBILITY_PRICES as AP } from '../../data/auditPricing';
 
 // Rewritten 27 Nov 2026: compact, search-literal page in the shared service layout.
 const service = services.find((s) => s.slug === 'maintenance-security')!;
@@ -87,6 +89,6 @@ const plans = [
       columns={[{"title": "Included in your plan", "items": ["Tested core, plugin and theme updates", "Backups, malware scans and uptime monitoring", "The content-update hours in your plan", "A monthly report"]}, {"title": "Quoted separately", "items": ["New features, new pages and redesign work", "Plugin replacements and platform migrations", "Content work beyond your plan hours", "Fixes for problems that existed before the plan started"]}, {"title": "Incidents and response targets", "items": ["Basic: email support, 48-hour response target", "Standard: priority support, 8-hour target, emergency help in business hours", "Premium: 24/7 emergency support, 4-hour target", "Hack clean-up beyond the plan and investigation are quoted at the time"]}]}
       note="Response targets start when an alert reaches the agreed channel. They are targets, not guarantees of a fix within that time."
     />
-    <p class="max-w-3xl leading-relaxed text-[var(--text-dim)]">A theme update can break checkout navigation. Schedule accessibility monitoring at US$199 per month or a quarterly retest at US$499. <a class="font-semibold text-[var(--text)] underline underline-offset-4" href="/services/ada-compliant-web-design/#accessibility-monitoring">Compare accessibility monitoring options →</a> <a class="font-semibold text-[var(--text)] underline underline-offset-4" href="/services/ada-compliant-web-design/shopify-accessibility-remediation/">Shopify repairs →</a> · <a class="font-semibold text-[var(--text)] underline underline-offset-4" href="/services/ada-compliant-web-design/white-label-accessibility-services/">Agency retainers →</a></p>
+    <p class="max-w-3xl leading-relaxed text-[var(--text-dim)]">A theme update can break checkout navigation. Schedule accessibility monitoring at <LocalPrice prices={AP.monitoring} /> per month or a quarterly retest at <LocalPrice prices={AP.retest} />. <a class="font-semibold text-[var(--text)] underline underline-offset-4" href="/services/ada-compliant-web-design/#accessibility-monitoring">Compare accessibility monitoring options →</a> <a class="font-semibold text-[var(--text)] underline underline-offset-4" href="/services/ada-compliant-web-design/shopify-accessibility-remediation/">Shopify repairs →</a> · <a class="font-semibold text-[var(--text)] underline underline-offset-4" href="/services/ada-compliant-web-design/white-label-accessibility-services/">Agency retainers →</a></p>
   </ServicePage>
 </ServiceLayout>
