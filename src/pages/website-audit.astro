@@ -4,13 +4,17 @@ import { breadcrumbSchema, faqSchema } from '../utils/schema';
 import PaidCheckout from '../islands/PaidCheckout';
 import AuditPrice from '../components/AuditPrice.astro';
 import LocalPrice from '../components/LocalPrice.astro';
-import { ACCESSIBILITY_PRICES, AUDIT_PRICES, PAY_PRICES, auditPrice } from '../data/auditPricing';
+import { ACCESSIBILITY_PRICES, AUDIT_OFFER, AUDIT_OFFER_LIVE, AUDIT_PRICES, PAY_PRICES, WEBSITE_AUDIT_STANDARD, auditPrice, formatPrice } from '../data/auditPricing';
+// The India price on this build: ₹499 during the New Year offer (to 26 Jan 2027), otherwise ₹1,999.
+const inrFee = formatPrice(AUDIT_PRICES.website.INR, 'INR');
+const inrUsual = formatPrice(WEBSITE_AUDIT_STANDARD.INR, 'INR');
+const offerLine = AUDIT_OFFER_LIVE ? ` ${AUDIT_OFFER.name} for India: ${inrFee} instead of ${inrUsual} until ${AUDIT_OFFER.endsLabel}; international prices are unchanged.` : '';
 import { services } from '../data/services';
 const faqs = [
   { question: 'What does the website audit check?', answer: 'We review the public homepage and representative pages for search visibility foundations, mobile usability, loading behaviour, obvious broken journeys and publicly visible HTTPS/security-header signals. Findings are prioritised with suggested next steps. It is an initial review, not an exhaustive crawl, penetration test or formal accessibility certification.' },
   { question: 'How long does it take?', answer: 'We aim to send the initial findings within two business days after reviewing your request and confirming access and scope. If the website is complex or cannot be reached, we will discuss a different schedule. This is a target, not a guaranteed turnaround.' },
   { question: 'Do I need to share a password?', answer: 'No. The audit uses public pages. Do not send passwords, customer records or confidential documents through the form. Any later access to Analytics, Search Console or the CMS is separately authorised and limited to the agreed work.' },
-  { question: 'How much does it cost?', answer: `The website audit costs ${auditPrice('website')} per domain (US$${AUDIT_PRICES.website.USD} or the equivalent in your currency). The fee is paid in full when you book; the review starts once payment is confirmed. It does not oblige you to buy development or maintenance. Remediation, a larger crawl, formal accessibility testing or security testing requires a separate agreed scope and quotation.` },
+  { question: 'How much does it cost?', answer: `The website audit costs ${auditPrice('website')} per domain (US$${AUDIT_PRICES.website.USD} or the equivalent in your currency).${offerLine} The fee is paid in full when you book; the review starts once payment is confirmed. It does not oblige you to buy development or maintenance. Remediation, a larger crawl, formal accessibility testing or security testing requires a separate agreed scope and quotation.` },
   { question: 'What happens after I submit?', answer: 'We review your website URL and selected concerns, confirm any scope questions, then send prioritised findings to the email you provide. You may implement them yourself, use your existing developer or request a separate quotation from us.' },
   { question: 'Will the audit guarantee rankings or identify every vulnerability?', answer: 'No. Rankings depend on many factors beyond a technical review. Public-page checks cannot establish that a website is secure, detect every vulnerability or prove legal compliance. Intrusive testing requires explicit written authorisation and a separate scope.' },
   { question: 'Can you review accessibility?', answer: `The website audit may highlight obvious usability or accessibility issues. Formal ADA / WCAG work is offered to US and other international websites: an accessibility quick check from US$${ACCESSIBILITY_PRICES.quickCheck.USD}, or a full WCAG 2.2 AA audit and remediation plan from US$${ACCESSIBILITY_PRICES.audit.USD.toLocaleString('en-US')} (or the equivalent in your currency).` },
@@ -32,14 +36,20 @@ const schemas = [breadcrumbSchema([{name:'Home',url:'/'},{name:'Website Audit',u
   '@context':'https://schema.org', '@type':'Service', name:'Website audit',
   provider:{'@type':'Organization',name:'eLan Technology',url:'https://elan-tech.net/'},
   description:'Initial review of public website pages with prioritised findings. Remediation and deeper testing are separately scoped.',
-  offers:{'@type':'Offer',price:String(AUDIT_PRICES.website.INR),priceCurrency:'INR',url:'https://elan-tech.net/website-audit/'}
+  offers:{'@type':'Offer',price:String(AUDIT_PRICES.website.INR),priceCurrency:'INR',url:'https://elan-tech.net/website-audit/',...(AUDIT_OFFER_LIVE ? {priceValidUntil:AUDIT_OFFER.endsOn} : {})}
 }];
 ---
-<BaseLayout ogImage="/images/og/website-audit.png" title="Website Audit from ₹1,999: Scope, Findings & Next Steps | eLan Technology" description="A ₹1,999 review of your website’s SEO foundations, mobile experience, speed and public security signals, with prioritised findings and clear next steps." canonical="/website-audit/" schema={schemas}>
+<BaseLayout ogImage="/images/og/website-audit.png" title={`Website Audit from ${inrFee}: Scope, Findings & Next Steps | eLan Technology`} description={`A ${inrFee} review of your website’s SEO foundations, mobile experience, speed and public security signals, with prioritised findings and clear next steps.`} canonical="/website-audit/" schema={schemas}>
   <!-- Hero -->
   <section class="relative overflow-hidden border-b border-[var(--border)] bg-gradient-to-br from-[var(--bg)] to-[var(--bg-card)] py-14 md:py-20">
     <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:px-8">
       <div>
+        {AUDIT_OFFER_LIVE && (
+          <p class="mb-4 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-[var(--accent)] bg-[var(--bg)] px-3 py-1.5 text-sm text-[var(--text)]" data-audit-offer>
+            <strong class="font-semibold">{AUDIT_OFFER.name} for India:</strong>
+            <span><span class="font-bold">{inrFee}</span> <s class="text-[var(--text-muted)]">{inrUsual}</s> until {AUDIT_OFFER.endsLabel}</span>
+          </p>
+        )}
         <p class="text-xs font-bold uppercase tracking-[.2em] text-[var(--accent)]">Clarity before a rebuild</p>
         <h1 class="mt-4 font-heading text-4xl font-bold leading-tight text-[var(--text)] sm:text-5xl">A website audit with a clear scope, and a useful next step.</h1>
         <p class="mt-5 text-lg leading-relaxed text-[var(--text-dim)]">Tell us what is not working. We review your public homepage and representative pages, then explain the priority issues, why they matter and what to do next. No password required. No obligation to buy anything else.</p>

@@ -12,10 +12,11 @@ $request = payRequireSameSite();
 
 $product = (string) ($request['product'] ?? '');
 $currency = strtoupper((string) ($request['currency'] ?? 'INR'));
-if (!isset(PAY_PRODUCTS[$product]) || !isset(PAY_PRODUCTS[$product]['amounts'][$currency])) {
+$products = payProducts();
+if (!isset($products[$product]) || !isset($products[$product]['amounts'][$currency])) {
     payJson(400, ['ok' => false, 'error' => 'Unknown product or currency']);
 }
-$spec = PAY_PRODUCTS[$product];
+$spec = $products[$product];
 
 $fields = is_array($request['fields'] ?? null) ? $request['fields'] : [];
 $text = static fn (string $key, int $max) => mb_substr(trim(preg_replace('/\s+/u', ' ', (string) ($fields[$key] ?? '')) ?? ''), 0, $max);

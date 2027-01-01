@@ -323,10 +323,14 @@ check('ADA service: remediation + WCAG title and 48-hour target response', fileC
   '<title>ADA Website Remediation Services &amp; WCAG Audits | eLan Technology</title>',
   'Target response within 48 hours for urgent requests.',
 ));
-check('Website audit: concise title with the fee', fileContains(
-  'website-audit/index.html',
-  '<title>Website Audit from ₹1,999: Scope, Findings &amp; Next Steps</title>',
-));
+{
+  // The India fee is ₹499 during the New Year offer (to 26 Jan 2027), otherwise ₹1,999.
+  const { AUDIT_PRICES } = await import(new URL('../src/data/auditPricing.ts', import.meta.url).href);
+  check('Website audit: concise title with the fee', fileContains(
+    'website-audit/index.html',
+    `<title>Website Audit from ₹${AUDIT_PRICES.website.INR.toLocaleString('en-IN')}: Scope, Findings &amp; Next Steps</title>`,
+  ));
+}
 check('Trends article: title matches what the article delivers', fileContains(
   'blog/technology-trends/website-development-trends-april-2026/index.html',
   '<title>Web Development Trends 2026: What Is Worth Adopting</title>',
@@ -963,9 +967,11 @@ check('Website audit is booked only by payment (no unpaid request form)', fileNo
 // Razorpay Orders API: fixed server-side prices must match the prices shown on the site.
 {
   const phpPay = readFileSync(join(resolve(DIST, '..'), 'public/api/payments-common.php'), 'utf8');
-  const { PAY_PRICES } = await import(new URL('../src/data/auditPricing.ts', import.meta.url).href);
+  const { PAY_PRICES, WEBSITE_AUDIT_STANDARD, AUDIT_OFFER, AUDIT_OFFER_LIVE } = await import(new URL('../src/data/auditPricing.ts', import.meta.url).href);
   const mismatches = [];
-  for (const [product, table] of Object.entries(PAY_PRICES)) {
+  // The PHP table holds standard prices; payProducts() applies the New Year offer by date.
+  const standard = { ...PAY_PRICES, 'website-audit': WEBSITE_AUDIT_STANDARD };
+  for (const [product, table] of Object.entries(standard)) {
     const row = phpPay.match(new RegExp(`'${product}' => \\[[^\\n]*'amounts' => \\[([^\\]]*)\\]`));
     const amounts = Object.fromEntries([...(row?.[1] ?? '').matchAll(/'([A-Z]{3})' => (\d+)/g)].map((m) => [m[1], +m[2]]));
     for (const [currency, major] of Object.entries(table)) {
@@ -974,6 +980,14 @@ check('Website audit is booked only by payment (no unpaid request form)', fileNo
     }
   }
   check('Razorpay prices match the site in every currency', mismatches.length === 0, mismatches.join(', '));
+  const offerGraceEnd = new Date(new Date(AUDIT_OFFER.endsAt).getTime() + 12 * 3600 * 1000);
+  check('Checkout charges the ₹499 New Year offer on the same dates as the pages (12 h grace for the 27 Jan rebuild)',
+    phpPay.includes(`const AUDIT_OFFER_INR = ${AUDIT_OFFER.inr * 100};`)
+    && phpPay.includes(`const AUDIT_OFFER_STARTS = '${AUDIT_OFFER.startsAt}';`)
+    && new Date(phpPay.match(/const AUDIT_OFFER_ENDS = '([^']+)'/)?.[1] ?? 0).getTime() === offerGraceEnd.getTime()
+    && readFileSync(join(resolve(DIST, '..'), 'public/api/razorpay-order.php'), 'utf8').includes('$products = payProducts();')
+    && PAY_PRICES['website-audit'].INR === (AUDIT_OFFER_LIVE ? AUDIT_OFFER.inr : WEBSITE_AUDIT_STANDARD.INR)
+    && PAY_PRICES['website-audit'].USD === WEBSITE_AUDIT_STANDARD.USD);
   check('Security policy allows Razorpay Checkout', fileContains('.htaccess', 'https://checkout.razorpay.com', 'frame-src \'self\' https://api.razorpay.com'));
   check('Lead endpoint requires a paid order for audit bookings', readFileSync(join(resolve(DIST, '..'), 'public/api/submit-lead.php'), 'utf8').includes("respond(402, ['ok' => false, 'error' => 'Payment is required before this request'])"));
 }
@@ -985,7 +999,15 @@ check('Website audit is booked only by payment (no unpaid request form)', fileNo
     .filter((path) => freeOffer.test(readFileSync(path, 'utf8').replace(/<script[\s\S]*?<\/script>/g, '').replace(/href="[^"]*"/g, '')));
   check('No page offers a free audit, review, consultation or quote', offenders.length === 0, offenders.slice(0, 5).map((f) => f.replace(DIST + '/', '')).join(', '));
 }
-check('Audit page shows the ₹1,999 fee and paid schema offer', fileContains('website-audit/index.html', '₹1,999', '"price":"1999"', 'Accessibility Quick Check', 'US and international websites only'));
+await (async () => {
+  const { AUDIT_OFFER_LIVE, AUDIT_PRICES } = await import(new URL('../src/data/auditPricing.ts', import.meta.url).href);
+  const fee = AUDIT_PRICES.website.INR;
+  check(`Audit page shows the ₹${fee.toLocaleString('en-IN')} fee and paid schema offer`, fileContains('website-audit/index.html', `₹${fee.toLocaleString('en-IN')}`, `"price":"${fee}"`, 'Accessibility Quick Check', 'US and international websites only'));
+  check(AUDIT_OFFER_LIVE ? 'New Year offer shows ₹499 with the usual ₹1,999 and its end date' : 'New Year offer has ended and is gone from the audit page',
+    AUDIT_OFFER_LIVE
+      ? fileContains('website-audit/index.html', 'data-audit-offer', 'New Year offer for India:', '<s', '₹1,999', '26 January (Republic Day)', '"priceValidUntil":"2027-01-26"')
+      : fileNotContains('website-audit/index.html', 'data-audit-offer'));
+})();
 // 27 Nov 2026: ADA / WCAG accessibility services are international only. No INR price anywhere for them,
 // the server refuses INR for the quick check, India's country page does not offer them, and the ADA page
 // shows the price ladder (quick check, full audit, remediation range, ACR, monitoring).
@@ -1335,6 +1357,17 @@ check('Service, location and homepage proof features Healthy Genie, not Puritas 
 check('UAE page is indexable, linked site-wide and still makes no UAE client claim', fileContains('web-design-company-dubai-uae/index.html',
   '<meta name="robots" content="index,follow">', 'not UAE client claims', 'Products that fit UAE sectors', 'https://wa.me/918788834630', 'href="/technologies/"', 'href="/products/real-estate-portal/"')
   && ['index.html', 'about/index.html'].every(page => fileContains(page, 'href="/web-design-company-dubai-uae/"')));
+await (async () => {
+  // 1 Jan 2027 posts for the missed weekly slots; both carry the audit note, which follows the offer dates.
+  const { AUDIT_OFFER_LIVE } = await import(new URL('../src/data/auditPricing.ts', import.meta.url).href);
+  const posts = ['blog/web-design/new-year-website-checklist-2027/index.html', 'blog/technology-trends/core-web-vitals-explained-business-owners/index.html'];
+  check('New year checklist and Core Web Vitals posts are live, linked and carry the audit note',
+    posts.every((p) => fileContains(p, '"datePublished":"2027-01-01', 'aria-label="Website audit"', 'href="/website-audit/"')
+      && (AUDIT_OFFER_LIVE ? fileContains(p, 'New Year offer for India: ₹499') : fileNotContains(p, 'New Year offer')))
+    && fileContains(posts[0], 'href="/blog/technology-trends/core-web-vitals-explained-business-owners/"')
+    && fileContains(posts[1], 'href="/blog/web-design/new-year-website-checklist-2027/"')
+    && ['blog/index.html', 'sitemap-0.xml'].every((p) => fileContains(p, 'new-year-website-checklist-2027', 'core-web-vitals-explained-business-owners')));
+})();
 check('Arabic UAE page is right to left, linked both ways with hreflang, and keeps the honesty rules',
   fileContains('ar/web-design-company-dubai-uae/index.html', '<html lang="ar"', 'lang="ar" dir="rtl"', '<div class="contents" lang="en">',
     '<meta name="robots" content="index,follow">', 'content="ar_AE"',

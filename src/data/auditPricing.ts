@@ -11,10 +11,35 @@
  */
 export type Currency = 'INR' | 'USD' | 'CAD' | 'AUD' | 'NZD' | 'JPY' | 'AED' | 'GBP' | 'EUR';
 
+/** Website audit: public-page review of SEO, speed, mobile and public security signals. */
+/** 14 Dec 2026 (owner): India ₹1,999; US$ and AED set to the equivalent of ₹2,000 (about ₹92.9 per US$; AED pegged at 3.6725). */
+export const WEBSITE_AUDIT_STANDARD = { INR: 1999, USD: 22, CAD: 25, AUD: 29, NZD: 29, JPY: 2900, AED: 79, GBP: 15, EUR: 19 } as const;
+
+/**
+ * New Year offer (owner, 1 Jan 2027): the website audit is ₹499 in India from 1 to 26 January 2027
+ * (Republic Day), inclusive, India time. International prices do not change.
+ * Pages take the price at build time; the daily 10:15 IST rebuild on 27 January drops the offer.
+ * public/api/payments-common.php charges the offer price until 27 Jan 12:00 IST, so checkout
+ * agrees with the pages until that rebuild has gone live (verify-build.mjs checks both).
+ */
+export const AUDIT_OFFER = {
+  name: 'New Year offer',
+  inr: 499,
+  /** First and last day, India time (inclusive). */
+  startsOn: '2027-01-01',
+  endsOn: '2027-01-26',
+  endsLabel: '26 January (Republic Day)',
+  /** Build cut-off: the first moment after the last day, India time. */
+  endsAt: '2027-01-27T00:00:00+05:30',
+  startsAt: '2027-01-01T00:00:00+05:30',
+} as const;
+export const auditOfferActive = (now: Date = new Date()): boolean =>
+  now >= new Date(AUDIT_OFFER.startsAt) && now < new Date(AUDIT_OFFER.endsAt);
+/** True when this build falls inside the offer. */
+export const AUDIT_OFFER_LIVE = auditOfferActive();
+
 export const AUDIT_PRICES = {
-  /** Website audit: public-page review of SEO, speed, mobile and public security signals. */
-  /** 14 Dec 2026 (owner): India ₹1,999; US$ and AED set to the equivalent of ₹2,000 (about ₹92.9 per US$; AED pegged at 3.6725). */
-  website: { INR: 1999, USD: 22, CAD: 25, AUD: 29, NZD: 29, JPY: 2900, AED: 79, GBP: 15, EUR: 19 },
+  website: AUDIT_OFFER_LIVE ? { ...WEBSITE_AUDIT_STANDARD, INR: AUDIT_OFFER.inr } : WEBSITE_AUDIT_STANDARD,
   /** Accessibility quick check (ADA / WCAG). International only: no INR price (see ACCESSIBILITY_PRICES). */
   accessibility: { USD: 99, CAD: 139, AUD: 149, NZD: 169, JPY: 14900, AED: 369, GBP: 79, EUR: 89 },
 } as const satisfies Record<string, Partial<Record<Currency, number>>>;

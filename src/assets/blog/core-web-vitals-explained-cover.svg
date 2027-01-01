@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8fbff"/><stop offset=".55" stop-color="#eef4ff"/><stop offset="1" stop-color="#eefbf7"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#087f5b"/><stop offset=".55" stop-color="#175cd3"/><stop offset="1" stop-color="#f26722"/></linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="20" stdDeviation="24" flood-color="#0f1b36" flood-opacity=".14"/></filter>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#17325f" stroke-opacity=".055"/></pattern>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/><rect width="1600" height="900" fill="url(#grid)"/>
+  <rect x="88" y="70" width="290" height="48" rx="24" fill="#0f1b36"/>
+  <text x="233" y="101" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="2">CORE WEB VITALS</text>
+  <text x="88" y="220" fill="#0f1b36" font-family="Arial, sans-serif" font-size="70" font-weight="800">How fast does your site feel?</text>
+  <rect x="88" y="252" width="300" height="10" rx="5" fill="url(#accent)"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <g transform="translate(330 590)">
+      <circle r="190" fill="#fff" filter="url(#shadow)"/>
+      <path d="M-140 60 A150 150 0 0 1 140 60" fill="none" stroke="#e7ecf5" stroke-width="28" stroke-linecap="round"/>
+      <path d="M-140 60 A150 150 0 0 1 60 -137" fill="none" stroke="#12b886" stroke-width="28" stroke-linecap="round"/>
+      <text y="10" font-size="64" font-weight="800" fill="#0f1b36">LCP</text><text y="70" font-size="28" fill="#3b4a66">≤ 2.5 s</text>
+    </g>
+    <g transform="translate(800 590)">
+      <circle r="190" fill="#fff" filter="url(#shadow)"/>
+      <path d="M-140 60 A150 150 0 0 1 140 60" fill="none" stroke="#e7ecf5" stroke-width="28" stroke-linecap="round"/>
+      <path d="M-140 60 A150 150 0 0 1 20 -149" fill="none" stroke="#175cd3" stroke-width="28" stroke-linecap="round"/>
+      <text y="10" font-size="64" font-weight="800" fill="#0f1b36">INP</text><text y="70" font-size="28" fill="#3b4a66">≤ 200 ms</text>
+    </g>
+    <g transform="translate(1270 590)">
+      <circle r="190" fill="#fff" filter="url(#shadow)"/>
+      <path d="M-140 60 A150 150 0 0 1 140 60" fill="none" stroke="#e7ecf5" stroke-width="28" stroke-linecap="round"/>
+      <path d="M-140 60 A150 150 0 0 1 -40 -144" fill="none" stroke="#f26722" stroke-width="28" stroke-linecap="round"/>
+      <text y="10" font-size="64" font-weight="800" fill="#0f1b36">CLS</text><text y="70" font-size="28" fill="#3b4a66">≤ 0.1</text>
+    </g>
+  </g>
+</svg>

@@ -25,6 +25,26 @@ const PAY_PRODUCTS = [
     'booking-advance' => ['label' => 'Project booking advance', 'amounts' => ['INR' => 999900, 'USD' => 9900, 'CAD' => 13900, 'AUD' => 14900, 'NZD' => 16900, 'JPY' => 14900, 'AED' => 36900, 'GBP' => 7900, 'EUR' => 8900], 'needsUrl' => false],
 ];
 
+/**
+ * New Year offer: the website audit is ₹499 in India until 26 Jan 2027 (AUDIT_OFFER in
+ * src/data/auditPricing.ts). It ends here at 27 Jan 12:00 IST, after the daily 10:15 IST rebuild
+ * has taken the offer off the pages, so checkout never asks more than the page shows.
+ */
+const AUDIT_OFFER_INR = 49900;
+const AUDIT_OFFER_STARTS = '2027-01-01T00:00:00+05:30';
+const AUDIT_OFFER_ENDS = '2027-01-27T12:00:00+05:30';
+
+/** PAY_PRODUCTS with any offer that is running now. */
+function payProducts(): array
+{
+    $products = PAY_PRODUCTS;
+    $now = time();
+    if ($now >= strtotime(AUDIT_OFFER_STARTS) && $now < strtotime(AUDIT_OFFER_ENDS)) {
+        $products['website-audit']['amounts']['INR'] = AUDIT_OFFER_INR;
+    }
+    return $products;
+}
+
 function payJson(int $status, array $payload): never
 {
     http_response_code($status);

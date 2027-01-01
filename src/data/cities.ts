@@ -1,5 +1,5 @@
 import { isIndexedLocationSlug } from './indexPolicy';
-import { PACKAGE_PRICES } from './auditPricing';
+import { AUDIT_PRICES, PACKAGE_PRICES, formatPrice } from './auditPricing';
 // ─── City Data for Geo-Targeted Landing Pages ──────────────────────────────
 // Each city ha s full SEO, content, and schema data for its landing page.
 // Cities are grouped into tiers by priority and search volume.
@@ -939,7 +939,7 @@ export const cities: CityData[] = [
     tagline: 'Web design and development for Indore businesses, delivered from Nagpur',
     seoTitle: 'Web Design & Development Company in Indore',
     seoDescription:
-      'Web design and development for Indore businesses, startups and manufacturers. Custom websites from ₹20,999, eCommerce and web apps. Website audits from ₹1,999.',
+      `Web design and development for Indore businesses, startups and manufacturers. Custom websites from ₹20,999, eCommerce and web apps. Website audits from ${formatPrice(AUDIT_PRICES.website.INR, 'INR')}.`,
     primaryKeyword: 'web design company Indore',
     secondaryKeywords: [
       'website design Indore',

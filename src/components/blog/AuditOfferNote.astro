@@ -1,0 +1,22 @@
+---
+// A call to book the website audit, for blog posts. During the New Year offer (to 26 Jan 2027,
+// India only) it names the ₹499 price and the usual fee; afterwards it shows the normal fee.
+// Prices come from src/data/auditPricing.ts, so the post never goes stale.
+import AuditPrice from '../AuditPrice.astro';
+import LocalPrice from '../LocalPrice.astro';
+import { AUDIT_OFFER, AUDIT_OFFER_LIVE, WEBSITE_AUDIT_STANDARD, formatPrice } from '../../data/auditPricing';
+
+const usual = formatPrice(WEBSITE_AUDIT_STANDARD.INR, 'INR');
+const offer = formatPrice(AUDIT_OFFER.inr, 'INR');
+// International prices only, so an Indian visitor sees US dollars here rather than the rupee price.
+const { INR: _inr, ...international } = WEBSITE_AUDIT_STANDARD;
+---
+<aside aria-label="Website audit" class="tilt-card not-prose my-8 p-5" style="--card-color: var(--ac-teal);">
+  <p class="font-heading text-lg font-bold text-[var(--text)]">Want a second pair of eyes?</p>
+  <p class="mt-2 leading-relaxed text-[var(--text-dim)]">
+    Our paid <a class="font-semibold text-[var(--text)] underline underline-offset-4" href="/website-audit/">website audit</a> reviews one domain's enquiry journeys, search foundations, mobile speed and public security signals, and sends a prioritised list of fixes.{' '}
+    {AUDIT_OFFER_LIVE
+      ? <><strong class="text-[var(--text)]">{AUDIT_OFFER.name} for India: {offer}</strong> (usually <s>{usual}</s>) until {AUDIT_OFFER.endsLabel}. Outside India, the fee is <LocalPrice prices={international} />.</>
+      : <>The fee is <AuditPrice kind="website" from={false} /> per domain, shown in your currency.</>}
+  </p>
+</aside>

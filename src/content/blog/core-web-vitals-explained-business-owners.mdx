@@ -1,0 +1,100 @@
+---
+title: "Core Web Vitals Explained for Business Owners: LCP, INP and CLS"
+description: "What Google's Core Web Vitals measure, the thresholds for a good score, how to read PageSpeed Insights and Search Console, and which fixes usually help."
+publishDate: 2027-01-01T09:30:00+05:30
+author: "eLan Technology Team"
+category: "technology-trends"
+tags: ["Core Web Vitals", "LCP", "INP", "CLS", "website speed", "PageSpeed Insights"]
+readTime: 8
+featuredImage:
+  src: "../../assets/blog/core-web-vitals-explained-cover.avif"
+  alt: "Three gauges labelled LCP, INP and CLS, each pointing to the good range"
+heroUsesCover: false
+draft: false
+seo:
+  focusKeyword: "Core Web Vitals explained"
+  metaTitle: "Core Web Vitals Explained: LCP, INP and CLS in Plain English"
+  metaDescription: "A plain-English guide to Core Web Vitals: what LCP, INP and CLS measure, good thresholds, field vs lab data, and the fixes that usually make a difference."
+faq:
+  - question: "What are good Core Web Vitals scores?"
+    answer: "Google rates a page as good when Largest Contentful Paint is 2.5 seconds or less, Interaction to Next Paint is 200 milliseconds or less, and Cumulative Layout Shift is 0.1 or less. These are measured at the 75th percentile of real visits, separately for mobile and desktop."
+  - question: "Do Core Web Vitals affect Google rankings?"
+    answer: "They are part of the page experience signals Google uses, but relevance and the quality of the content matter far more. Good scores will not lift a page that does not answer the search, and a useful page can still rank with average scores. Treat speed as a way to keep visitors, not as a ranking shortcut."
+  - question: "Why is my PageSpeed Insights score different every time?"
+    answer: "The score at the bottom of the report is a lab test, run once on simulated hardware and network, so it varies between runs. The real-visitor data at the top comes from Chrome users over the previous 28 days and changes slowly. Judge progress by the real-visitor data where it exists."
+  - question: "What replaced First Input Delay?"
+    answer: "Interaction to Next Paint (INP) replaced First Input Delay (FID) as a Core Web Vital in March 2024. FID measured only the delay before the first interaction was handled; INP looks at how quickly the page responds to interactions throughout the visit."
+  - question: "My site has no Core Web Vitals data. Is something wrong?"
+    answer: "Usually not. Google shows field data only when enough Chrome users have visited a page or site over 28 days. Smaller sites often have none. Use lab tests to find problems, and test the main journeys on an ordinary phone."
+---
+import AuditOfferNote from '../../components/blog/AuditOfferNote.astro';
+
+**Core Web Vitals are three measurements Google uses to describe how a page feels to a real visitor: how quickly the main content appears, how quickly the page responds when someone taps or clicks, and whether the layout jumps around while it loads.** They are named LCP, INP and CLS. You do not need to understand the engineering to use them well, but you do need to know what each one means and where the numbers come from.
+
+## The three measurements
+
+<div class="comparison-table" role="region" aria-label="Core Web Vitals thresholds; scroll horizontally on small screens" tabindex="0">
+
+| Measurement | What it describes | Good | Needs improvement | Poor |
+|---|---|---|---|---|
+| **LCP**, Largest Contentful Paint | How long until the largest image or block of text is visible | 2.5 s or less | 2.5 s to 4 s | Over 4 s |
+| **INP**, Interaction to Next Paint | How quickly the page reacts to taps, clicks and key presses | 200 ms or less | 200 ms to 500 ms | Over 500 ms |
+| **CLS**, Cumulative Layout Shift | How much the content moves unexpectedly while the page is in use | 0.1 or less | 0.1 to 0.25 | Over 0.25 |
+
+</div>
+
+A page passes when all three are in the good range at the **75th percentile** of visits. In plain terms, at least three out of four visits must have a good experience. Mobile and desktop are assessed separately, and mobile is usually harder.
+
+### LCP: does the main content appear quickly?
+
+LCP records the moment the biggest visible element, usually a hero image, a banner or a headline, finishes appearing. Visitors judge a page by this moment: until then, the page feels empty. A slow LCP is usually caused by a large or late-loading image, a slow server response, or fonts and scripts that have to load before the page can be drawn.
+
+### INP: does the page respond when someone uses it?
+
+INP watches every tap, click and key press during a visit and reports one of the slowest responses. If a visitor taps "Add to cart" and nothing seems to happen for half a second, they tap again, or leave. Poor INP is usually caused by heavy JavaScript: chat widgets, tracking tags, sliders and page builders all compete for the phone's processor. INP replaced First Input Delay as a Core Web Vital in March 2024, because FID only measured the first interaction.
+
+### CLS: does the layout stay still?
+
+CLS adds up unexpected movements of the content. The classic example is reaching for a button just as an advert or image loads above it and pushes it down, so you tap the wrong thing. It is usually caused by images and embeds without a reserved size, banners that appear after the page has loaded, and fonts that change size when they load.
+
+## Field data and lab data are different things
+
+This is the part that confuses most people. There are two kinds of numbers:
+
+- **Field data** comes from real Chrome users who visited your site over the previous 28 days, collected in the Chrome User Experience Report. It is what Google uses for Core Web Vitals. It changes slowly, and smaller sites often do not have enough visits for it to exist.
+- **Lab data** comes from a single test run on simulated hardware and a simulated network, such as the Lighthouse test. It is useful for finding problems and checking a fix straight away, but it varies from run to run and it cannot measure INP directly, because nobody interacts with the page during the test. Lighthouse reports Total Blocking Time instead, as a rough substitute.
+
+In [PageSpeed Insights](https://pagespeed.web.dev/), the real-visitor assessment is at the top of the report; the 0 to 100 performance score underneath is the lab test. A score of 60 in the lab alongside a "passed" field assessment is common, and the field result is the one that reflects your visitors.
+
+## Where to see your numbers
+
+1. **PageSpeed Insights**: enter one page address to see its field data (if there is enough) and a fresh lab test, with suggestions.
+2. **Search Console**: the Core Web Vitals report groups similar pages, such as all product pages, and shows which groups are poor, need improvement or are good, on mobile and desktop. Use it to find patterns across the site rather than testing pages one by one.
+3. **Your own phone**: open the key pages on an ordinary mid-range phone over mobile data. If the page feels slow to you, it feels slow to your customers, whatever the score says.
+
+<AuditOfferNote />
+
+## Fixes that usually make a difference
+
+Start with the measurement that fails, on the pages that matter most to your business, and change one thing at a time so you can tell what helped.
+
+**For a slow LCP:**
+- Resize and compress the main image, serve a modern format such as WebP or AVIF, and do not lazy-load the image at the top of the page.
+- Improve the server response: caching, a closer data centre or better hosting for dynamic sites.
+- Load only the fonts and scripts the first screen needs; defer the rest.
+
+**For a poor INP:**
+- Remove or delay third-party scripts you no longer use: old tracking tags, duplicate analytics, unused chat widgets.
+- Ask your developer to break up long JavaScript tasks and to avoid re-rendering large parts of the page on every click.
+- Be cautious with heavy page builders and animation libraries on mobile.
+
+**For a high CLS:**
+- Give every image, video and embed a fixed width and height or aspect ratio, so space is reserved before it loads.
+- Do not insert banners or cookie notices above existing content after the page has loaded; reserve the space or overlay them.
+- Use font loading settings that keep the replacement font close in size to the final one.
+
+## How much does it matter?
+
+Core Web Vitals are part of the page experience signals Google uses for ranking, but they do not outweigh relevance. A fast page that does not answer the search will not rank because it is fast, and a genuinely useful page can rank with average scores. The stronger reason to care is your visitors: a page that appears quickly, responds straight away and stays still is easier to read, easier to trust and easier to buy from.
+
+So treat the numbers as a health check, not a target in themselves. Fix what fails on your most important pages, confirm the improvement in real-visitor data over the following weeks, and then return to the content that helps buyers decide. For a wider annual review, our [new year website checklist](/blog/web-design/new-year-website-checklist-2027/) covers speed alongside enquiries, renewals, access and privacy.
